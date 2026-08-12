@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DIFFICULTIES, REVIEW_QUALITIES, STUDY_MODES, TRACK_STATUSES } from "./domain-constants";
+import { isLocalDateString } from "./local-day";
 
 export { DIFFICULTIES, REVIEW_QUALITIES, STUDY_MODES, TRACK_STATUSES };
 
@@ -10,13 +11,13 @@ const idArray = z.array(nonEmptyString.max(200)).max(500);
 const dateString = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD format")
-  .refine((value) => !Number.isNaN(new Date(value).getTime()), {
+  .refine(isLocalDateString, {
     message: "Invalid date",
   });
 
 function validDateRange(value: { dateFrom?: string; dateTo?: string }) {
   if (!value.dateFrom || !value.dateTo) return true;
-  return new Date(value.dateFrom) <= new Date(value.dateTo);
+  return value.dateFrom <= value.dateTo;
 }
 
 const dateRangeMessage = {

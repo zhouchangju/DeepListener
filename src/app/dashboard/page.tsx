@@ -3,7 +3,7 @@ import { DashboardTabs } from "./DashboardTabs";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getTranslations } from "next-intl/server";
-import { getCountdownDays } from "./date-utils";
+import { DEFAULT_TARGET_DATE, getCountdownDays, parseDashboardTargetDate } from "./date-utils";
 import { buildDailyStats, buildDashboardData, formatDuration } from "./analytics";
 import DatabaseRecoveryState from "@/components/readiness/DatabaseRecoveryState";
 import { getDatabaseRouteReadiness } from "@/lib/route-readiness";
@@ -17,8 +17,8 @@ export default async function DashboardPage() {
   }
 
   // Read target date from environment variable, default to a future exam window.
-  const targetDateStr = process.env.NEXT_PUBLIC_TARGET_DATE || "2026-12-31";
-  const targetDate = new Date(targetDateStr);
+  const targetDateStr = process.env.NEXT_PUBLIC_TARGET_DATE || DEFAULT_TARGET_DATE;
+  const targetDate = parseDashboardTargetDate(targetDateStr);
   const diffDays = getCountdownDays(new Date(), targetDate);
   const reached = diffDays <= 0;
 

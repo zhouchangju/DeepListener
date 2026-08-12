@@ -53,6 +53,7 @@ export default function VaultListClient({
   onQueryChange,
 }: VaultListClientProps) {
   const [editingItem, setEditingItem] = useState<VaultItem | null>(null);
+  const [noteVersions, setNoteVersions] = useState<Record<string, number>>({});
   const [showFilters, setShowFilters] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const router = useRouter();
@@ -218,7 +219,7 @@ export default function VaultListClient({
 
       {filteredItems.map((item) => (
         <VaultListItem
-          key={item.id}
+          key={`${item.id}:${noteVersions[item.id] ?? 0}`}
           item={item}
           isPlaying={playingId === item.id}
           onPlay={playAudio}
@@ -228,12 +229,21 @@ export default function VaultListClient({
         />
       ))}
 
-      <EditVaultModal
-        isOpen={!!editingItem}
-        onClose={() => setEditingItem(null)}
-        item={editingItem}
-        onSaved={() => router.refresh()}
-      />
+      {editingItem && (
+        <EditVaultModal
+          key={editingItem.id}
+          isOpen
+          onClose={() => setEditingItem(null)}
+          item={editingItem}
+          onSaved={() => {
+            setNoteVersions((versions) => ({
+              ...versions,
+              [editingItem.id]: (versions[editingItem.id] ?? 0) + 1,
+            }));
+            router.refresh();
+          }}
+        />
+      )}
 
       <ConfirmDialog
         open={!!deletingId}

@@ -44,10 +44,7 @@ export default function ImportRecoveryList({ refreshToken = 0, configuredProvide
   const [retryElapsed, setRetryElapsed] = useState(0);
 
   useEffect(() => {
-    if (!retryingId) {
-      setRetryElapsed(0);
-      return;
-    }
+    if (!retryingId) return;
     const startedAt = Date.now();
     const timer = window.setInterval(() => {
       setRetryElapsed(Math.floor((Date.now() - startedAt) / 1000));
@@ -77,11 +74,13 @@ export default function ImportRecoveryList({ refreshToken = 0, configuredProvide
   }, [t]);
 
   useEffect(() => {
-    void load();
+    const timer = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(timer);
   }, [load, refreshToken]);
 
   const retry = async (job: RecoveryJob, provider?: string) => {
     setBusyId(job.id);
+    setRetryElapsed(0);
     setRetryingId(job.id);
     try {
       const response = await fetch(`/api/import-jobs/${job.id}/transcribe`, {
@@ -106,6 +105,7 @@ export default function ImportRecoveryList({ refreshToken = 0, configuredProvide
       await load();
     } finally {
       setBusyId(null);
+      setRetryElapsed(0);
       setRetryingId(null);
     }
   };

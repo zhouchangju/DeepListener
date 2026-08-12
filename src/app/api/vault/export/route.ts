@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { badRequest, internalServerError } from "@/lib/api-response";
 import { formatZodError, vaultExportSchema } from "@/lib/api-schemas";
 import { toSafeHeaderFilename } from "@/lib/header-filename";
+import { endOfLocalDate, startOfLocalDate } from "@/lib/local-day";
 
 /**
  * Export vault notes as text file grouped by tags/categories
@@ -54,12 +55,10 @@ export async function POST(req: NextRequest) {
 
     // Filter by date range
     if (dateFrom) {
-      where.createdAt = { ...where.createdAt, gte: new Date(dateFrom) };
+      where.createdAt = { ...where.createdAt, gte: startOfLocalDate(dateFrom) ?? undefined };
     }
     if (dateTo) {
-      const toDate = new Date(dateTo);
-      toDate.setHours(23, 59, 59, 999);
-      where.createdAt = { ...where.createdAt, lte: toDate };
+      where.createdAt = { ...where.createdAt, lte: endOfLocalDate(dateTo) ?? undefined };
     }
 
     // Fetch review items with their tags and sentence data

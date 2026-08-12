@@ -56,6 +56,7 @@ If a Tier 3 note ever disagrees with a Tier 1 doc, **the Tier 1 doc wins** for p
 - [history/](./history/): moved historical implementation notes that should not live at the repository root.
 - [dev-log.md](./dev-log.md): chronological development log; use Tier 1 docs for present behavior.
 - [todo.md](./todo.md): lightweight idea/backlog list; not the execution source of truth.
+- Root bug notes: [`bugs.md`](../bugs.md) is a dated fixed-bug record and [`open-bugs.md`](../open-bugs.md) is an untriaged snapshot. Keep them unchanged until their historical/current ownership is decided; neither overrides Tier 1 behavior docs or the issue tracker.
 - [2026-04-04-project-roadmap.md](./2026-04-04-project-roadmap.md) · [2026-04-04-project-value-and-optimization-analysis.md](./2026-04-04-project-value-and-optimization-analysis.md): value-first roadmap and product analysis.
 - UI review archives: [ui-upgrade-changelog.md](./ui-upgrade-changelog.md), [ui-ux-review-report.md](./ui-ux-review-report.md), [ui-visual-style-review.md](./ui-visual-style-review.md), [requirements-analysis-2026-07.md](./requirements-analysis-2026-07.md).
 
@@ -69,6 +70,7 @@ These root-level files configure AI coding assistants and are part of the projec
 - [GEMINI.md](../GEMINI.md): Gemini-oriented context.
 - [CLAUDE.md](../CLAUDE.md): Claude-oriented context; do not add new Codex-only rules there.
 - [WORKFLOW.md](../WORKFLOW.md): Symphony workflow configuration plus agent prompt.
+- [.docs4agents/](../.docs4agents/README.md): compact agent handoff map; subordinate to source, `AGENTS.md`, and Tier 1 docs.
 
 ---
 

@@ -58,7 +58,7 @@ Current `next.config.ts` does not set `basePath` or `assetPrefix`. If a deployme
 | Dashboard | `src/app/dashboard/**` | Preserve analytics calculations and chart expectations. |
 | API contracts | `src/app/api/**`, `src/lib/api-*.ts` | Validate request/response behavior with targeted tests. |
 | Audio export/transcription | `src/lib/audio-utils.ts`, `src/lib/transcription/**`, related scripts | Verify failure paths separately from UI behavior. |
-| Deployment | `next.config.ts`, manifest/upload routes, `npm run sync` | Preserve `/DeepListener` basePath and upload/range behavior when relevant. |
+| Deployment | `next.config.ts`, manifest/upload routes, `npm run sync` | Preserve the current root-hosted behavior. If a sprint explicitly reintroduces `/DeepListener`, verify basePath, asset, upload, media-range, and PWA paths together. |
 
 ## Protected Data
 

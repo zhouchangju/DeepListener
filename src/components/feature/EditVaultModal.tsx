@@ -50,29 +50,20 @@ export default function EditVaultModal({ isOpen, onClose, item, onSaved }: EditV
   const t = useTranslations("feature.editVault");
   const diagT = useTranslations("feature.diagnosis");
   const commonT = useTranslations("common");
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [difficulty, setDifficulty] = useState("NORMAL");
+  const [selectedTags, setSelectedTags] = useState<string[]>(() => item?.tags?.map((tag) => tag.name) ?? []);
+  const [difficulty, setDifficulty] = useState(() => item?.difficulty || "NORMAL");
   const [loading, setLoading] = useState(false);
-  const [noteLoading, setNoteLoading] = useState(false);
-  const [loadedNote, setLoadedNote] = useState<string | null>(null);
+  const [noteLoading, setNoteLoading] = useState(() => Boolean(
+    isOpen && item?.id && item.userNote === undefined && item.hasUserNote,
+  ));
+  const [loadedNote, setLoadedNote] = useState<string | null>(() => item?.userNote ?? null);
   const [editorKey, setEditorKey] = useState(0);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (item) {
-      setSelectedTags(item.tags?.map((t) => t.name) || []);
-      setDifficulty(item.difficulty || "NORMAL");
-      setLoadedNote(item.userNote ?? null);
-      // Force re-mount editor when item changes
-      setEditorKey(prev => prev + 1);
-    }
-  }, [item, item?.id]);
 
   useEffect(() => {
     if (!isOpen || !item?.id || item.userNote !== undefined || !item.hasUserNote) return;
 
     let cancelled = false;
-    setNoteLoading(true);
     fetch(`/api/vault/${item.id}`, { headers: { Accept: "application/json" } })
       .then(async (res) => {
         await requireOkResponse(res, t("loadNoteFailed"));

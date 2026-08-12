@@ -103,6 +103,38 @@ test("buildVaultExportWhere ignores list-only search and tag filters", () => {
     isArchived: false,
     difficulty: { in: ["HARD"] },
     sentence: { trackId: { in: ["track-1"] } },
-    createdAt: { gte: new Date("2026-05-01") },
+    createdAt: { gte: new Date(2026, 4, 1) },
   });
+});
+
+test("parseVaultSearchParams drops impossible and reversed date filters", () => {
+  const impossible = parseVaultSearchParams({
+    dateFrom: "2026-02-31",
+    dateTo: "not-a-date",
+  });
+  assert.equal(impossible.dateFrom, "");
+  assert.equal(impossible.dateTo, "");
+
+  const reversed = parseVaultSearchParams({
+    dateFrom: "2026-05-20",
+    dateTo: "2026-05-01",
+  });
+  assert.equal(reversed.dateFrom, "");
+  assert.equal(reversed.dateTo, "");
+});
+
+test("vault filters use inclusive local calendar-day boundaries", () => {
+  const query = parseVaultSearchParams({
+    dateFrom: "2026-05-01",
+    dateTo: "2026-05-20",
+  });
+  const createdAt = buildVaultWhere(query).createdAt;
+
+  assert.ok(createdAt && typeof createdAt === "object" && !(createdAt instanceof Date));
+  assert.ok(createdAt.gte instanceof Date);
+  assert.ok(createdAt.lte instanceof Date);
+  assert.equal(createdAt.gte.getHours(), 0);
+  assert.equal(createdAt.lte.getHours(), 23);
+  assert.equal(createdAt.lte.getMinutes(), 59);
+  assert.equal(createdAt.lte.getMilliseconds(), 999);
 });

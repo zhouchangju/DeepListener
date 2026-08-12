@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 DeepListener is a Next.js App Router project. Route entry points live in `src/app` (`library`, `practice/[id]`, `review`, `vault`, `dashboard`) and API handlers live under `src/app/api`. Reusable UI is split between `src/components/ui` for primitives and `src/components/feature` for listening workflows such as `AudioPlayer` and `ShadowingConsole`. Shared logic lives in `src/lib`, with transcription providers in `src/lib/transcription`. Prisma schema lives in `prisma/`; with the default `DATABASE_URL="file:./dev.db"`, Prisma resolves the SQLite file as `prisma/dev.db`. Original audio and video-derived MP3 files live in `public/uploads/`; original local videos live in `public/videos/` and are intentionally excluded from remote sync. Project notes live in `docs/`.
 
-For detailed architecture, environment config, and code organization, see [CLAUDE.md](./CLAUDE.md).
+For current architecture and code organization, start with [docs/README.md](./docs/README.md), [docs/architecture.md](./docs/architecture.md), and [.docs4agents/codebase-inventory.md](./.docs4agents/codebase-inventory.md). `CLAUDE.md` is an assistant-specific entry point, not the cross-agent source of truth.
 
 ## Build, Test, and Development Commands
 - `npm install`: install dependencies.

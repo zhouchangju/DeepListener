@@ -9,7 +9,7 @@ DeepListener 是一个专为高阶英语学习者设计的"原子级"听力解�
 - **多 provider 转录**：OpenAI / Deepgram / Google，通过环境变量选择。
 - 协议：[MIT](LICENSE)。
 
-> **当前分发状态（2026-08-05）**：最近的客户端标签是 `v0.3.0-alpha.2`，它是按当前源码构建的未签名 macOS Apple Silicon 内部 alpha 版本。Windows 目前没有打包客户端；Windows 用户可以按下方步骤从源码运行 Server 版本使用。
+> **当前分发状态（复核于 2026-08-12）**：最近的客户端标签是 `v0.3.0-alpha.2`，它是按该标签源码构建的未签名 macOS Apple Silicon 内部 alpha；`main` 已包含尚未发布的后续改动。Windows 目前没有打包客户端；Windows 用户可以按下方步骤从源码运行 Server 版本。
 
 <p align="center">
   <img src="public/demo/readme-core-workflow.png" alt="DeepListener 核心流程：Library、句子级 Practice 和 Shadowing" width="900" />
@@ -21,9 +21,11 @@ DeepListener 是一个专为高阶英语学习者设计的"原子级"听力解�
 
 ### 1. 桌面客户端（macOS Apple Silicon，内部 alpha）
 
-最近的 [DMG release](https://github.com/zhouchangju/DeepListener/releases) 是 `v0.3.0-alpha.2`。它是按当前源码构建的未签名 macOS Apple Silicon 内部 alpha，无需配置 Node.js 或 Prisma。这个内部 Alpha 的视频导入和生成音频导出会使用本机 Homebrew 安装的 FFmpeg/ffprobe；未安装时基础音频练习仍可使用，但相关可选功能会显示为受限。
+最近的 [DMG release](https://github.com/zhouchangju/DeepListener/releases) 是 `v0.3.0-alpha.2`。它按该标签源码构建；`main` 上更晚的改动不包含在这个 DMG 中。客户端无需配置 Node.js 或 Prisma。这个内部 Alpha 的视频导入和生成音频导出会使用本机 Homebrew 安装的 FFmpeg/ffprobe；未安装时基础音频练习仍可使用，但相关可选功能会显示为受限。
 
 首次打开会自动初始化本地数据库，并内置一段 18.4 秒、包含 6 个句子提示的 Piper 英语语音 Demo，你可以立即体验“句子级精听”闭环，不需要任何 provider key。要练习真实素材时，打开 `/library` 选择 **Import Media**。
+
+应用管理的 SQLite 数据库、导入媒体、备份、日志和设置位于操作系统 user-data 目录；普通音频/文本下载保存到用户在浏览器/Electron 中选择的下载位置，脱敏诊断默认保存在应用数据的 `exports/` 目录。DeepListener 不会把这些内容发送到自己的服务器。
 
 ### 2. 从源码运行（开发者和 Windows 用户）
 
@@ -59,10 +61,11 @@ npm run test:ci
 
 ## 核心特性
 
-- **通用音频/视频精听**：导入本地音频、MP4、WebM；视频会提取派生 MP3，若带可解析的内嵌字幕则优先使用，否则转录派生音轨。Practice 中视频是唯一播放时钟，波形、字幕、句子跳转、变速和循环共享同一时间轴。
-- **多模型转录引擎**：通过 `TRANSCRIPTION_PROVIDER` 选择 `openai` / `deepgram` / `google`；未设置时默认 `deepgram`（单词级时间戳，通常无需代理）。Deepgram 结合单词级时间戳与本地重组分句逻辑，解决超长难句问题。
+- **可恢复音频/视频导入**：导入本地音频、MP4、WebM；单文件在中断或 Provider 失败后保留操作专属 staging，可重试、更换 Provider、附加 SRT/VTT 字幕或取消。视频会提取派生 MP3，若带可解析的内嵌字幕则优先使用，否则转录派生音轨。Practice 中视频是唯一播放时钟。
+- **多模型转录引擎**：通过 `TRANSCRIPTION_PROVIDER` 选择 `openai` / `deepgram` / `google`；未设置时默认 `deepgram`，不支持的值会明确报错而不会静默切换 Provider。
 - **波形精听台**：右键平移、滚轮缩放、圈选即播、自动循环、0.5x-2.0x 变速；盲听模式一键模糊文本；状态标记与难度分级；多阶段状态流转 `UNLEARNT → INTENSIVE → ANALYSIS → SHADOWING → SPEED_SHADOWING → PARAPHRASE → LEARNT`。
-- **Shadowing 工作台**：原音与录音双波形对比；单句循环、打断式录音、实时进度；基于内存切片零延迟。
+- **Shadowing 与 Dictation**：原音与录音双波形对比、单句循环、打断式录音和内存切片；Dictation 播放现有句子、接收输入并在本地逐词对比，不调用 AI 生成挖空题。
+- **首次使用与数据安全**：引导式 onboarding、离线 Demo、readiness 检查，以及 `/setup` 中显式触发的 Provider 配置/测试、脱敏诊断和分阶段备份/恢复。
 - **素材管理 (Library)**：归档/物理删除、筛选与笔记、重命名、批量循环播放、移动端适配。
 - **归因诊断系统**：强制记录听不懂的原因（连读、生词、语速等）。
 - **智能复习 (Vault)**：基于 FSRS-4.5，对 `Again` / `Hard` 做 5 分钟 / 15 分钟短间隔重学；支持多种导出（全部/到期/单 Track/过滤，音频与文本笔记）。
@@ -132,10 +135,10 @@ npm run desktop:dist -- --dir --alpha # 未打包目录，便于调试
 
 ## 仓库结构
 
-- `/src/app`：Next.js App Router 页面和 API；主要页面包括 `library`、`practice/[id]`、`review`、`vault`、`dashboard`。
-- `/src/app/api`：上传、导出、Vault、Review、Study Time、Track、Sentence、Symphony 状态和媒体字节范围服务。
+- `/src/app`：Next.js App Router 页面和 API；`setup` 将只读 readiness evaluation 与显式 Provider、诊断、备份/恢复、Demo 操作分开呈现；主要页面还包括 `library`、`practice/[id]`、`review`、`vault`、`dashboard`。
+- `/src/app/api`：可恢复导入、Provider 设置、备份/诊断、媒体流、导出、Vault、Review、Study Time、Track、Sentence、Demo 和 Symphony 状态。
 - `/src/components/feature`：精听、Shadowing、Review、富文本笔记和波形播放器等业务组件。
-- `/src/lib`：Prisma、API schema/response、上传安全、音频工具、FSRS、文本工具和转录 provider。
+- `/src/lib`：Prisma/runtime paths、可恢复导入、备份/迁移/恢复、本地设置与凭据、诊断、API helper、媒体/音频工具、FSRS、文本工具和转录 Provider。
 - `/src/lib/transcription`：`openai` / `deepgram` / `google` provider 的统一实现。
 - `/src/symphony`：本地 Symphony runner/orchestrator/tracker/workspace，仅供开发工具使用。
 - `/public/uploads`：原始音频和视频派生音频；属于用户数据并被 Git 忽略。

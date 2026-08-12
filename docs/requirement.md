@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD): DeepListener
 
-**Version:** 4.4 (Updated 2026-07-22)
+**Version:** 4.5 (Updated 2026-08-12)
 **Status:** This document is aligned to the current codebase implementation, not an aspirational roadmap.
 **Tech Stack:** Next.js App Router, React 19, Prisma + SQLite, Tailwind CSS, WaveSurfer.js, FFmpeg, Deepgram/OpenAI/Gemini, Symphony tooling
 
@@ -38,6 +38,7 @@ DeepListener 是一个面向高阶英语学习者的听力训练与复习系统�
 - 视频通过 FFmpeg 提取 MP3 音轨。若存在可解析的内嵌字幕则优先使用，否则对派生音轨调用转录 provider
 - 自动创建 `Track` 和其下的 `Sentence` 记录
 - 句子按转录顺序写入 `orderIndex`
+- 当前单文件入口先把媒体流写入操作专属 staging，再执行字幕/转录和幂等激活；失败后保留可恢复操作，用户可以重试、更换 Provider、附加 SRT/VTT 字幕或取消该次导入
 - 工具不采集 Course、Module 或 Lesson 等领域字段；一个导入文件就是一个 Track，不自动拆分
 - Track 笔记和 Vault 笔记保持通用，不区分课程笔记
 
@@ -45,11 +46,12 @@ DeepListener 是一个面向高阶英语学习者的听力训练与复习系统�
 
 - 由 `TRANSCRIPTION_PROVIDER` 决定，支持 `openai` / `google` / `deepgram`
 - 如果没有设置环境变量，代码默认使用 `deepgram`（单词级时间戳更稳，通常无需代理）
+- 不支持的 Provider 值会被明确拒绝，不会静默切换到另一个 Provider
 - `undici` 的全局 dispatcher 会根据 `HTTPS_PROXY` / `https_proxy` 处理代理场景
 
 说明：
 
-- 默认值曾在历史版本中在文档与代码之间漂移过；当前事实来源是 `src/lib/transcription/factory.ts`，未设置 `TRANSCRIPTION_PROVIDER` 时默认 `deepgram`，不匹配值时 fallback 到 `openai`。
+- 默认值曾在历史版本中在文档与代码之间漂移过；当前事实来源是 `src/lib/transcription/factory.ts`：未设置 `TRANSCRIPTION_PROVIDER` 时默认 `deepgram`，不匹配值时 fail closed。
 
 ### 模块 B: 媒体精听台 (Practice Workbench)
 
@@ -129,6 +131,7 @@ DeepListener 是一个面向高阶英语学习者的听力训练与复习系统�
 - 支持跟读时的盲听文本显示/揭晓
 - 支持对句子文本直接编辑
 - 支持句子格式标注与自动保存
+- 支持句子级 Dictation 模式：先播放现有句子切片，再输入听写答案并在本地做逐词对比；它不调用 AI，也不自动生成挖空题
 
 当前快捷键：
 
@@ -266,7 +269,7 @@ DeepListener 是一个面向高阶英语学习者的听力训练与复习系统�
 
 当前已实现能力：
 
-- TOEFL 倒计时（从 `NEXT_PUBLIC_TARGET_DATE` 读取，默认 `2026-05-16`）
+- TOEFL 倒计时（从 `NEXT_PUBLIC_TARGET_DATE` 读取，默认 `2026-12-31`）
 - 已学习 Track 进度
 - 总学习小时数
 - Total Tracks / Vault Sentences
@@ -332,24 +335,28 @@ DeepListener 是一个面向高阶英语学习者的听力训练与复习系统�
 
 - 这部分是项目内置的开发运维能力，不属于最终学习者的主训练流，但已经是代码库中的正式模块，PRD 应该记录。
 
-### 模块 K: 产品介绍与环境诊断
+### 模块 K: 产品介绍、设置与数据安全
 
 当前实现入口：
 
 - `/`
 - `/setup`
 - `src/lib/setup-readiness.ts`
+- `src/app/setup/ProviderConfigDialog.tsx`
+- `src/app/setup/DataSafetyActions.tsx`
+- `src/lib/backup-service.ts`
 
 当前已实现能力：
 
 - 根路径说明句子级学习闭环、本地优先边界和首次使用入口
-- `/setup` 只读检查 Node.js、SQLite 初始化状态、媒体目录、FFmpeg、转录 provider 配置和网络暴露风险
-- 检查结果只显示配置是否存在，不显示凭证值
-- 环境诊断不会修改 `.env`、初始化数据库、联系转录 provider 或迁移用户数据
+- `/setup` 的 readiness evaluation 只读检查 Node.js、SQLite 初始化状态、媒体目录、FFmpeg、转录 Provider 状态和网络暴露风险
+- 只读检查结果只显示配置是否存在，不显示凭证值，也不会自行联系转录 Provider 或迁移用户数据
+- 同一页面另有清晰的用户触发操作：保存/移除 Provider 凭据、在知情同意后用短样本测试外部连接、创建或恢复备份、下载脱敏诊断、移除仅属于 Demo 的数据
+- 恢复会先校验并暂存副本，存在冲突时要求再次确认；旧数据保留为回滚副本并提示重启
 
 说明：
 
-- 这是当前浏览器/Server 版本的上手引导；计划中的桌面首次运行向导属于目标态，不应被误写成已实现能力。
+- Readiness 检查与显式数据操作必须保持语义分离，不能把整个 `/setup` 页面笼统描述为只读，也不能把检查页面写成会自动上传学习素材。
 
 ## 4. 当前实现的数据模型 (Implemented Data Model)
 
@@ -450,10 +457,10 @@ DeepListener 是一个面向高阶英语学习者的听力训练与复习系统�
 - 没写 Dashboard、StudySession、ErrorTag、ReviewLog
 - 没写 Library 的多选和批量播放能力
 - 把数据库设计写成过时的极简示意
-- 把 Deepgram 写成固定默认，而当前代码是环境变量驱动、默认回退 OpenAI
+- 错写 Provider 默认值或把不支持的 Provider 描述成自动回退；当前实现是未设置时使用 Deepgram，不支持的值明确报错
 - 完全遗漏全局主题系统和黑夜模式
 - 完全遗漏 Symphony 模块
-- 完全遗漏产品介绍页和只读环境诊断页
+- 完全遗漏产品介绍页，以及设置页中只读 readiness 与显式数据操作的边界
 
 ## 7. 桌面发行状态
 
@@ -475,4 +482,4 @@ DeepListener 已实现 Electron 桌面壳层、standalone 服务打包、loopbac
 
 ---
 
-*Last Updated: 2026-07-22*
+*Last Updated: 2026-08-12*

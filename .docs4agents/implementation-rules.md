@@ -11,11 +11,11 @@ Project-specific boundaries and gates for agent edits.
 
 ## Verification Gates
 
-Every code change must pass these in order:
+Verify code changes in this order:
 
 1. **Targeted tests**: `node --import tsx --test <paths>` for touched files
 2. **Lint**: `npm run lint` (zero warnings)
-3. **Build**: `npm run build` (production build must succeed)
+3. **Full gate**: `npm run verify` (lint + test suite + production build)
 
 For Prisma changes, additionally run `npx prisma migrate dev`.
 
@@ -28,13 +28,14 @@ For Prisma changes, additionally run `npx prisma migrate dev`.
 ## Data Safety
 
 - Zero-data-loss by default.
-- Protected data: `prisma/dev.db`, `public/uploads/`, `.env*`
+- Protected data: `prisma/dev.db`, `public/uploads/`, `public/videos/`, `.env*`
 - High-risk command: `npm run sync` (overwrites remote state)
+- Desktop backup/restore, migration, and import-recovery work must use a disposable `DEEPLISTENER_DATA_DIR` unless protected-data access is explicitly authorized.
 
 ## Testing
 
 - Colocated tests: `*.test.ts` and `*.test.tsx` next to source files.
-- Every change should pass lint and build.
+- Every completed code change should pass `npm run verify` unless an environmental blocker is documented.
 - Run relevant targeted tests for the touched area.
 
 ## Prisma

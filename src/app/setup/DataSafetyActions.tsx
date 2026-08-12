@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Archive, Download, FolderOpen, Loader2, RotateCcw, Trash2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,9 +26,47 @@ interface DesktopBridge {
   importBackup?: () => Promise<{ ok: boolean; canceled?: boolean; code?: string }>;
 }
 
+interface DataSafetySnapshot {
+  backups?: BackupSummary[];
+  demoSeeded: boolean | null;
+}
+
 async function readJson(response: Response): Promise<Record<string, unknown>> {
   return (await response.json().catch(() => ({}))) as Record<string, unknown>;
 }
+
+async function loadDataSafetySnapshot(): Promise<DataSafetySnapshot> {
+  let backups: BackupSummary[] | undefined;
+  try {
+    const response = await fetch("/api/backups", { cache: "no-store" });
+    if (response.ok) {
+      const payload = await readJson(response);
+      if (Array.isArray(payload.backups)) backups = payload.backups as BackupSummary[];
+    }
+  } catch {
+    // Backup availability is independent from the optional Demo cleanup action.
+  }
+
+  try {
+    const response = await fetch("/api/demo", { cache: "no-store" });
+    if (!response.ok) return { backups, demoSeeded: null };
+    const payload = await readJson(response);
+    return { backups, demoSeeded: payload.demoSeeded === true };
+  } catch {
+    return { backups, demoSeeded: null };
+  }
+}
+
+const subscribeToDesktopBridge = () => () => {};
+const getServerBridgeCapability = () => false;
+const getNativeDiagnosticsExport = () => {
+  const bridge = (window as Window & { deepListener?: DesktopBridge }).deepListener;
+  return typeof bridge?.saveDiagnostics === "function";
+};
+const getNativeBackupDialogs = () => {
+  const bridge = (window as Window & { deepListener?: DesktopBridge }).deepListener;
+  return typeof bridge?.exportBackup === "function" && typeof bridge?.importBackup === "function";
+};
 
 export default function DataSafetyActions() {
   const t = useTranslations("setup.dataSafety");
@@ -37,41 +75,33 @@ export default function DataSafetyActions() {
   const [notice, setNotice] = useState<string | null>(null);
   const [pendingRestore, setPendingRestore] = useState<PendingRestore | null>(null);
   const [demoSeeded, setDemoSeeded] = useState<boolean | null>(null);
-  const [hasNativeDiagnosticsExport, setHasNativeDiagnosticsExport] = useState(false);
-  const [hasNativeBackupDialogs, setHasNativeBackupDialogs] = useState(false);
+  const hasNativeDiagnosticsExport = useSyncExternalStore(
+    subscribeToDesktopBridge,
+    getNativeDiagnosticsExport,
+    getServerBridgeCapability,
+  );
+  const hasNativeBackupDialogs = useSyncExternalStore(
+    subscribeToDesktopBridge,
+    getNativeBackupDialogs,
+    getServerBridgeCapability,
+  );
+
+  const applySnapshot = useCallback((snapshot: DataSafetySnapshot) => {
+    if (snapshot.backups) setBackups(snapshot.backups);
+    setDemoSeeded(snapshot.demoSeeded);
+  }, []);
 
   const refresh = useCallback(async () => {
-    try {
-      const response = await fetch("/api/backups", { cache: "no-store" });
-      if (response.ok) {
-        const payload = await readJson(response);
-        if (Array.isArray(payload.backups)) setBackups(payload.backups as BackupSummary[]);
-      }
-    } catch {
-      // Backup availability is independent from the optional Demo cleanup action.
-    }
-    try {
-      const response = await fetch("/api/demo", { cache: "no-store" });
-      if (!response.ok) {
-        setDemoSeeded(null);
-        return;
-      }
-      const payload = await readJson(response);
-      setDemoSeeded(payload.demoSeeded === true);
-    } catch {
-      setDemoSeeded(null);
-    }
-  }, []);
+    applySnapshot(await loadDataSafetySnapshot());
+  }, [applySnapshot]);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
-
-  useEffect(() => {
-    const bridge = (window as Window & { deepListener?: DesktopBridge }).deepListener;
-    setHasNativeDiagnosticsExport(typeof bridge?.saveDiagnostics === "function");
-    setHasNativeBackupDialogs(typeof bridge?.exportBackup === "function" && typeof bridge?.importBackup === "function");
-  }, []);
+    let canceled = false;
+    void loadDataSafetySnapshot().then((snapshot) => {
+      if (!canceled) applySnapshot(snapshot);
+    });
+    return () => { canceled = true; };
+  }, [applySnapshot]);
 
   const saveDiagnostics = async () => {
     const bridge = (window as Window & { deepListener?: DesktopBridge }).deepListener;

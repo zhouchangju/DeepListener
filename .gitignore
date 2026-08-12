@@ -88,9 +88,6 @@ docs/OMSCS
 # production shell lives in desktop/). Kept ignored in case it is rebuilt locally.
 desktop-spike/
 
-# nested lockfiles — the root package-lock.json is the source of truth
-desktop/package-lock.json
-
 # local AI coding-tool state (not project content)
 .reasonix/
 .zcode/

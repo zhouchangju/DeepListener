@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildDashboardData, buildDailyStats, formatDuration } from "./analytics";
 
-const now = new Date("2026-05-25T12:00:00.000Z");
+const now = localDate(2026, 5, 25, 12);
 
 test("buildDashboardData preserves dashboard aggregation semantics", () => {
   const data = buildDashboardData({
@@ -21,20 +21,20 @@ test("buildDashboardData preserves dashboard aggregation semantics", () => {
     ],
     totalSentences: 42,
     studySessions: [
-      { date: new Date("2026-05-25T01:00:00.000Z"), duration: 1800, type: "LISTENING" },
-      { date: new Date("2026-05-24T01:00:00.000Z"), duration: 900, type: "REVIEW" },
+      { date: localDate(2026, 5, 25, 1), duration: 1800, type: "LISTENING" },
+      { date: localDate(2026, 5, 24, 1), duration: 900, type: "REVIEW" },
     ],
     reviewLogs: [
-      { createdAt: new Date("2026-05-24T08:00:00.000Z"), reviewItemId: "item-1", rating: 1 },
-      { createdAt: new Date("2026-05-24T09:00:00.000Z"), reviewItemId: "item-1", rating: 3 },
-      { createdAt: new Date("2026-05-18T09:00:00.000Z"), reviewItemId: "item-2", rating: 4 },
+      { createdAt: localDate(2026, 5, 24, 8), reviewItemId: "item-1", rating: 1 },
+      { createdAt: localDate(2026, 5, 24, 9), reviewItemId: "item-1", rating: 3 },
+      { createdAt: localDate(2026, 5, 18, 9), reviewItemId: "item-2", rating: 4 },
     ],
     allReviewItems: [
-      reviewItem({ due: "2026-05-25T00:00:00.000Z", stability: 0, trackType: "Lecture" }),
-      reviewItem({ due: "2026-05-24T12:00:00.000Z", stability: 6, trackType: "Lecture" }),
-      reviewItem({ due: "2026-05-22T00:00:00.000Z", stability: 14, trackType: "Interview" }),
-      reviewItem({ due: "2026-05-18T00:00:00.000Z", stability: 100, trackType: "Interview" }),
-      reviewItem({ due: "2026-05-01T00:00:00.000Z", stability: 400, trackType: null }),
+      reviewItem({ due: localDate(2026, 5, 25), stability: 0, trackType: "Lecture" }),
+      reviewItem({ due: localDate(2026, 5, 24, 12), stability: 6, trackType: "Lecture" }),
+      reviewItem({ due: localDate(2026, 5, 22), stability: 14, trackType: "Interview" }),
+      reviewItem({ due: localDate(2026, 5, 18), stability: 100, trackType: "Interview" }),
+      reviewItem({ due: localDate(2026, 5, 1), stability: 400, trackType: null }),
     ],
     leeches: [{ id: "leech-1", sentence: { text: "hard sentence" } }],
   });
@@ -73,15 +73,15 @@ test("buildDashboardData preserves dashboard aggregation semantics", () => {
 
 test("buildDailyStats groups sessions by date and keeps the newest seven days", () => {
   const stats = buildDailyStats([
-    { date: new Date("2026-05-25T01:00:00.000Z"), duration: 600, type: "LISTENING" },
-    { date: new Date("2026-05-25T02:00:00.000Z"), duration: 300, type: "REVIEW" },
-    { date: new Date("2026-05-24T01:00:00.000Z"), duration: 120, type: "SHADOWING" },
-    { date: new Date("2026-05-23T01:00:00.000Z"), duration: 1, type: "LISTENING" },
-    { date: new Date("2026-05-22T01:00:00.000Z"), duration: 1, type: "LISTENING" },
-    { date: new Date("2026-05-21T01:00:00.000Z"), duration: 1, type: "LISTENING" },
-    { date: new Date("2026-05-20T01:00:00.000Z"), duration: 1, type: "LISTENING" },
-    { date: new Date("2026-05-19T01:00:00.000Z"), duration: 1, type: "LISTENING" },
-    { date: new Date("2026-05-18T01:00:00.000Z"), duration: 999, type: "LISTENING" },
+    { date: localDate(2026, 5, 25, 1), duration: 600, type: "LISTENING" },
+    { date: localDate(2026, 5, 25, 2), duration: 300, type: "REVIEW" },
+    { date: localDate(2026, 5, 24, 1), duration: 120, type: "SHADOWING" },
+    { date: localDate(2026, 5, 23, 1), duration: 1, type: "LISTENING" },
+    { date: localDate(2026, 5, 22, 1), duration: 1, type: "LISTENING" },
+    { date: localDate(2026, 5, 21, 1), duration: 1, type: "LISTENING" },
+    { date: localDate(2026, 5, 20, 1), duration: 1, type: "LISTENING" },
+    { date: localDate(2026, 5, 19, 1), duration: 1, type: "LISTENING" },
+    { date: localDate(2026, 5, 18, 1), duration: 999, type: "LISTENING" },
   ]);
 
   assert.equal(stats.length, 7);
@@ -98,9 +98,13 @@ test("formatDuration uses compact hour and minute labels", () => {
   assert.equal(formatDuration(3660), "1h 1m");
 });
 
-function reviewItem({ due, stability, trackType }: { due: string; stability: number; trackType: string | null }) {
+function localDate(year: number, month: number, day: number, hour = 0): Date {
+  return new Date(year, month - 1, day, hour);
+}
+
+function reviewItem({ due, stability, trackType }: { due: Date; stability: number; trackType: string | null }) {
   return {
-    due: new Date(due),
+    due,
     stability,
     difficulty: "NORMAL",
     lapse: 0,

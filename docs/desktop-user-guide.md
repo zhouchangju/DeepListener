@@ -35,8 +35,9 @@ assets; those promotion gates remain intentionally open.
 
 ## Where your data lives
 
-All your data (database, imported media, exports, backups, logs, settings) lives
-under your macOS user data directory:
+DeepListener-managed runtime data (database, imported media, backups, logs,
+settings, and the default diagnostics destination) lives under your macOS user
+data directory:
 
 ```
 ~/Library/Application Support/DeepListener/
@@ -46,7 +47,7 @@ under your macOS user data directory:
 │   ├── audio/                (imported audio)
 │   ├── video/                (imported video)
 │   └── temp/                 (transient import files)
-├── exports/                  (generated exports)
+├── exports/                  (default redacted-diagnostics destination)
 ├── backups/                  (automatic + manual backups)
 ├── logs/
 ├── settings/
@@ -56,6 +57,10 @@ under your macOS user data directory:
 
 **Uninstalling the app does NOT delete this data.** If you want to remove
 everything, manually delete `~/Library/Application Support/DeepListener/`.
+
+Audio and text exports initiated from Library, Practice, Review, or Vault use
+the browser/Electron download destination chosen by the user; they are not
+implicitly stored under the app data `exports/` directory.
 
 ## Privacy boundary
 

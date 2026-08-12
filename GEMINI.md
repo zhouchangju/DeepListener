@@ -10,7 +10,7 @@ Use [docs/README.md](./docs/README.md) as the documentation entry point. It sepa
 *   **Framework:** Next.js 16 (App Router)
 *   **Database:** SQLite (Prisma)
 *   **Media:** Native video, WaveSurfer.js, Web Audio API, FFmpeg/ffprobe
-*   **AI:** OpenAI (fallback default), Deepgram, Google Gemini
+*   **AI:** Deepgram (default when unset), OpenAI, Google Gemini; unsupported provider values fail closed.
 
 ## Code Quality Standards (Core Guidelines)
 
@@ -32,7 +32,7 @@ Use [docs/README.md](./docs/README.md) as the documentation entry point. It sepa
 6. **松内聚度 (LCC)**: 监控并拆分具有不相关职责的类。
 
 ### Development Constraints
-*   **文件大小**: 每个文件最多 **500 行**。超过则必须拆分。
+*   **文件大小**: 避免无必要地扩大已有大文件。只有在任务边界、模块所有权和测试允许安全提取时才拆分；不要仅为满足行数做顺手重构。
 *   **YAGNI 原则**: 除非需要，否则不要构建抽象；避免过度设计。
 *   **错误处理**: 优先使用更健壮的模式（如 Result 类型），避免过滥的 try/catch。
 
@@ -45,7 +45,7 @@ Use [docs/README.md](./docs/README.md) as the documentation entry point. It sepa
 *   **Sync**: `npm run sync` (rsync to remote)
 
 ## Architecture Details
-*   `src/lib/transcription`: Provider 工厂模式；`TRANSCRIPTION_PROVIDER` 未设置时回退到 `openai`。
+*   `src/lib/transcription`: Provider 工厂模式；`TRANSCRIPTION_PROVIDER` 未设置时使用 `deepgram`，不支持的值明确报错。
 *   `src/components/feature`: 包含 AudioPlayer 和 ShadowingConsole。
 *   `src/lib/media-processing.ts`: 视频音轨提取与内嵌字幕处理；原视频在 `public/videos/`，派生音频在 `public/uploads/`。
 *   Video Track 在 Practice 中显示视频，但 Vault、Review、Shadowing 和导出继续使用 `audioUrl`。

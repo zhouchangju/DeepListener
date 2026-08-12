@@ -10,7 +10,7 @@ DeepListener is an advanced English listening practice platform focusing on "ato
 
 ## Documentation Map
 
-Use `docs/README.md` as the documentation entry point. It separates current source-of-truth docs from historical plans, audits, and agent-specific context.
+Use `docs/README.md` as the documentation entry point. Current architecture lives in `docs/architecture.md`, and `.docs4agents/README.md` provides a compact handoff map. Source and tests override prose when they disagree; this assistant-specific file is not the cross-agent source of truth.
 
 ## Development Commands
 
@@ -100,34 +100,13 @@ Located in `src/components/feature/`:
 
 ### App Router Structure
 
-```
-src/app/
-├── page.tsx                          # Landing/home page
-├── layout.tsx                        # Root layout with theme provider
-├── dashboard/page.tsx                # Analytics dashboard (charts, stats)
-├── library/
-│   ├── page.tsx                      # Track management (upload, list, filter)
-│   ├── LibraryManager.tsx            # Library client component with selection & batch playback
-│   ├── TrackList.tsx                 # Track cards grid with multi-select
-│   ├── BatchAudioPlayer.tsx          # Floating player for multi-track loop playback
-│   ├── useBatchPlayback.ts           # Hook for batch playback state management
-│   └── NotesList.tsx                 # Track notes view
-├── practice/[id]/page.tsx            # Main practice interface (RSC + client component)
-├── review/page.tsx                   # Spaced repetition review queue
-├── vault/page.tsx                    # Saved sentence collection
-│   └── VaultListClient.tsx          # Vault list with FSRS stats display
-└── api/
-    ├── upload/                       # Audio upload & transcription
-    ├── track/                        # Track CRUD operations
-    ├── sentence/                     # Sentence updates (formatting, text)
-    ├── review/
-    │   ├── grade/route.ts            # FSRS algorithm integration
-    │   └── log/route.ts              # Review logging
-    ├── vault/                        # Vault item management
-    ├── audio/export/route.ts         # Audio export
-    ├── symphony/state/route.ts       # Symphony dashboard state
-    └── study-time/                   # Study session logging
-```
+Current learner routes are `/`, `/setup`, `/library`, `/practice/[id]`,
+`/review`, `/vault`, `/dashboard`, and `/dashboard/symphony`. API routes cover
+recoverable imports, provider setup/testing, backup/restore, diagnostics, Demo,
+media streaming, Track/Sentence/Vault/Review operations, exports, study time,
+streak, and Symphony state. Do not duplicate the full tree here; use
+`.docs4agents/codebase-inventory.md` and the current `src/app/**/route.ts`
+exports.
 
 ### Library Multi-Track Loop Playback
 
@@ -179,15 +158,6 @@ interface BatchPlaybackState {
   - **R/L**: Retrieval/Lapse counts
 - Sorting options: Date added, Review date, Stability, Difficulty
 - See `docs/review-system.md` for algorithm details
-└── api/                              # API routes
-    ├── upload/                       # Audio upload & transcription
-    ├── track/                        # Track CRUD operations
-    ├── sentence/                     # Sentence updates (formatting, difficulty)
-    ├── review/                       # Review queue & grading API
-    ├── vault/                        # Vault item management
-    └── study-time/                   # Study session logging
-```
-
 ### State Management
 
 - **TimeTrackingContext:** Global context for tracking active study time (LISTENING/SHADOWING/REVIEW)
@@ -218,7 +188,7 @@ Karpathy-inspired agent guidelines are in [AGENTS.md](./AGENTS.md#karpathy-inspi
 
 ### Maintainability Metrics
 - **Cyclomatic Complexity:** Keep functions under 10 complexity
-- **File Size Limit:** Maximum 500 lines per file (split if exceeded)
+- **File Size Guidance:** Avoid growing already-large files without need. Split only when the task boundary, ownership, and tests support a safe extraction; do not perform drive-by refactors merely to meet a line count.
 - **YAGNI:** Avoid over-engineering; build abstractions only when needed
 - **Error Handling:** Prefer robust patterns (Result types) over excessive try/catch
 

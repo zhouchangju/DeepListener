@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Dialog,
@@ -30,12 +30,6 @@ export default function RenameTrackModal({ isOpen, onClose, track, onRenamed }: 
   const [trackType, setTrackType] = useState(track.trackType || "Other");
   const [trackTopic, setTrackTopic] = useState(track.trackTopic || "Other");
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    setTitle(track.title);
-    setTrackType(track.trackType || "Other");
-    setTrackTopic(track.trackTopic || "Other");
-  }, [track]);
 
   const handleSave = async () => {
     setLoading(true);

@@ -17,13 +17,16 @@ export function useOnboardingStatus(storageKey = ONBOARDING_STORAGE_KEY): Onboar
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    try {
-      setHasCompleted(window.localStorage.getItem(storageKey) === "true");
-    } catch {
-      setHasCompleted(false);
-    } finally {
-      setIsReady(true);
-    }
+    const timer = window.setTimeout(() => {
+      try {
+        setHasCompleted(window.localStorage.getItem(storageKey) === "true");
+      } catch {
+        setHasCompleted(false);
+      } finally {
+        setIsReady(true);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [storageKey]);
 
   const complete = useCallback(() => {

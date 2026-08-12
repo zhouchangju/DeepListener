@@ -52,20 +52,24 @@ function parsePayload(value: unknown): DiagnosticsPayload | null {
   };
 }
 
+async function loadDiagnosticsSnapshot(): Promise<DiagnosticsPayload> {
+  const response = await fetch("/api/diagnostics", { cache: "no-store" });
+  const payload = parsePayload(await response.json().catch(() => null));
+  if (!response.ok || !payload) throw new Error("diagnostics-unavailable");
+  return payload;
+}
+
 export default function DiagnosticsSummary() {
   const t = useTranslations("setup.dataSafety");
   const [snapshot, setSnapshot] = useState<DiagnosticsPayload | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
 
   const refresh = useCallback(async () => {
     setLoading(true);
     setFailed(false);
     try {
-      const response = await fetch("/api/diagnostics", { cache: "no-store" });
-      const payload = parsePayload(await response.json().catch(() => null));
-      if (!response.ok || !payload) throw new Error("diagnostics-unavailable");
-      setSnapshot(payload);
+      setSnapshot(await loadDiagnosticsSnapshot());
     } catch {
       setSnapshot(null);
       setFailed(true);
@@ -75,8 +79,22 @@ export default function DiagnosticsSummary() {
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    let canceled = false;
+    void loadDiagnosticsSnapshot()
+      .then((payload) => {
+        if (!canceled) setSnapshot(payload);
+      })
+      .catch(() => {
+        if (!canceled) {
+          setSnapshot(null);
+          setFailed(true);
+        }
+      })
+      .finally(() => {
+        if (!canceled) setLoading(false);
+      });
+    return () => { canceled = true; };
+  }, []);
 
   const statusIcon = (status: DiagnosticStatus | undefined) => {
     if (status === "ready") return <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />;

@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { toast } from "sonner";
 
 export interface AudioRecorderMessages {
@@ -6,62 +6,213 @@ export interface AudioRecorderMessages {
   micDenied?: string;
 }
 
+interface RecordingAttempt {
+  generation: number;
+  chunks: Blob[];
+  recorder: MediaRecorder | null;
+  stream: MediaStream | null;
+  timeout: ReturnType<typeof setTimeout> | null;
+  settled: boolean;
+  resolve: (blob: Blob) => void;
+  reject: (error: unknown) => void;
+}
+
+interface AudioRecordingControllerDependencies {
+  getUserMedia: () => Promise<MediaStream>;
+  createMediaRecorder: (stream: MediaStream) => MediaRecorder;
+  setTimeout: (callback: () => void, delay: number) => ReturnType<typeof setTimeout>;
+  clearTimeout: (timeout: ReturnType<typeof setTimeout>) => void;
+  onRecordingChange: (isRecording: boolean) => void;
+  onError: (error: unknown) => void;
+}
+
+export interface AudioRecordingController {
+  startRecording: (duration: number) => Promise<Blob>;
+  stopRecording: () => void;
+  dispose: () => void;
+}
+
+function recordingCancelledError() {
+  return new DOMException("Recording attempt cancelled", "AbortError");
+}
+
+/**
+ * Owns one active microphone attempt at a time. Keeping the generation check
+ * here (rather than only in the React consumer) lets us reject a stale
+ * getUserMedia result before it can start a MediaRecorder.
+ */
+export function createAudioRecordingController(
+  dependencies: AudioRecordingControllerDependencies,
+): AudioRecordingController {
+  let generation = 0;
+  let activeAttempt: RecordingAttempt | null = null;
+
+  const clearAttemptTimeout = (attempt: RecordingAttempt) => {
+    if (attempt.timeout) {
+      dependencies.clearTimeout(attempt.timeout);
+      attempt.timeout = null;
+    }
+  };
+
+  const stopStream = (stream: MediaStream | null) => {
+    stream?.getTracks().forEach((track) => track.stop());
+  };
+
+  const isCurrent = (attempt: RecordingAttempt) => (
+    activeAttempt === attempt
+    && generation === attempt.generation
+    && !attempt.settled
+  );
+
+  const settleAttempt = (
+    attempt: RecordingAttempt,
+    outcome: { blob: Blob } | { error: unknown },
+  ) => {
+    if (attempt.settled) return;
+
+    const wasCurrent = isCurrent(attempt);
+    attempt.settled = true;
+    clearAttemptTimeout(attempt);
+    stopStream(attempt.stream);
+
+    if (wasCurrent) {
+      activeAttempt = null;
+      dependencies.onRecordingChange(false);
+    }
+
+    if ("blob" in outcome) {
+      attempt.resolve(outcome.blob);
+    } else {
+      attempt.reject(outcome.error);
+    }
+  };
+
+  const cancelRecording = (notifyRecordingChange: boolean) => {
+    generation += 1;
+    const attempt = activeAttempt;
+    activeAttempt = null;
+    if (!attempt || attempt.settled) return;
+
+    attempt.settled = true;
+    clearAttemptTimeout(attempt);
+    if (attempt.recorder?.state === "recording") {
+      attempt.recorder.stop();
+    }
+    stopStream(attempt.stream);
+    if (notifyRecordingChange) {
+      dependencies.onRecordingChange(false);
+    }
+    attempt.reject(recordingCancelledError());
+  };
+
+  const stopRecording = () => cancelRecording(true);
+  const dispose = () => cancelRecording(false);
+
+  const startRecording = (duration: number): Promise<Blob> => {
+    stopRecording();
+    const attemptGeneration = ++generation;
+
+    return new Promise<Blob>((resolve, reject) => {
+      const attempt: RecordingAttempt = {
+        generation: attemptGeneration,
+        chunks: [],
+        recorder: null,
+        stream: null,
+        timeout: null,
+        settled: false,
+        resolve,
+        reject,
+      };
+      activeAttempt = attempt;
+
+      let permissionRequest: Promise<MediaStream>;
+      try {
+        permissionRequest = dependencies.getUserMedia();
+      } catch (error) {
+        dependencies.onError(error);
+        settleAttempt(attempt, { error });
+        return;
+      }
+
+      void permissionRequest
+        .then((stream) => {
+          if (!isCurrent(attempt)) {
+            stopStream(stream);
+            return;
+          }
+
+          attempt.stream = stream;
+          const recorder = dependencies.createMediaRecorder(stream);
+          attempt.recorder = recorder;
+
+          recorder.ondataavailable = (event) => {
+            if (isCurrent(attempt)) {
+              attempt.chunks.push(event.data);
+            }
+          };
+          recorder.onstop = () => {
+            if (!isCurrent(attempt)) return;
+            settleAttempt(attempt, {
+              blob: new Blob(attempt.chunks, { type: "audio/webm" }),
+            });
+          };
+          recorder.onerror = (event) => {
+            if (!isCurrent(attempt)) return;
+            const error = (event as Event & { error?: unknown }).error ?? event;
+            dependencies.onError(error);
+            settleAttempt(attempt, { error });
+          };
+
+          recorder.start();
+          dependencies.onRecordingChange(true);
+          attempt.timeout = dependencies.setTimeout(() => {
+            if (isCurrent(attempt) && recorder.state === "recording") {
+              recorder.stop();
+            }
+          }, Math.max(2000, duration));
+        })
+        .catch((error) => {
+          if (!isCurrent(attempt)) return;
+          dependencies.onError(error);
+          settleAttempt(attempt, { error });
+        });
+    });
+  };
+
+  return { startRecording, stopRecording, dispose };
+}
+
 export function useAudioRecorder(messages?: AudioRecorderMessages) {
   const [isRecording, setIsRecording] = useState(false);
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [controller] = useState(() => (
+    createAudioRecordingController({
+      getUserMedia: () => navigator.mediaDevices.getUserMedia({ audio: true }),
+      createMediaRecorder: (stream) => new MediaRecorder(stream),
+      setTimeout: (callback, delay) => setTimeout(callback, delay),
+      clearTimeout: (timeout) => clearTimeout(timeout),
+      onRecordingChange: setIsRecording,
+      onError: () => {},
+    })
+  ));
 
-  const startRecording = useCallback((duration: number): Promise<Blob> => {
-    return new Promise(async (resolve, reject) => {
+  const startRecording = useCallback(
+    async (duration: number) => {
       try {
-        if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
-             mediaRecorderRef.current.stop();
+        return await controller.startRecording(duration);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          console.error(error);
+          toast.error(messages?.micDenied ?? "Microphone access denied.");
         }
-        
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const recorder = new MediaRecorder(stream);
-        mediaRecorderRef.current = recorder;
-        chunksRef.current = [];
-
-        recorder.ondataavailable = (e) => chunksRef.current.push(e.data);
-        
-        recorder.onstop = () => {
-          const blob = new Blob(chunksRef.current, { type: "audio/webm" });
-          setIsRecording(false);
-          stream.getTracks().forEach(track => track.stop()); // Stop stream
-          resolve(blob);
-        };
-
-        recorder.start();
-        setIsRecording(true);
-
-        timeoutRef.current = setTimeout(() => {
-          if (recorder.state === "recording") recorder.stop();
-        }, Math.max(2000, duration));
-
-      } catch (err) {
-        console.error(err);
-        toast.error(messages?.micDenied ?? "Microphone access denied.");
-        setIsRecording(false);
-        reject(err);
+        throw error;
       }
-    });
-  }, [messages]);
-
-  const stopRecording = useCallback(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
-      mediaRecorderRef.current.stop();
-    }
-  }, []);
-
-  // Keep a ref to the latest stopRecording so the unmount cleanup always calls
-  // the current implementation without re-subscribing on every render.
-  const stopRecordingRef = useRef(stopRecording);
-  useEffect(() => {
-    stopRecordingRef.current = stopRecording;
-  }, [stopRecording]);
+    },
+    [controller, messages],
+  );
+  const stopRecording = useCallback(
+    () => controller.stopRecording(),
+    [controller],
+  );
 
   // Self-protection: if a consumer unmounts while recording is active (e.g.
   // navigates away mid-shadowing), tear down the MediaRecorder, the pending
@@ -71,9 +222,9 @@ export function useAudioRecorder(messages?: AudioRecorderMessages) {
   // eventually calls recorder.stop().
   useEffect(() => {
     return () => {
-      stopRecordingRef.current();
+      controller.dispose();
     };
-  }, []);
+  }, [controller]);
 
   return { startRecording, stopRecording, isRecording };
 }

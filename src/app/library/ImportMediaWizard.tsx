@@ -44,7 +44,9 @@ export default function ImportMediaWizard({ initialOpen = false, onRecoveryChang
   const providerBlocked = providerMissing && Boolean(media) && !isVideoMedia;
 
   useEffect(() => {
-    if (initialOpen) setOpen(true);
+    if (!initialOpen) return;
+    const timer = window.setTimeout(() => setOpen(true), 0);
+    return () => window.clearTimeout(timer);
   }, [initialOpen]);
 
   const chooseMedia = (file: File | undefined) => {

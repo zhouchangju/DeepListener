@@ -39,7 +39,7 @@ async function listBackups(root: string) {
   const backups: Array<{ id: string; createdAt: string; fileCount: number; bytes: number }> = [];
   for (const entry of entries) {
     if (!entry.isDirectory() || !BACKUP_ID_RE.test(entry.name)) continue;
-    const backupPath = path.join(directory, entry.name);
+    const backupPath = path.join(/* turbopackIgnore: true */ directory, entry.name);
     const validation = await validateBackup(backupPath);
     if (!validation.ok) continue;
     let bytes = 0;
@@ -75,7 +75,10 @@ export async function POST(request: Request) {
 
     if (action === "create") {
       const id = `backup-${new Date().toISOString().replace(/[^0-9]/g, "")}-${randomUUID().slice(0, 8)}`;
-      const result = await createBackup({ source: layout, destination: path.join(directory, id) });
+      const result = await createBackup({
+        source: layout,
+        destination: path.join(/* turbopackIgnore: true */ directory, id),
+      });
       if (!result.ok) return Response.json({ error: "Backup could not be created", reason: result.reason }, { status: 409 });
       return Response.json({
         backup: {
@@ -93,7 +96,7 @@ export async function POST(request: Request) {
       }
       const stagingId = safeImportStageId(body.stagingId);
       if (!stagingId) return Response.json({ error: "Invalid backup staging" }, { status: 400 });
-      const stagingPath = path.join(directory, stagingId);
+      const stagingPath = path.join(/* turbopackIgnore: true */ directory, stagingId);
       const validation = await validateBackup(stagingPath);
       if (!validation.ok) {
         await rm(stagingPath, { recursive: true, force: true }).catch(() => undefined);
@@ -101,7 +104,7 @@ export async function POST(request: Request) {
       }
       const id = `backup-${new Date().toISOString().replace(/[^0-9]/g, "")}-${randomUUID().slice(0, 8)}`;
       try {
-        await rename(stagingPath, path.join(directory, id));
+        await rename(stagingPath, path.join(/* turbopackIgnore: true */ directory, id));
       } catch {
         return Response.json({ error: "Imported backup could not be stored" }, { status: 409 });
       }
@@ -122,7 +125,7 @@ export async function POST(request: Request) {
       }
       const backupId = safeBackupId(body.backupId);
       if (!backupId) return Response.json({ error: "Invalid backup" }, { status: 400 });
-      const backupPath = path.join(directory, backupId);
+      const backupPath = path.join(/* turbopackIgnore: true */ directory, backupId);
       const stageId = safeStageId(body.stageId);
       if (!stageId) {
         const staged = await stageRestore({ backupPath, targetRoot: layout.root });
@@ -136,7 +139,10 @@ export async function POST(request: Request) {
       }
 
       const stage = await inspectRestoreStage({
-        stagingPath: path.join(path.dirname(layout.root), stageId),
+        stagingPath: path.join(
+          /* turbopackIgnore: true */ path.dirname(layout.root),
+          stageId,
+        ),
         targetRoot: layout.root,
       });
       if (!stage) return Response.json({ error: "Restore stage expired or invalid" }, { status: 409 });
@@ -153,7 +159,10 @@ export async function POST(request: Request) {
       }
       const stageId = safeStageId(body.stageId);
       if (!stageId) return Response.json({ error: "Invalid restore stage" }, { status: 400 });
-      const discarded = await discardRestoreStage(path.join(path.dirname(layout.root), stageId));
+      const discarded = await discardRestoreStage(path.join(
+        /* turbopackIgnore: true */ path.dirname(layout.root),
+        stageId,
+      ));
       return Response.json({ discarded }, { status: discarded ? 200 : 404 });
     }
 

@@ -63,8 +63,8 @@ mac:
   # Alpha: gatekeeper entitlements allow the unsigned helper tools to run.
   # Remove before a signed release if not needed.
   gatekeeperAssess: false
-  # Notarization is opt-in via env (see header comment).
-  notarize: false
+  # Notarization stays opt-in: electron-builder activates it only when the
+  # Apple credentials named in the header are present.
 
 # DMG layout — a single drag-to-Applications tile.
 dmg:

@@ -30,3 +30,15 @@ test("edit vault modal keeps parsed server errors visible in toasts", () => {
     /catch \(error\) \{\s*toast\.error\(error instanceof Error \? error\.message : t\("saveFailed"\)\);/,
   );
 });
+
+test("edit vault modal owns one keyed editing session without mirroring item props", () => {
+  const source = readFileSync(new URL("./EditVaultModal.tsx", import.meta.url), "utf8");
+  const vaultParent = readFileSync(new URL("../../app/vault/VaultListClient.tsx", import.meta.url), "utf8");
+  const reviewParent = readFileSync(new URL("../../app/review/ReviewClient.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /useState<string\[\]>\(\(\) => item\?\.tags/);
+  assert.match(source, /useState\(\(\) => item\?\.difficulty/);
+  assert.doesNotMatch(source, /setSelectedTags\(item\.tags/);
+  assert.match(vaultParent, /<EditVaultModal[\s\S]*key=\{editingItem\.id\}[\s\S]*isOpen/);
+  assert.match(reviewParent, /<EditVaultModal[\s\S]*key=\{current\.id\}[\s\S]*isOpen/);
+});

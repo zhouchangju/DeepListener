@@ -9,7 +9,7 @@ DeepListener is a local-first, sentence-level English listening trainer. It brea
 - **Multi-provider transcription:** OpenAI / Deepgram / Google, chosen via environment variable.
 - License: [MIT](LICENSE).
 
-> **Current distribution status (2026-08-05):** The latest tagged client, `v0.3.0-alpha.2`, is an unsigned macOS Apple Silicon internal alpha built from the current source. Windows has no packaged client yet; Windows users can use DeepListener today by running the Server edition from source as described below.
+> **Current distribution status (reviewed 2026-08-12):** The latest tagged client, `v0.3.0-alpha.2`, is an unsigned macOS Apple Silicon internal alpha built from its tagged source. `main` contains later, unreleased changes. Windows has no packaged client yet; Windows users can run the Server edition from source as described below.
 
 <p align="center">
   <img src="public/demo/readme-core-workflow.png" alt="DeepListener core workflow: Library, sentence-level Practice, and Shadowing Mode" width="900" />
@@ -21,11 +21,11 @@ DeepListener is a local-first, sentence-level English listening trainer. It brea
 
 ### 1. Desktop client (macOS Apple Silicon, internal alpha)
 
-The latest tagged [release DMG](https://github.com/zhouchangju/DeepListener/releases) is `v0.3.0-alpha.2`. It is an unsigned macOS Apple Silicon internal alpha built from the current source. No Node.js or Prisma setup is required. Video import and generated-audio export use an existing Homebrew FFmpeg/ffprobe installation in this internal alpha; without it, basic audio practice still works but those optional tools are reported as limited.
+The latest tagged [release DMG](https://github.com/zhouchangju/DeepListener/releases) is `v0.3.0-alpha.2`. It is an unsigned macOS Apple Silicon internal alpha built from that tag; later changes on `main` are not part of the DMG. No Node.js or Prisma setup is required. Video import and generated-audio export use an existing Homebrew FFmpeg/ffprobe installation in this internal alpha; without it, basic audio practice still works but those optional tools are reported as limited.
 
 The client bundles an 18.4-second Piper-generated spoken-English demo with six sentence cues, so you can try the sentence-level listening loop without a provider key or media import. To practice on real material, open `/library` and choose **Import Media**.
 
-All user data (SQLite database, uploaded media, exported audio) lives under the OS user-data directory — nothing is sent to a DeepListener server. Packaged macOS builds store provider credentials in macOS Keychain; source runs use a local access-restricted file. Transcription is still BYO key; configure it on the in-app `/setup` page.
+The managed SQLite database, imported media, backups, logs, and settings live under the OS user-data directory. Generated audio/text downloads use the browser/Electron download destination chosen by the user; redacted diagnostics default to the app data `exports/` folder. Nothing is sent to a DeepListener server. Packaged macOS builds store provider credentials in macOS Keychain; source runs use a local access-restricted file. Transcription is still BYO key; configure it on the in-app `/setup` page.
 
 ### 2. From source (developers and Windows users)
 
@@ -61,10 +61,11 @@ npm run test:ci
 
 ## Key features
 
-- **Generic audio / video intensive listening:** import local audio, MP4, and WebM. One file maps to one Track (no Course/Lesson domain concepts). Video derives an MP3 audio track; embedded subtitles are preferred when parseable, otherwise the derived audio is transcribed. In Practice the video is the single playback clock — waveform, subtitles, sentence seeking, rate, and loop all share one timeline.
-- **Multi-provider transcription:** choose `openai` / `deepgram` / `google` via `TRANSCRIPTION_PROVIDER`; defaults to `deepgram` (word-level timestamps, usually needs no proxy) when unset, falls back to `openai` for unknown values. Deepgram combines word-level timestamps with local re-segmentation to handle very long sentences.
+- **Recoverable audio / video import:** import local audio, MP4, and WebM. One file maps to one Track (no Course/Lesson domain concepts). Single-file imports retain operation-owned staging on interruption/provider failure so you can retry, change provider, attach SRT/VTT subtitles, or cancel. Video derives an MP3 audio track; embedded subtitles are preferred when parseable, otherwise the derived audio is transcribed. In Practice the video is the single playback clock — waveform, subtitles, sentence seeking, rate, and loop all share one timeline.
+- **Multi-provider transcription:** choose `openai` / `deepgram` / `google` via `TRANSCRIPTION_PROVIDER`; it defaults to `deepgram` when unset and rejects unsupported values instead of silently switching providers. Deepgram combines word-level timestamps with local re-segmentation to handle very long sentences.
 - **Waveform practice workbench:** right-drag pan, scroll zoom, drag-select to loop, 0.5x–2.0x rate; blind mode blurs the text; difficulty grading (`Normal` / `Hard` / `Very Hard`); multi-stage status flow `UNLEARNT → INTENSIVE → ANALYSIS → SHADOWING → SPEED_SHADOWING → PARAPHRASE → LEARNT`.
-- **Shadowing console:** original-vs-recording dual-waveform comparison; per-sentence loop, interruptible recording, live progress; in-memory slicing for zero-latency sentence switching.
+- **Shadowing and Dictation:** original-vs-recording dual-waveform comparison, per-sentence loop, interruptible recording, and in-memory slicing; Dictation plays the sentence, accepts a typed answer, and compares words locally without AI cloze generation.
+- **First-use and data safety:** guided onboarding, an offline Demo, readiness checks, explicit provider configuration/testing, redacted diagnostics, and staged local backup/restore controls on `/setup`.
 - **Library management:** archive / hard-delete, filter by `trackType` / `trackTopic`, per-Track notes, rename, multi-select sequential playback, responsive mobile layout.
 - **Attribution diagnostics:** forces you to record *why* you didn't hear something (linking, vocab, speed, accent, …).
 - **FSRS-4.5 spaced review (Vault):** `Again` / `Hard` are remapped to 5 / 15 minute short-interval relearn. Export all / due / single-Track / filtered sentence audio, and text notes grouped by tag / difficulty / Track / date.
@@ -147,12 +148,12 @@ For an unpacked `.app` (faster iteration), use `npm run desktop:dist -- --dir --
 
 ## Repository layout
 
-- `/src/app`: Next.js App Router pages and APIs. The root path is the product landing page; `setup` provides read-only environment diagnostics. Main app pages: `library`, `practice/[id]`, `review`, `vault`, `dashboard`, `dashboard/symphony`.
-- `/src/app/api`: route handlers for upload, export, Vault, Review, Study Time, Track, Sentence, Symphony state, and byte-range media serving.
+- `/src/app`: Next.js App Router pages and APIs. The root path is the product landing page; `setup` combines read-only readiness evaluation with explicit provider, diagnostics, backup/restore, and Demo actions. Main app pages: `library`, `practice/[id]`, `review`, `vault`, `dashboard`, `dashboard/symphony`.
+- `/src/app/api`: route handlers for recoverable imports, provider setup, backup/diagnostics, media streaming, export, Vault, Review, Study Time, Track, Sentence, Demo, and Symphony state.
 - `/src/components/feature`: business components for intensive practice, Shadowing, review, rich-text notes, waveform player.
 - `/src/components/theme`: global theme provider and the top-right day/night toggle.
 - `/src/components/ui`: primitive UI components (Button, Card, Dialog, Dropdown, Progress, Skeleton, …).
-- `/src/lib`: Prisma client, API schema/response helpers, upload safety policy, audio utils, FSRS, text/HTML utilities, and transcription providers.
+- `/src/lib`: Prisma/runtime paths, recoverable imports, backup/migration/recovery, local settings/secrets, diagnostics, API helpers, media/audio utilities, FSRS, text/HTML utilities, and transcription providers.
 - `/src/lib/transcription`: `openai` / `deepgram` / `google` provider implementations behind a single factory.
 - `/src/symphony`: local Symphony runner / orchestrator / tracker / workspace (developer tooling, not part of the learner's main flow).
 - `/public/uploads`: original audio and video-derived audio; user data, gitignored.

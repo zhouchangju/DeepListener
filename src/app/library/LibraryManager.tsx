@@ -12,6 +12,7 @@ import { downloadResponseBlob } from "@/lib/client-download";
 import { requireOkResponse } from "@/lib/client-response";
 import { useTranslations } from "next-intl";
 import { presetTrackTypes, presetTrackTopics } from "@/lib/track-taxonomy";
+import { endOfLocalDate, startOfLocalDate } from "@/lib/local-day";
 
 interface Track {
     id: string;
@@ -62,13 +63,14 @@ export default function LibraryManager({ tracks }: LibraryManagerProps) {
         
         if (dateFrom) {
             const trackDate = new Date(t.createdAt);
-            const fromDate = new Date(dateFrom);
+            const fromDate = startOfLocalDate(dateFrom);
+            if (!fromDate) return false;
             if (trackDate < fromDate) return false;
         }
         if (dateTo) {
             const trackDate = new Date(t.createdAt);
-            const toDate = new Date(dateTo);
-            toDate.setHours(23, 59, 59, 999);
+            const toDate = endOfLocalDate(dateTo);
+            if (!toDate) return false;
             if (trackDate > toDate) return false;
         }
 

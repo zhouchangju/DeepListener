@@ -22,3 +22,11 @@ test("vault list delegates mutation response parsing to the shared helper", () =
   assert.match(clientSource, /requireOkResponse\(res,\s*t\("archiveFailed"\)\)/);
   assert.doesNotMatch(clientSource, /if \(!res\.ok\) throw new Error\(\)/);
 });
+
+test("vault list remounts an item's lazy note cache after a saved edit", () => {
+  const clientSource = readFileSync(new URL("./VaultListClient.tsx", import.meta.url), "utf8");
+
+  assert.match(clientSource, /key=\{`\$\{item\.id\}:\$\{noteVersions\[item\.id\] \?\? 0\}`\}/);
+  assert.match(clientSource, /\[editingItem\.id\]: \(versions\[editingItem\.id\] \?\? 0\) \+ 1/);
+  assert.match(clientSource, /router\.refresh\(\)/);
+});

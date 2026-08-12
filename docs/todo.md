@@ -25,13 +25,17 @@
 
 ## 🚀 托福/C1 进阶功能 (New Ideas A2->C1)
 - [ ] **语境生词本 (Contextual Audio Vocab)**: 关联单词与 3-5秒音频切片，支持“只听声音”猜词复习模式。
-- [ ] **听写/挖空模式 (Dictation/Cloze)**: AI 智能挖空实词/难点词，强制拼写输入，针对性训练听音辨义。
+- [ ] **智能挖空模式 (AI Cloze)**: 在已实现的本地逐句 Dictation 输入/对比基础上，评估是否需要 AI 自动选择挖空词；这是独立的未来能力，不能与现有 Dictation 混为一谈。
 - [ ] **AI 托福出题官 (AI Examiner)**: 利用 AI 分析全文，自动生成托福格式选择题（主旨/细节/推断）及逻辑大纲。
 - [ ] **口语/跟读 AI 评分 (Speaking Assessment)**: ASR 识别对比 Shadowing 录音与原文准确率，分析语速与停顿。
 
 ## 🚧 待解决/优化 (Pending)
 - [ ] **PWA 安装**：Android 局域网 http 环境下无法显示图标 (需 HTTPS)。
 - [ ] **波形圈选偶发异常**：虽然已修复大部分，但在极快操作下仍有微小概率出现选区漂移。
+- [ ] **Desktop 打包器安全升级**：在下一次生成 macOS 安装包前，将 `electron-builder` 25 隔离升级到 26.15.3+，并在真实 macOS arm64 上验证 `.app`、DMG、启动、签名和公证；当前 12 项审计告警均位于仅供打包使用的 devDependency 链，应用运行时审计为 0。
+- [ ] **媒体命令层迁移**：`fluent-ffmpeg` 已被上游弃用；用显式 `ffmpeg`/`ffprobe` 进程封装替换前，需覆盖导入、字幕探测、导出、超时、退出码和路径转义回归。
+- [ ] **跨主机时区契约**：当前日期筛选和 Dashboard 使用运行所在设备的本地日历日，适合本机/桌面模式；若支持服务端与浏览器处于不同时区的远程部署，需引入明确的用户 IANA 时区并贯穿查询、聚合和 UI。
+- [ ] **构建链小版本验收**：下一次允许执行冷生产构建时，评估 `lightningcss-wasm` 1.33.x，并与 standalone 边界审计一起验证；不要仅更新锁文件后宣称完成。
 
 ## 📅 未来规划 (Roadmap)
 - [ ] **复习策略调优**：继续微调 FSRS 参数、队列策略与复习统计。
@@ -49,4 +53,4 @@
 - 细粒度依赖、并行 lane、文件所有权与验证：[tasks.md](../openspec/changes/desktop-first-distribution/tasks.md)
 
 ---
-*Last Updated: 2026-07-22*
+*Last Updated: 2026-08-12*
