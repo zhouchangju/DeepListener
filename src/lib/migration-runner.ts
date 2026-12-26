@@ -56,8 +56,12 @@ const TRACKING_TABLE = "_deeplistener_migrations";
  * history and none of the final FSRS state columns. Recovery is intentionally
  * limited to the exact schema fingerprint and exact historical migration list.
  */
-const KNOWN_LEGACY_SCHEMA_SHA256 =
-  "9fe35c855b74eb61159c37255e4c720c93dc1e2c4df69121dfdbc1856c521658";
+// Both exact profiles shipped in the repository. Replaying the frozen
+// prefix on Node 22 yields the first one. 55857db recorded the second.
+const KNOWN_LEGACY_SCHEMAS = new Set([
+  "f3683a56bee9c387122575bca87c3c30e47d47ea1a51a5104329b503d176c9d5",
+  "9fe35c855b74eb61159c37255e4c720c93dc1e2c4df69121dfdbc1856c521658",
+]);
 const KNOWN_LEGACY_MIGRATIONS = [
   "20260124102615_init",
   "20260125014852_add_is_archived",
@@ -212,7 +216,7 @@ function decideLegacyBaseline(
   if (already.size > 0 || snapshot.objectCount === 0) {
     return { ok: true, baseline: false };
   }
-  if (snapshot.fingerprint !== KNOWN_LEGACY_SCHEMA_SHA256) {
+  if (!KNOWN_LEGACY_SCHEMAS.has(snapshot.fingerprint)) {
     return {
       ok: false,
       error: "Untracked schema does not match the known legacy Desktop schema; refusing automatic migration.",
