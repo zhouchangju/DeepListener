@@ -1,0 +1,436 @@
+.dialog {
+  --coal: #1b3333;
+  --mentor: #136a5d;
+  --base: #fffefa;
+  --light: #edf6f1;
+  --hair: #d7e5de;
+  --gray: #536965;
+  --amber: #8e571b;
+  background: var(--base);
+  color: var(--coal);
+  width: min(790px, 96vw);
+  height: min(855px, 91dvh);
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  box-shadow: 0 28px 120px #11291e55;
+  overflow: hidden;
+  padding: 0;
+  margin: auto;
+  font:
+    16px/1.64 system-ui,
+    -apple-system,
+    sans-serif;
+  isolation: isolate;
+}
+.dialog[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  animation: show 0.22s ease-out;
+}
+.dialog::backdrop {
+  background: #0a272a78;
+  backdrop-filter: blur(4px);
+}
+:global(.dark) .dialog {
+  --base: #152826;
+  --light: #223f3d;
+  --mentor: #97dfce;
+  --coal: #f0f8f7;
+  --hair: #39504a;
+  --gray: #b7cdc8;
+  --amber: #f5ca97;
+}
+.dialog * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.dialog h2 {
+  font:
+    600 24px/1.3 Georgia,
+    "Songti SC",
+    serif;
+  margin: 0 0 14px;
+}
+.dialog h3 {
+  margin: 9px 0;
+  font-size: 18px;
+}
+.dialog p,
+.dialog blockquote {
+  margin: 7px 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dialog small {
+  display: block;
+  color: var(--gray);
+  font: 13px/1.58 system-ui;
+}
+.dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 39px;
+  padding: 7px 12px;
+  color: var(--mentor);
+  background: var(--base);
+  border: 1px solid var(--hair);
+  border-radius: 11px;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+  text-align: center;
+}
+:where(.dialog) button[aria-pressed="true"],
+:where(.dialog) button:not(:disabled):hover {
+  background: var(--light);
+  color: var(--mentor);
+  border-color: var(--mentor);
+}
+.dialog button:disabled {
+  cursor: default;
+  opacity: 0.53;
+}
+.dialog :is(button, select, textarea, input):focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.dialog .primary,
+.dialog .primary:not(:disabled):hover {
+  background: var(--mentor);
+  color: var(--base);
+  font-weight: 600;
+}
+.dialog input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--mentor);
+}
+.dialog textarea,
+.dialog select,
+.dialog input:not([type="checkbox"], [type="range"]) {
+  display: block;
+  width: 100%;
+  background: var(--base);
+  font: 16px/1.55 system-ui;
+  border: 1px solid var(--hair);
+  border-radius: 11px;
+  color: var(--coal);
+  padding: 10px 13px;
+  resize: vertical;
+}
+.head,
+.tabs,
+.row,
+.flex,
+.suggestions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.head,
+.row {
+  justify-content: space-between;
+}
+.head {
+  padding: 18px 24px 8px;
+  background: linear-gradient(150deg, var(--light), var(--base));
+  font-size: 19px;
+}
+.head b {
+  letter-spacing: 0.03em;
+}
+.head button {
+  border: 0;
+  background: transparent;
+}
+.head small {
+  margin-left: 6px;
+  letter-spacing: 0.05em;
+}
+.mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #174942;
+  background: linear-gradient(130deg, #8cc5b4, #fefff8 35%, #b5e1d5 60%, #f3cd99);
+  box-shadow:
+    0 3px 9px #17594013,
+    inset 0 0 0 1px #72b3a866;
+}
+.tabs {
+  gap: 5px;
+  padding: 8px 20px 13px;
+  border-bottom: 1px solid var(--hair);
+  justify-content: flex-start;
+}
+.tabs button[aria-pressed="true"] {
+  border-color: var(--mentor);
+}
+.tabs button {
+  border-color: transparent;
+  padding: 7px 10px;
+}
+.body {
+  padding: 22px 28px 42px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.row {
+  margin-bottom: 12px;
+}
+.row strong {
+  font:
+    600 19px/1.4 Georgia,
+    "Songti SC",
+    serif;
+}
+.flex {
+  margin: 8px 0;
+}
+.suggestions {
+  margin-top: 12px;
+  gap: 6px;
+}
+.suggestions button {
+  border: 0;
+  background: var(--light);
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  margin: 17px 0 11px;
+}
+.preview,
+.ticket {
+  border: 1px solid var(--hair);
+  border-radius: 13px;
+  padding: 12px 15px;
+  margin: 12px 0;
+}
+.preview {
+  font-size: 14px;
+  max-height: 280px;
+  overflow: auto;
+}
+.preview summary,
+.dialog summary {
+  cursor: pointer;
+  color: var(--mentor);
+}
+.preview b {
+  display: block;
+  margin-top: 12px;
+}
+.setup {
+  margin: 15px 0;
+}
+.setup .row {
+  flex-wrap: nowrap;
+  margin-bottom: 7px;
+}
+.setup .row button {
+  flex-shrink: 0;
+}
+.setup label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--amber);
+  margin: 8px 0;
+}
+.setup select {
+  font-size: 14px;
+}
+.answer,
+.notice {
+  padding: 18px;
+  background: var(--light);
+  border-radius: 16px;
+  scroll-margin-top: 16px;
+}
+.answer {
+  margin-top: 20px;
+  border: 1px solid var(--hair);
+}
+.answer blockquote {
+  padding: 9px 14px;
+  border-left: 3px solid var(--mentor);
+  background: var(--base);
+  font:
+    17px/1.63 Georgia,
+    "Songti SC",
+    serif;
+}
+.answer .question {
+  font-weight: 600;
+}
+.dialog [role="alert"] {
+  color: var(--amber);
+}
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mentor);
+}
+.thinking:before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%, #fff, transparent 36%),
+    conic-gradient(#20796b, #c2e7dc, #c6955b, #20796b);
+  animation: rotate 2.4s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 640px) {
+  .dialog {
+    width: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .head {
+    padding: 8px 13px 4px;
+    font-size: 17px;
+  }
+  .head small {
+    font-size: 12px;
+  }
+  .mark {
+    width: 27px;
+    height: 27px;
+  }
+  .body {
+    padding: 15px 13px 38px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    padding: 4px 9px 8px;
+  }
+  .tabs button {
+    padding: 6px 3px;
+    min-height: 36px;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .tabs button svg {
+    display: none;
+  }
+  .row strong {
+    font-size: 17px;
+  }
+  .row button {
+    font-size: 13px;
+  }
+  .answer {
+    padding: 12px;
+  }
+  .flex {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .thinking:before {
+    animation: none;
+  }
+}
+.prior {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.dialog .prior input,
+.dialog .setup input {
+  width: 17px;
+  height: 17px;
+  min-height: auto;
+  flex: none;
+  accent-color: var(--mentor);
+}
+
+.config {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 9px;
+}
+.config summary {
+  color: var(--mentor);
+}
+.config p,
+.config small {
+  margin-top: 7px;
+}
+.dialog :is(h2, h3, strong, b) {
+  font-weight: 620;
+}
+@media (min-width: 641px) {
+  .dialog .tabs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .tabs button {
+    padding-inline: 5px;
+  }
+}
+.subscription {
+  padding: 10px 0;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+}
+.subscription span {
+  text-align: right;
+}
+.subscription small {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+}
+.setup label {
+  margin-top: 10px;
+}
+.setup .suggest {
+  border: 0;
+  background: var(--light);
+  margin: 6px 0;
+}
+.compare {
+  background: var(--base);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.compare strong {
+  display: block;
+  color: var(--mentor);
+  margin-top: 14px;
+}

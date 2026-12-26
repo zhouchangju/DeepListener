@@ -1,0 +1,258 @@
+.reader {
+  --ink: #192d32;
+  --pine: #106659;
+  --mist: #e3f2ed;
+  --brass: #9c6228;
+  --subtle: #56696b;
+  --line: #dbe4df;
+  --paper: #fffefa;
+  --accent: #106659;
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(16px, 4%, 32px);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+:global(.dark) .reader {
+  --ink: #e4eeeb;
+  --pine: #90dbca;
+  --mist: #233f39;
+  --brass: #efbd85;
+  --subtle: #a9bbb7;
+  --line: #354b47;
+  --paper: #162522;
+  --accent: #186e60;
+}
+
+.reader button {
+  cursor: pointer;
+}
+
+.reader button:disabled {
+  cursor: default;
+  opacity: .57;
+}
+
+.reader :is(button, textarea):focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 3px;
+}
+
+.row, .footer, .tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.header h2 {
+  font: 600 clamp(25px, 4vw, 32px)/1.24 Georgia, "Times New Roman", serif;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin: 8px 0 20px;
+  text-wrap: balance;
+}
+
+.label {
+  color: var(--brass);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.levels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  background: var(--mist);
+  border-radius: 9px;
+  gap: 2px;
+}
+
+.levels button {
+  color: var(--pine);
+  border-radius: 6px;
+  font-size: 14px;
+  padding: 5px clamp(8px, 2vw, 16px);
+  line-height: 1.6;
+}
+
+.levels [aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 3px #142e2a1f;
+  font-weight: 600;
+}
+
+.track {
+  display: flex;
+  gap: 4px;
+  margin: 7px 0 3px;
+}
+
+.track button {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+}
+
+.track button::before {
+  display: block;
+  content: "";
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.track [aria-current]::before, .track button:hover::before {
+  background: var(--pine);
+}
+
+.english, .passage {
+  font: 400 19px/1.8 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+}
+
+.passage {
+  margin: 14px 0 10px;
+  line-height: 1.9;
+}
+
+.passage:lang(zh) {
+  font: 400 18px/2 "Songti SC", SimSun, serif;
+}
+
+.reader .word {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  color: inherit;
+  cursor: help;
+  user-select: text;
+  vertical-align: baseline;
+}
+
+.reader code, .reader .word:is(:hover, :focus-visible) {
+  color: var(--pine);
+  background: var(--mist);
+}
+
+.reader code {
+  font-size: .86em;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.tools {
+  justify-content: flex-start;
+  gap: 4px 22px;
+}
+
+.action, .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--pine);
+}
+
+.action:enabled:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.primary {
+  padding: 8px 16px;
+  color: white;
+  background: var(--accent);
+  border-radius: 8px;
+}
+
+.primary:enabled:hover {
+  background: #09554a;
+}
+
+.footer {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.test > .english {
+  margin: 12px 0 20px;
+}
+
+.test label, .review h3 {
+  display: block;
+  color: var(--pine);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.test textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 7px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 17px/1.7 Georgia, "Times New Roman", serif;
+  resize: vertical;
+}
+
+.test textarea:read-only {
+  background: var(--mist);
+}
+
+.review {
+  margin: 24px 0;
+}
+
+.review p {
+  margin: 8px 0;
+}
+
+.sentence {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.sentence .english {
+  margin-bottom: 0;
+  border-left: 3px solid var(--pine);
+  padding-left: 14px;
+}
+
+.sentence .action {
+  min-height: 34px;
+  margin-left: 16px;
+  font-size: 13px;
+}

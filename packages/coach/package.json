@@ -1,0 +1,23 @@
+{
+  "name": "@deeplistener/coach",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./panel": "./CoachPanel.tsx",
+    "./prompt": "./prompt.ts",
+    "./memory": "./memory.ts",
+    "./launcher": "./Launcher.tsx"
+  },
+  "dependencies": {
+    "@deeplistener/course-kit": "0.1.0",
+    "zod": "^4.3.6",
+    "@deeplistener/writing": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "lucide-react": ">=0.563.0",
+    "react-dom": ">=19"
+  }
+}

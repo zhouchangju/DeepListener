@@ -31,7 +31,7 @@ function escapeForTestGlob(filePath) {
   return filePath.replace(/[?*[\]{}]/g, (ch) => `[${ch}]`);
 }
 
-const testRoots = [path.join(process.cwd(), "src"), path.join(process.cwd(), "desktop")];
+const testRoots = [path.join(process.cwd(), "src"), path.join(process.cwd(), "desktop"), path.join(process.cwd(), "packages")];
 const testFiles = testRoots.flatMap((root) => collectTestFiles(root)).sort();
 
 if (testFiles.length === 0) {

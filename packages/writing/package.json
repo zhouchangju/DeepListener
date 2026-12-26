@@ -1,0 +1,16 @@
+{
+  "name": "@deeplistener/writing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.tsx",
+    "./task": "./task.ts"
+  },
+  "dependencies": {
+    "@deeplistener/course-kit": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

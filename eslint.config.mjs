@@ -23,7 +23,18 @@ const eslintConfig = defineConfig([
     },
   },
   // Override default ignores of eslint-config-next.
+  {
+    files: ["packages/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.ts","**/*.test.tsx"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [{
+        group: ["@/*", "node:*", "next", "next/*", "**/src/app/**", "**/src/lib/**"],
+        message: "Pass host state and device capabilities into shared study packages."
+      }] }]
+    }
+  },
   globalIgnores([
+    "apps/pocket/dist/**", "apps/pocket/android/**", ".tmp/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     ".worktrees/**",

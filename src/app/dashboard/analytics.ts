@@ -36,9 +36,6 @@ export interface DashboardReviewItem {
 }
 
 interface BuildDashboardDataInput {
-  countdownDays: number;
-  reached: boolean;
-  targetDateLabel: string;
   tracks: DashboardTrack[];
   tags: DashboardTag[];
   totalSentences: number;
@@ -61,9 +58,6 @@ export function formatDuration(seconds: number): string {
 }
 
 export function buildDashboardData({
-  countdownDays,
-  reached,
-  targetDateLabel,
   tracks,
   tags,
   totalSentences,
@@ -78,13 +72,8 @@ export function buildDashboardData({
   const learntCount = tracks.filter((track) => track.status === "LEARNT").length;
 
   return {
-    countdownDays,
-    reached,
-    targetDateLabel,
     learntCount,
-    progressPercent: Math.min(Math.round((learntCount / 100) * 100), 100),
     totalHours,
-    c1Progress: Math.min((totalHours / 400) * 100, 100),
     totalTracks: tracks.length,
     totalSentences,
     stabilityData: buildStabilityData(allReviewItems),

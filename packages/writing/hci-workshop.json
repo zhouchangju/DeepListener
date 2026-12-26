@@ -1,0 +1,4882 @@
+[
+  {
+    "unit": 1,
+    "title": "还书机吞进书后发生了什么",
+    "brief": "At Ridge Library, a slot takes a book before the loan record changes. The old kiosk flashes green when its sensor sees the cover. The trial kiosk names the book and shows Pending until the catalog replies. Staff staged 20 returns per kiosk at each of three catalog delays. The chart counts borrowers who checked their account again before the reply. At eight seconds, four trial users walked away while the screen still said Pending. One thought the title meant the loan had cleared. Before insertion, three newcomers looked for a scan button on the old kiosk. The same borrowers always tried that kiosk first. Two fictional readings offer different priorities. Leda Marr (2023) argues that immediate signs of receipt stop users from repeating work. Ivo Pell (2025) argues that people need a separate cue for the moment responsibility ends.",
+    "chart": {
+      "caption": "Returns with an account recheck before the reply out of 20",
+      "columns": [
+        "Catalog delay",
+        "Green flash",
+        "Named status"
+      ],
+      "rows": [
+        [
+          "1 second",
+          2,
+          1
+        ],
+        [
+          "4 seconds",
+          9,
+          4
+        ],
+        [
+          "8 seconds",
+          15,
+          8
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[People] knew what they wanted to do but could not find [control].",
+        "pairs": [
+          [
+            "乘客知道自己想做什么，却找不到换座选项。",
+            "Riders knew what they wanted to do but could not find the option to switch seats."
+          ],
+          [
+            "编辑知道自己想做什么，却找不到裁剪工具。",
+            "Editors knew what they wanted to do but could not find the crop tool."
+          ],
+          [
+            "访客知道自己想做什么，却找不到开门按钮。",
+            "Visitors knew what they wanted to do but could not find the door release."
+          ]
+        ]
+      },
+      {
+        "frame": "The gulf of execution widened when [change].",
+        "pairs": [
+          [
+            "工具栏隐藏标签后，执行鸿沟变大了。",
+            "The gulf of execution widened when the toolbar hid its labels."
+          ],
+          [
+            "续借图书改用手势后，执行鸿沟变大了。",
+            "The gulf of execution widened when renewing a book required a gesture."
+          ],
+          [
+            "取消选项移到设置里后，执行鸿沟变大了。",
+            "The gulf of execution widened when the cancellation option moved into settings."
+          ]
+        ]
+      },
+      {
+        "frame": "[Signal] told users that [event] had begun.",
+        "pairs": [
+          [
+            "一声短响让用户知道扫描已经开始。",
+            "A short beep told users that the scan had begun."
+          ],
+          [
+            "振动让用户知道录音已经开始。",
+            "A vibration told users that recording had begun."
+          ],
+          [
+            "闪动的圆点让用户知道同步已经开始。",
+            "A pulsing dot told users that synchronization had begun."
+          ]
+        ]
+      },
+      {
+        "frame": "Until [cue], [people] had no way to tell whether [result].",
+        "pairs": [
+          [
+            "在收据出现前，捐赠人无法判断捐款是否到账。",
+            "Until a receipt appeared, donors had no way to tell whether the charity had received the money."
+          ],
+          [
+            "在门闩弹开前，骑手无法判断锁是否接受了密码。",
+            "Until the latch clicked open, cyclists had no way to tell whether the lock had accepted the code."
+          ],
+          [
+            "在新座位图加载前，职员无法判断升级是否成功。",
+            "Until the new seat map loaded, agents had no way to tell whether the seat upgrade had gone through."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] interpreted [cue] as [meaning].",
+        "pairs": [
+          [
+            "旅客把绿灯理解为可以登机的信号。",
+            "Travelers interpreted the green light as permission to board."
+          ],
+          [
+            "学生把空白页面理解为提交失败的迹象。",
+            "Students interpreted the blank page as a sign that submission had failed."
+          ],
+          [
+            "店员把提示音理解为付款成功的凭据。",
+            "Clerks interpreted the chime as proof of payment."
+          ]
+        ]
+      },
+      {
+        "frame": "By the time [event], [people] had already [reaction].",
+        "pairs": [
+          [
+            "排队号出现时，顾客已经又取了一张票。",
+            "By the time a queue number appeared, customers had already taken another ticket."
+          ],
+          [
+            "下载通知弹出时，读者已经离开网页。",
+            "By the time the download notice popped up, readers had already left the page."
+          ],
+          [
+            "地图刷新时，司机已经重新输入地址。",
+            "By the time the map refreshed, drivers had already reentered the address."
+          ]
+        ]
+      },
+      {
+        "frame": "[Feedback] confirmed receipt without indicating [detail].",
+        "pairs": [
+          [
+            "自动回复确认已收到申请，却没说明还要等多久。",
+            "The automatic reply confirmed receipt without indicating how long the wait would be."
+          ],
+          [
+            "勾号表示已收到消息，却没说明谁读过。",
+            "The check mark confirmed receipt without indicating who had read the message."
+          ],
+          [
+            "回执表示已收到文件，却没说明文件能否打开。",
+            "The acknowledgment confirmed receipt without indicating whether the file would open."
+          ]
+        ]
+      },
+      {
+        "frame": "We traced [behavior] to the interval between [start] and [end].",
+        "pairs": [
+          [
+            "我们发现重复按键发生在选楼层和按钮亮起之间。",
+            "We traced repeated presses to the interval between floor selection and the button lighting up."
+          ],
+          [
+            "我们发现旅客的迟疑发生在扫描和闸门开启之间。",
+            "We traced travelers' hesitation to the interval between the scan and the gate opening."
+          ],
+          [
+            "我们发现用户在刷卡后、余额更新前反复查看。",
+            "We traced repeated checks to the interval between the card tap and the balance update."
+          ]
+        ]
+      },
+      {
+        "frame": "To narrow the gulf of evaluation, [proposal].",
+        "pairs": [
+          [
+            "为缩小评估鸿沟，可在原价旁显示折后价。",
+            "To narrow the gulf of evaluation, show the discounted price beside the original."
+          ],
+          [
+            "为缩小评估鸿沟，可读出已选语种。",
+            "To narrow the gulf of evaluation, read the selected language aloud."
+          ],
+          [
+            "为缩小评估鸿沟，可标出哪些文件已完成同步。",
+            "To narrow the gulf of evaluation, mark the files that have finished syncing."
+          ]
+        ]
+      },
+      {
+        "frame": "If [explanation] explains [behavior], [prediction].",
+        "pairs": [
+          [
+            "若沉默能解释重复呼叫，那么提示音应该能减少重复呼叫。",
+            "If silence explains repeat calls, a tone should reduce them."
+          ],
+          [
+            "若余额过时能解释重复充值，那么显示待入账金额应该有帮助。",
+            "If a stale balance explains duplicate top-ups, showing pending credits should help."
+          ],
+          [
+            "若邮件延迟能解释重复报名，那么即时发放回执应该能减少报名次数。",
+            "If delayed email explains repeated registrations, an instant receipt should reduce the count."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "以解除借阅责任为目标，解释绿灯传达的信息缺口。",
+        "绿灯只证实封面经过传感器，解除借阅要等目录回执。"
+      ],
+      [
+        "把找扫描键和提前离开放入反馈循环，说明两处困难为何不同。",
+        "旧机3名新手找按钮，试验机4人在最长延迟时离开，区分执行与评估鸿沟。"
+      ],
+      [
+        "指出哪种等待条件下两机差距最大，并给出比例。",
+        "8秒时15/20对8/20，提前查账户的比例相差35个百分点。"
+      ],
+      [
+        "解释为何只看旧机随延迟增加的趋势可能误判焦虑。",
+        "1秒时2人复查，8秒时15人复查，观察窗口本身变长。"
+      ],
+      [
+        "从离场者的说法推测书名怎样改变了对状态的理解。",
+        "一人把书名当成销账凭据，不能代替其余3人的解释。"
+      ],
+      [
+        "分别转述两篇短文，用现场行为说明两种主张可以同时成立。",
+        "Marr关注接收，Pell关注责任结束，少查账户可与未确认就离开并存。"
+      ],
+      [
+        "馆员把复查当作失败。用一次合理的复查反驳他。",
+        "8秒时试验机仍有8人复查，等待中主动确认不代表归还失败。"
+      ],
+      [
+        "把试用顺序写成另一种因果解释，并说明怎样排除。",
+        "旧机总在前，熟悉流程可能减少复查，可平衡顺序并固定延迟。"
+      ],
+      [
+        "设想目录拒收，写出两个时点应提供的操作线索。",
+        "书已入槽而借阅可能还在，需区分处理中与拒收后的求助路径。"
+      ],
+      [
+        "提出更接近还书目标的复测办法，说明什么结果会推翻建议。",
+        "对照实际销账与离场时判断，若复查降低却误判增多就要重估。"
+      ]
+    ]
+  },
+  {
+    "unit": 2,
+    "title": "舞台灯位图究竟朝哪边",
+    "brief": "A community theater lets volunteers aim four lights from a tablet. A fixed diagram puts stage left on the left as seen by a performer facing the audience. A second diagram rotates to match the operator's viewing position. At each position, 16 volunteers per diagram predicted which lamp a tap would select before seeing a light. The chart shows correct first predictions. At the rear desk, operators faced the audience. At the front desk, they faced the stage. In the side aisle, three people turned the tablet to make the printed exit sign line up. Veterans used lamp numbers in rehearsal, but only the rotating diagram showed numbers. In fictional field notes, Nia Venn (2021) says a stable stage convention supports spoken instructions. Sol Daro (2024) says matching the immediate view helps novices point.",
+    "chart": {
+      "caption": "Correct first lamp predictions out of 16",
+      "columns": [
+        "View",
+        "Fixed",
+        "Rotating"
+      ],
+      "rows": [
+        [
+          "Rear desk",
+          15,
+          13
+        ],
+        [
+          "Front desk",
+          7,
+          14
+        ],
+        [
+          "Side aisle",
+          9,
+          12
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[People] expected [object] to behave like [analogy].",
+        "pairs": [
+          [
+            "读者以为电子书架会像实体书架一样运作。",
+            "Readers expected the digital shelf to behave like a physical bookshelf."
+          ],
+          [
+            "家长以为共享相册的用法和群聊相似。",
+            "Parents expected the shared album to behave like a group chat."
+          ],
+          [
+            "学徒以为虚拟旋钮和阀门的工作方式相同。",
+            "Apprentices expected the virtual dial to behave like a valve."
+          ]
+        ]
+      },
+      {
+        "frame": "In the user's model, [action] changes only [scope].",
+        "pairs": [
+          [
+            "按用户的理解，静音只影响当前通话。",
+            "In the user's model, muting the microphone changes only the current call."
+          ],
+          [
+            "按用户的理解，调整页边距只影响本页。",
+            "In the user's model, adjusting the margins changes only this page."
+          ],
+          [
+            "按用户的理解，换照片只影响公开资料。",
+            "In the user's model, replacing the photo changes only the public profile."
+          ]
+        ]
+      },
+      {
+        "frame": "The layout maps [controls] onto [targets].",
+        "pairs": [
+          [
+            "该布局把四个旋钮和灶台上的四个炉头一一对应。",
+            "The layout maps the four knobs onto the four burners."
+          ],
+          [
+            "该布局让每个按键对应一排灯。",
+            "The layout maps each key onto a row of lights."
+          ],
+          [
+            "该布局把屏幕区域映射到展厅的不同区域。",
+            "The layout maps screen regions onto zones in the gallery."
+          ]
+        ]
+      },
+      {
+        "frame": "[Action] moved [object] in the opposite direction to the one [people] predicted.",
+        "pairs": [
+          [
+            "转动滚轮使地图朝与徒步者预判相反的方向移动。",
+            "Turning the wheel moved the map in the opposite direction to the one hikers predicted."
+          ],
+          [
+            "向左拖动使时间轴朝与编辑预判相反的方向移动。",
+            "Dragging left moved the timeline in the opposite direction to the one editors predicted."
+          ],
+          [
+            "倾斜手柄使光标朝与玩家预判相反的方向移动。",
+            "Tilting the controller moved the cursor in the opposite direction to the one players predicted."
+          ]
+        ]
+      },
+      {
+        "frame": "[Metaphor] breaks down once [condition].",
+        "pairs": [
+          [
+            "一旦同一个文件可以同时出现在多个文件夹里，文件夹的比喻就不再适用。",
+            "The folder metaphor breaks down once a file can appear in several folders at once."
+          ],
+          [
+            "一旦清空购物车不再释放库存，购物车的比喻就失效了。",
+            "The shopping cart analogy breaks down once emptying the cart no longer releases stock."
+          ],
+          [
+            "一旦删除的条目仍能被搜索到，垃圾桶的比喻就说不通了。",
+            "The trash can metaphor breaks down once deleted items remain searchable."
+          ]
+        ]
+      },
+      {
+        "frame": "We asked [people] to sketch [object] before [activity].",
+        "pairs": [
+          [
+            "我们请乘客在查看路线前画出他们想象中的换乘站。",
+            "We asked riders to sketch their idea of the interchange before checking the route."
+          ],
+          [
+            "我们请技师在打开机箱前画出接线方式。",
+            "We asked technicians to sketch the wiring before opening the case."
+          ],
+          [
+            "我们请学生在编辑前画出文件之间的关系。",
+            "We asked students to sketch the relationships between files before editing them."
+          ]
+        ]
+      },
+      {
+        "frame": "Experience with [source] led [people] to assume that [belief].",
+        "pairs": [
+          [
+            "因为用过台式电脑，访客以为双击就能打开地图。",
+            "Experience with desktop computers led visitors to assume that a double click would open the map."
+          ],
+          [
+            "因为用过纸质票，乘客以为每次换乘都得打票。",
+            "Experience with paper tickets led riders to assume that they needed to validate every transfer."
+          ],
+          [
+            "因为用过定时灯，房客以为暖气会自动关闭。",
+            "Experience with timed lights led tenants to assume that the heat would switch off automatically."
+          ]
+        ]
+      },
+      {
+        "frame": "The label \"[label]\" suggests a broader change than [scope].",
+        "pairs": [
+          [
+            "“全部重置”暗示的修改范围比清除本地筛选条件更广。",
+            "The label \"Reset All\" suggests a broader change than clearing local filters."
+          ],
+          [
+            "“移除成员”暗示的改动比撤销单个文件夹的访问权限更广。",
+            "The label \"Remove Member\" suggests a broader change than revoking access to one folder."
+          ],
+          [
+            "“暂停服务”暗示的改动比将提醒静音更广。",
+            "The label \"Pause Service\" suggests a broader change than muting reminders."
+          ]
+        ]
+      },
+      {
+        "frame": "A mismatch surfaced when [event] despite [expectation].",
+        "pairs": [
+          [
+            "用户本以为预约仍在，预约却消失了，这才暴露出预期偏差。",
+            "A mismatch surfaced when the booking vanished despite the user's expectation that it would remain."
+          ],
+          [
+            "大家以为各自都有副本，笔记却同步了，预期偏差由此显现。",
+            "A mismatch surfaced when notes synced despite the belief that everyone had a separate copy."
+          ],
+          [
+            "管理员以为已退出，屏幕却仍未锁定，这暴露了预期偏差。",
+            "A mismatch surfaced when the screen stayed unlocked despite the administrator's belief that she had signed out."
+          ]
+        ]
+      },
+      {
+        "frame": "[Design] would let users predict [result] before committing to [action].",
+        "pairs": [
+          [
+            "范围预览能让用户在确认删除前预判哪些笔记会消失。",
+            "A scope preview would let users predict which notes would disappear before committing to deletion."
+          ],
+          [
+            "带标签的示意图能让用户在确认更改照明前预判哪间房会变暗。",
+            "A labeled diagram would let users predict which room would go dark before committing to a lighting change."
+          ],
+          [
+            "样例账单能让用户在确认升级前预估下个月的费用。",
+            "A sample bill would let users predict next month's charge before committing to the upgrade."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "用表演者和观众两种视角解释前台操作员可能如何理解左边。",
+        "固定图沿用面向观众的演员视角，前台面对舞台，左右参照相反。"
+      ],
+      [
+        "解释为何后台结果削弱了全面改用旋转图的主张。",
+        "后台固定图15人预测正确，旋转图13人，视角本来一致。"
+      ],
+      [
+        "比较前台与侧廊的改善幅度，保留样本分母。",
+        "每组16人，前台多7人，侧廊多3人，不能当成同一人的进步。"
+      ],
+      [
+        "从转动平板推断用户在寻找什么外部参照，给出另一解释。",
+        "侧廊3人对齐出口标识，也可能在补偿图中缺少方向线索。"
+      ],
+      [
+        "用一句可能的口令检验两篇短文各自适合的工作方式。",
+        "Venn依赖共享舞台方位，Daro强调眼前所见，同一句左边可能落到不同灯。"
+      ],
+      [
+        "分析编号为何会干扰对空间映射的归因。",
+        "老手排练时用编号，只有旋转版有编号，经验分布也未知。"
+      ],
+      [
+        "说明先预测再亮灯能测什么，又漏掉了哪种学习。",
+        "首次预测捕捉初始心智模型，未观察灯亮后纠正映射。"
+      ],
+      [
+        "为侧廊提出一种不转整张图的方向提示并说明代价。",
+        "可用出口作锚点，保留舞台方向，讨论小屏遮挡或误读。"
+      ],
+      [
+        "设计一次临时换位任务，区分记住灯号和理解方位。",
+        "两版统一编号条件，更换站位后先收预测再反馈。"
+      ],
+      [
+        "给排练负责人写一段选择建议，说明哪项新证据会改变建议。",
+        "前台14比7支持旋转，若口令协作错误上升须重新权衡。"
+      ]
+    ]
+  },
+  {
+    "unit": 3,
+    "title": "拖动音频片段时看得见哪些后果",
+    "brief": "Podcast editors move clips across tracks on a narrow screen. In one build, a solid block follows the pointer and hides the waveform beneath it. In another, a translucent outline shows the landing point and shades any overlap. Twelve editors each made two moves per target size in both builds. Researchers balanced build order and counted drops that preserved the intended gap without undo. The chart groups those drops by the width of the target gap on screen. On wide targets, two editors called the shading distracting. On narrow targets, five paused at the edge until the outline aligned. The device had a mouse only. In fictional essays, Jori Dane (2022) favors continuous previews of consequences. Mica Solt (2024) argues that easy reversal can spare experts a crowded display.",
+    "chart": {
+      "caption": "Correct drops without undo per 24 moves",
+      "columns": [
+        "Gap width",
+        "Solid block",
+        "Outline"
+      ],
+      "rows": [
+        [
+          "80 pixels",
+          23,
+          21
+        ],
+        [
+          "40 pixels",
+          16,
+          20
+        ],
+        [
+          "12 pixels",
+          9,
+          18
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "As [actor] dragged [object], [feedback].",
+        "pairs": [
+          [
+            "编辑拖动标题时，相邻段落随之移动。",
+            "As the editor dragged a heading, nearby paragraphs shifted."
+          ],
+          [
+            "规划员拖动路线时，距离读数随之变化。",
+            "As the planner dragged the route, the distance reading changed."
+          ],
+          [
+            "孩子拖动积木时，可用的位置亮了起来。",
+            "As the child dragged a block, available spaces lit up."
+          ]
+        ]
+      },
+      {
+        "frame": "[Control] appeared only after [action].",
+        "pairs": [
+          [
+            "用户选中照片后才出现裁剪手柄。",
+            "The crop handles appeared only after users selected a photo."
+          ],
+          [
+            "作者将鼠标悬停在页边时才出现评论图标。",
+            "The comment icon appeared only after the author hovered over the margin."
+          ],
+          [
+            "读者长按后才出现复制菜单。",
+            "The copy menu appeared only after readers pressed and held."
+          ]
+        ]
+      },
+      {
+        "frame": "Keeping [object] visible helped [people] track [change].",
+        "pairs": [
+          [
+            "让原图始终可见有助于摄影师追踪色彩变化。",
+            "Keeping the original image visible helped photographers track color shifts."
+          ],
+          [
+            "让标尺始终可见有助于制图员追踪比例变化。",
+            "Keeping the ruler visible helped mapmakers track changes in scale."
+          ],
+          [
+            "让缩略图始终可见有助于教师追踪幻灯片顺序变化。",
+            "Keeping the thumbnails visible helped teachers track changes in slide order."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] could [action] directly on [surface].",
+        "pairs": [
+          [
+            "设计师可以直接在画布上调整形状大小。",
+            "Designers could resize shapes directly on the canvas."
+          ],
+          [
+            "排班员可以直接在日历上交换班次。",
+            "Schedulers could swap shifts directly on the calendar."
+          ],
+          [
+            "乐手可以直接在波形图上裁剪录音。",
+            "Musicians could trim recordings directly on the waveform."
+          ]
+        ]
+      },
+      {
+        "frame": "[Object] snapped back whenever [condition].",
+        "pairs": [
+          [
+            "每当卡片落在两列之间时，它都会弹回原位。",
+            "The card snapped back whenever it landed between columns."
+          ],
+          [
+            "每当鼠标指针离开轨道时，滑块都会弹回原位。",
+            "The slider snapped back whenever the pointer left the track."
+          ],
+          [
+            "每当目标被锁定时，图块都会弹回原位。",
+            "The tile snapped back whenever the target was locked."
+          ]
+        ]
+      },
+      {
+        "frame": "Without [cue], [people] mistook [object] for [other].",
+        "pairs": [
+          [
+            "没有边框时，编辑把拖动柄误认成装饰。",
+            "Without a border, editors mistook the drag handle for decoration."
+          ],
+          [
+            "没有下划线时，读者把链接误认成纯文本。",
+            "Without underlining, readers mistook the link for plain text."
+          ],
+          [
+            "没有阴影时，顾客把浮动面板误认成页面的一部分。",
+            "Without a shadow, shoppers mistook the floating panel for part of the page."
+          ]
+        ]
+      },
+      {
+        "frame": "[Obstruction] obscured [target] just as [event].",
+        "pairs": [
+          [
+            "正当我松手时，手指挡住了图钉。",
+            "My finger obscured the pin just as I let go."
+          ],
+          [
+            "正当用户移动文件时，弹窗挡住了目标文件夹。",
+            "A pop-up obscured the destination folder just as users moved a file."
+          ],
+          [
+            "正当画家开始描线时，笔尖挡住了线条。",
+            "The stylus tip obscured the line just as the artist began tracing."
+          ]
+        ]
+      },
+      {
+        "frame": "We made [change] reversible by [mechanism].",
+        "pairs": [
+          [
+            "我们保留旧顺序，让用户能撤销排序。",
+            "We made sorting reversible by keeping the previous order."
+          ],
+          [
+            "我们保存未裁剪的图像，让裁剪可以撤销。",
+            "We made cropping reversible by saving the uncropped image."
+          ],
+          [
+            "我们把被移除的项目放进临时托盘，让移除操作可以撤销。",
+            "We made removal reversible by placing discarded items in a temporary tray."
+          ]
+        ]
+      },
+      {
+        "frame": "Instead of opening [panel], [people] could [action].",
+        "pairs": [
+          [
+            "无需打开格式面板，作者就能拖动页边距标记。",
+            "Instead of opening the formatting panel, writers could drag the margin marker."
+          ],
+          [
+            "无需打开设置，听众就能滑动调节音量。",
+            "Instead of opening settings, listeners could swipe to adjust the volume."
+          ],
+          [
+            "无需打开图层列表，插画师就能点选形状。",
+            "Instead of opening the layer list, illustrators could tap a shape to select it."
+          ]
+        ]
+      },
+      {
+        "frame": "[Feature] kept [object] in view even at [condition].",
+        "pairs": [
+          [
+            "固定表头让列名即使在表格底部也能看到。",
+            "A sticky header kept column names in view even at the bottom of the table."
+          ],
+          [
+            "小地图让用户即使在最大放大倍数下也能看见路线。",
+            "A minimap kept the route in view even at maximum magnification."
+          ],
+          [
+            "浮动工具栏让用户即使在窄屏下也能看到撤销按钮。",
+            "A floating toolbar kept the undo button in view even at narrow screen widths."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "沿按下、拖动、松开描述实体块何时破坏直接操纵的可见性。",
+        "实体块跟随指针却遮住下层波形，松开前难判间距。"
+      ],
+      [
+        "量化最窄目标的变化，区分正确次数和参与者数。",
+        "12像素时9变18，正确次数翻倍，24次来自12人。"
+      ],
+      [
+        "解释最宽目标为什么值得单独讨论。",
+        "80像素时轮廓少2次正确，2人说阴影分心，两者未做个体关联。"
+      ],
+      [
+        "用边缘停顿建立一条可检验的操作策略假设。",
+        "5人等轮廓对齐，可核对停顿位置与落点，不能直接判为迟疑。"
+      ],
+      [
+        "分析无需撤销这一成功定义会偏向哪种设计。",
+        "正确撤销再完成也被排除，可能低估Solt主张的快速恢复。"
+      ],
+      [
+        "比较两篇短文会怎样评价一次有重叠但立刻撤销的拖动。",
+        "Dane关注预见重叠，Solt关注恢复成本，需说明最终作品状态。"
+      ],
+      [
+        "说明当前对照无法分开轮廓透明度与阴影的作用。",
+        "预览版同时露出波形并标重叠，可加无阴影轮廓条件。"
+      ],
+      [
+        "为键盘编辑者设计等效的预览和撤销路径。",
+        "原测试仅用鼠标，应允许逐步移动、读取间距和恢复原位。"
+      ],
+      [
+        "提出按目标宽度调整提示的规则，指出切换风险。",
+        "40与12像素轮廓分别多4和9次，突然切换可能打断对齐。"
+      ],
+      [
+        "写一段复测计划，判断精准度能否抵消预览带来的等待。",
+        "同时测窄缝正确落点与完整编辑时间，保留撤销后的结果。"
+      ]
+    ]
+  },
+  {
+    "unit": 4,
+    "title": "车站改道信息如何跨感官传达",
+    "brief": "A ferry terminal marks changed piers with an amber dot. A prototype adds the word Moved and a directional arrow, reducing space for route names. At each of three viewing conditions, 25 travelers per display tried to name the new pier within ten seconds. The chart counts correct answers. In glare, a traveler described the dot as a reflection. Under magnification, six readers of the prototype had to pan to distinguish Harbor East from Harbor West. A separate audio walkthrough found that the announcement read the arrow as an image and omitted its direction. All visual trials used static boards. In two fictional commentaries, Esme Rill (2023) recommends redundant cues when color is ambiguous. Tal Nori (2025) argues that a cue only counts if its meaning survives a change of medium.",
+    "chart": {
+      "caption": "Correct pier identifications in ten seconds out of 25",
+      "columns": [
+        "Condition",
+        "Dot",
+        "Word and arrow"
+      ],
+      "rows": [
+        [
+          "Indoor light",
+          21,
+          24
+        ],
+        [
+          "Glare",
+          11,
+          20
+        ],
+        [
+          "Magnified view",
+          18,
+          14
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Against [background], [item] was hard to distinguish.",
+        "pairs": [
+          [
+            "在雪地上很难辨认白色路线。",
+            "Against the snow, the white route was hard to distinguish."
+          ],
+          [
+            "在照片背景上很难辨认细字。",
+            "Against a photograph, thin lettering was hard to distinguish."
+          ],
+          [
+            "在深色面板上很难辨认灰色轮廓。",
+            "Against the dark panel, the gray outline was hard to distinguish."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] relied on [cue] to distinguish [items].",
+        "pairs": [
+          [
+            "读者靠纹理区分条形。",
+            "Readers relied on texture to distinguish the bars."
+          ],
+          [
+            "乘客靠站名区分方向。",
+            "Riders relied on station names to distinguish the two directions."
+          ],
+          [
+            "玩家靠音高区分棋子。",
+            "Players relied on pitch to distinguish the pieces."
+          ]
+        ]
+      },
+      {
+        "frame": "At [setting], [element] overlapped [content].",
+        "pairs": [
+          [
+            "放大两倍时，菜单遮住了标题。",
+            "At twice the original size, the menu overlapped the title."
+          ],
+          [
+            "在最窄宽度下，图例和曲线重叠。",
+            "At the narrowest width, the legend overlapped the curve."
+          ],
+          [
+            "字体调到最大时，日期和房号重叠。",
+            "At the largest font size, the date overlapped the room number."
+          ]
+        ]
+      },
+      {
+        "frame": "A screen reader announced [output] but omitted [detail].",
+        "pairs": [
+          [
+            "屏幕阅读器读出了价格，却漏掉了币种。",
+            "A screen reader announced the price but omitted the currency."
+          ],
+          [
+            "屏幕阅读器读出了按钮的作用，却漏掉了对象。",
+            "A screen reader announced the button's function but omitted its target."
+          ],
+          [
+            "屏幕阅读器读出了姓名，却漏掉了所选状态。",
+            "A screen reader announced the name but omitted the selection state."
+          ]
+        ]
+      },
+      {
+        "frame": "[Task] remained possible with [input] alone.",
+        "pairs": [
+          [
+            "只用键盘仍能调整歌曲顺序。",
+            "Reordering songs remained possible with a keyboard alone."
+          ],
+          [
+            "只用语音仍能关闭警告。",
+            "Dismissing the alert remained possible with voice commands alone."
+          ],
+          [
+            "只用一个开关仍能选择座位。",
+            "Selecting a seat remained possible with one switch alone."
+          ]
+        ]
+      },
+      {
+        "frame": "Focus returned to [destination] as soon as [event].",
+        "pairs": [
+          [
+            "对话框一关闭，焦点就回到搜索框。",
+            "Focus returned to the search field as soon as the dialog closed."
+          ],
+          [
+            "上传一完成，焦点就回到文件列表。",
+            "Focus returned to the file list as soon as the upload finished."
+          ],
+          [
+            "播放一结束，焦点就回到播放按钮。",
+            "Focus returned to the play button as soon as playback ended."
+          ]
+        ]
+      },
+      {
+        "frame": "[Feature] conveyed the same information as [cue].",
+        "pairs": [
+          [
+            "条纹表达的信息和红色填充相同。",
+            "The stripes conveyed the same information as the red fill."
+          ],
+          [
+            "字幕传达的信息和口头警告相同。",
+            "The captions conveyed the same information as the spoken warning."
+          ],
+          [
+            "短促振动传达的信息和铃声相同。",
+            "The brief vibration conveyed the same information as the chime."
+          ]
+        ]
+      },
+      {
+        "frame": "Because [elements] were close together, [people] grouped them as [unit].",
+        "pairs": [
+          [
+            "由于图标靠得很近，用户把它们看成一组工具。",
+            "Because the icons were close together, users grouped them as a set of tools."
+          ],
+          [
+            "由于两行靠得很近，读者把它们看作一个地址。",
+            "Because the two lines were close together, readers grouped them as a single address."
+          ],
+          [
+            "由于这些点靠得很近，观众把它们看成一个簇。",
+            "Because the dots were close together, viewers grouped them as a cluster."
+          ]
+        ]
+      },
+      {
+        "frame": "[Change] escaped notice while [attention].",
+        "pairs": [
+          [
+            "读者专心看图时没注意到标题变了。",
+            "The title change escaped notice while readers studied the chart."
+          ],
+          [
+            "乘客查车次时没注意到站台更新了。",
+            "The platform update escaped notice while riders checked train numbers."
+          ],
+          [
+            "编辑忙着打字时没注意到工具栏变暗。",
+            "The dimming of the toolbar escaped notice while editors were typing."
+          ]
+        ]
+      },
+      {
+        "frame": "We checked whether [content] remained legible under [condition].",
+        "pairs": [
+          [
+            "我们检查了标签在强光下是否仍能看清。",
+            "We checked whether labels remained legible under bright light."
+          ],
+          [
+            "我们检查了脚注在高倍放大时是否仍能看清。",
+            "We checked whether footnotes remained legible under high magnification."
+          ],
+          [
+            "我们检查了图例在模拟眩光下是否仍能看清。",
+            "We checked whether the legend remained legible under simulated glare."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "从反光描述推断琥珀点为何会被漏读，避免给旅客贴诊断标签。",
+        "一人把光点当反射，环境对比度可能影响辨认，未知其色觉。"
+      ],
+      [
+        "把强光条件下的结果换成百分比并说明任务时限。",
+        "10秒内11/25为44%，20/25为80%，差36个百分点。"
+      ],
+      [
+        "解释放大模式下效果反转与路线名的关系。",
+        "放大时原版18人答对，新版14人，6人需平移才能分清东西线。"
+      ],
+      [
+        "说明6个平移者为什么不能直接算作答错者。",
+        "平移描述操作过程，未交代与14名答对者的重合。"
+      ],
+      [
+        "以播报缺失为例区分多一个视觉符号和等义信息。",
+        "音频读作图像却没有方向，需传达改到哪个码头。"
+      ],
+      [
+        "用两篇评论审查室内结果是否足以支持替换所有屏幕。",
+        "室内多3人答对符合Rill预期，Nori要求核查换媒介后的意义。"
+      ],
+      [
+        "在空间有限时提出保住路线身份的一项版面调整。",
+        "两条Harbor线路靠末尾区分，应说明如何同时保留变更和去向。"
+      ],
+      [
+        "为不看屏幕的旅客写一个可观察的等效完成标准。",
+        "听完后能报出对应路线的新码头，单独记录播报时间。"
+      ],
+      [
+        "讨论静态测试怎样低估连续改道时的困难。",
+        "原板固定不动，实际刷新会改变读到一半的路线或播报次序。"
+      ],
+      [
+        "向运营方提出分条件验收的优先级并给出撤回理由。",
+        "强光增益9人，放大损失4人，音频方向遗漏不能靠总数抵消。"
+      ]
+    ]
+  },
+  {
+    "unit": 5,
+    "title": "被打断后怎样接着配书",
+    "brief": "At a book fair, volunteers assemble bundles from orders with four constraints, namely language, target age, genre and a price ceiling. A standard tablet hides the order when the catalog opens. A trial tablet pins the constraints beside the results, leaving room for fewer covers. Twenty volunteers each filled one order per tablet at each interruption length. A coordinator interrupted searches with a spoken stock count. The chart counts bundles meeting all four constraints. After a minute, seven volunteers on the standard tablet reopened the order at least twice. One trial user said the narrow list hid cheaper books below the fold. Everyone used the same three orders again on the trial tablet. Fictional researcher Nel Orra (2020) attributes resumption failures to lost task context. In a fictional reply, Bram Ket (2023) blames the effort of finding one's place in a list.",
+    "chart": {
+      "caption": "Fully compliant bundles out of 20 orders",
+      "columns": [
+        "Interruption",
+        "Hidden order",
+        "Pinned constraints"
+      ],
+      "rows": [
+        [
+          "None",
+          19,
+          17
+        ],
+        [
+          "15 seconds",
+          13,
+          16
+        ],
+        [
+          "60 seconds",
+          8,
+          15
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Task] required users to remember [item] across [boundary].",
+        "pairs": [
+          [
+            "报销要求用户在不同页面间记住总额。",
+            "Filing a claim required users to remember the total across pages."
+          ],
+          [
+            "配对要求用户在两台设备之间记住验证码。",
+            "Pairing devices required users to remember a code across two screens."
+          ],
+          [
+            "预约要求用户切换标签页后仍记得可选日期。",
+            "Booking an appointment required users to remember available dates across browser tabs."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] lost track of [detail] after [interruption].",
+        "pairs": [
+          [
+            "接完电话后，职员忘了自己填到哪一行。",
+            "Clerks lost track of their place in the form after a phone call."
+          ],
+          [
+            "弹窗出现后，厨师忘了计时还剩多久。",
+            "Cooks lost track of the time remaining after a pop-up appeared."
+          ],
+          [
+            "切换窗口后，学生忘了小计是多少。",
+            "Students lost track of the subtotal after switching windows."
+          ]
+        ]
+      },
+      {
+        "frame": "Grouping [items] by [attribute] reduced the need to [action].",
+        "pairs": [
+          [
+            "按房间给设备分组后，用户较少需要逐个读名称。",
+            "Grouping devices by room reduced the need to read every name."
+          ],
+          [
+            "按用途整理工具后，用户较少需要记快捷键。",
+            "Grouping tools by purpose reduced the need to memorize shortcuts."
+          ],
+          [
+            "按日期给票据分组后，用户较少需要来回翻页。",
+            "Grouping receipts by date reduced the need to flip between pages."
+          ]
+        ]
+      },
+      {
+        "frame": "With [aid] in sight, [people] could devote more attention to [task].",
+        "pairs": [
+          [
+            "能看到清单时，店员可以更专心检查包装。",
+            "With the checklist in sight, clerks could devote more attention to checking the packaging."
+          ],
+          [
+            "能看到图例时，访客可以更专心比较路线。",
+            "With the legend in sight, visitors could devote more attention to comparing routes."
+          ],
+          [
+            "能看到笔记时，主持人可以更专心听回答。",
+            "With their notes in sight, moderators could devote more attention to listening to answers."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] recognized [item] even though they could not recall [detail].",
+        "pairs": [
+          [
+            "乘客认出了车站，却记不起站名。",
+            "Riders recognized the station even though they could not recall its name."
+          ],
+          [
+            "编辑认出了图标，却记不起对应的命令。",
+            "Editors recognized the icon even though they could not recall the corresponding command."
+          ],
+          [
+            "访客认出了建筑，却记不起地址。",
+            "Visitors recognized the building even though they could not recall its address."
+          ]
+        ]
+      },
+      {
+        "frame": "The longer [delay], the harder it became to [task].",
+        "pairs": [
+          [
+            "停顿越久，越难继续计算。",
+            "The longer the pause lasted, the harder it became to resume the calculation."
+          ],
+          [
+            "队排得越久，越难记住取货码。",
+            "The longer people waited in line, the harder it became to remember the pickup code."
+          ],
+          [
+            "提醒推迟得越久，越难想起最初的打算。",
+            "The longer the reminder was delayed, the harder it became to recall the original intention."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] used [aid] as an external memory for [information].",
+        "pairs": [
+          [
+            "厨师用纸条记下特殊要求。",
+            "Cooks used slips of paper as an external memory for special requests."
+          ],
+          [
+            "领队用照片记录队伍位置。",
+            "Guides used photos as an external memory for group locations."
+          ],
+          [
+            "设计师用草图记录排除过的方案。",
+            "Designers used sketches as an external memory for rejected ideas."
+          ]
+        ]
+      },
+      {
+        "frame": "Switching between [items] forced [people] to reconstruct [context].",
+        "pairs": [
+          [
+            "在两张地图之间切换迫使骑手回想刚才走过的路线。",
+            "Switching between maps forced cyclists to reconstruct their route so far."
+          ],
+          [
+            "在标签页之间切换迫使出纳重新核对付款顺序。",
+            "Switching between tabs forced cashiers to reconstruct the order of payments."
+          ],
+          [
+            "在多个对话之间切换迫使客服重新梳理投诉经过。",
+            "Switching between chats forced agents to reconstruct the history of each complaint."
+          ]
+        ]
+      },
+      {
+        "frame": "[Change] removed the need to mentally [operation].",
+        "pairs": [
+          [
+            "显示差额省去了心算价格差的步骤。",
+            "Showing the difference removed the need to mentally subtract the prices."
+          ],
+          [
+            "并排呈现省去了在脑中对齐两张图的步骤。",
+            "A side-by-side view removed the need to mentally align the two drawings."
+          ],
+          [
+            "本地时间标签让人不必在脑中换算时区。",
+            "Local time labels removed the need to mentally convert between time zones."
+          ]
+        ]
+      },
+      {
+        "frame": "We measured resumption lag from [start] until [end].",
+        "pairs": [
+          [
+            "我们从通话结束计时到职员第一次正确输入，以测量恢复延迟。",
+            "We measured resumption lag from the end of the call until the clerk made the first correct entry."
+          ],
+          [
+            "我们从通知关闭计时到读者继续滚动，以测量恢复延迟。",
+            "We measured resumption lag from the dismissal of the alert until the reader resumed scrolling."
+          ],
+          [
+            "我们从任务重启信号出现计时到拼图者放好下一块，以测量恢复延迟。",
+            "We measured resumption lag from the restart signal until the player placed the next piece."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "选取两条配书约束，说明切到目录后哪些信息要靠回忆维持。",
+        "语言和价格上限随订单隐藏，固定栏允许再认或查阅。"
+      ],
+      [
+        "比较无打断和长打断时两种界面的表现，解释推荐为何可能改变。",
+        "无打断固定栏少2单达标，60秒多7单达标。"
+      ],
+      [
+        "量化两版从无打断到一分钟各自损失的达标率。",
+        "隐藏版19降到8，下降55个百分点，固定版17降到15，下降10个百分点。"
+      ],
+      [
+        "解释反复打开订单既可能表示遗忘也可能表示有效策略。",
+        "一分钟后7人至少重开两次，主动核实可能防错，需联查结果。"
+      ],
+      [
+        "根据低价书被挤到下方的描述推断固定栏的额外负担。",
+        "一名用户反映列表变窄，需测滚动和找回位置的代价。"
+      ],
+      [
+        "用两位作者的观点为恢复慢提出可区分的预测。",
+        "Orra预期约束提示有用，Ket预期位置标记有用，可分别操纵。"
+      ],
+      [
+        "讨论口头盘点与静默等待对记忆的不同影响。",
+        "实际有口头盘点，数字可能干扰价格保持，不能把影响全算作秒数。"
+      ],
+      [
+        "写出重复同一批订单会怎样改变固定栏效果的估计。",
+        "固定版总是后做相同三单，可能记住合格书，需新订单和平衡顺序。"
+      ],
+      [
+        "提出一项能区分漏记条件和搜不到商品的过程记录。",
+        "把恢复时复述的四项条件与浏览过的封面对应，注意复述会提示。"
+      ],
+      [
+        "给书展高峰时段制定试用建议，说明何时改用可折叠提示。",
+        "长打断有15单达标，若平时滚动代价高可比较按需展开。"
+      ]
+    ]
+  },
+  {
+    "unit": 6,
+    "title": "错移照片以后还能找回来吗",
+    "brief": "A photo club stores event albums in shared folders. Move and Copy sit next to each other. In a baseline build, a misplaced album stays put until someone moves it back manually. A trial build names the destination and offers Undo for eight seconds. Two groups of 18 members each attempted three tasks, once per task. The chart counts albums left in the wrong folder after one minute. Screen recordings show six baseline members aiming for Copy but hitting Move. Four trial members deliberately moved an album because they believed both folders would retain it. Two noticed the mistake only after opening the source folder. Trial members had more experience with shared drives. In fictional guides, Ona Bren (2022) recommends spacing adjacent controls. Dax Wen (2025) favors showing what will remain at the source.",
+    "chart": {
+      "caption": "Albums still misplaced after one minute per 18 tasks",
+      "columns": [
+        "Task",
+        "Baseline",
+        "Destination and undo"
+      ],
+      "rows": [
+        [
+          "Single album",
+          4,
+          1
+        ],
+        [
+          "Event folder",
+          8,
+          3
+        ],
+        [
+          "Shared archive",
+          9,
+          7
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Person] intended to [goal] but accidentally [slip].",
+        "pairs": [
+          [
+            "编辑想存草稿，却不小心发布了文章。",
+            "The editor intended to save a draft but accidentally published the article."
+          ],
+          [
+            "职员想选五月，却误点了三月。",
+            "The clerk intended to select May but accidentally tapped March."
+          ],
+          [
+            "司机想调高音量，却误换了频道。",
+            "The driver intended to raise the volume but accidentally changed stations."
+          ]
+        ]
+      },
+      {
+        "frame": "We classified [event] as a mistake because [reason].",
+        "pairs": [
+          [
+            "我们把误删归为决策错误，因为用户以为原件有备份。",
+            "We classified the deletion as a mistake because the user believed the original was backed up."
+          ],
+          [
+            "我们把绕路归为决策错误，因为骑手理解错了标志。",
+            "We classified the detour as a mistake because the cyclist misunderstood the sign."
+          ],
+          [
+            "我们把漏填归为决策错误，因为申请人以为日期可选。",
+            "We classified the omission as a mistake because the applicant thought the date was optional."
+          ]
+        ]
+      },
+      {
+        "frame": "In [mode], the same key [effect].",
+        "pairs": [
+          [
+            "在预览模式下，同一个键会关掉窗口。",
+            "In preview mode, the same key closes the window."
+          ],
+          [
+            "在标注模式下，同一个键会插入标记。",
+            "In annotation mode, the same key inserts a marker."
+          ],
+          [
+            "在播放模式下，同一个键会暂停音轨。",
+            "In playback mode, the same key pauses the track."
+          ]
+        ]
+      },
+      {
+        "frame": "[Person] slipped back into the habit of [action] when [condition].",
+        "pairs": [
+          [
+            "布局看起来很熟悉时，用户习惯性地按下了回车键。",
+            "The user slipped back into the habit of pressing Enter when the layout looked familiar."
+          ],
+          [
+            "队伍变长时，收银员恢复了惯常的扫描节奏。",
+            "The cashier slipped back into the habit of scanning at a familiar pace when the line grew."
+          ],
+          [
+            "注意力分散时，打字员又用了旧快捷键。",
+            "The typist slipped back into the habit of using the old shortcut when attention drifted."
+          ]
+        ]
+      },
+      {
+        "frame": "[Constraint] prevented [error] by [mechanism].",
+        "pairs": [
+          [
+            "日期选择器通过禁用过去的日期来防止选中已过期的时段。",
+            "The date picker prevented selection of expired slots by disabling past dates."
+          ],
+          [
+            "输入掩码通过只接受数字来防止输入字母。",
+            "An input mask prevented users from entering letters by accepting only digits."
+          ],
+          [
+            "唯一性检查通过比对编号来防止重复登记。",
+            "A uniqueness check prevented duplicate registration by comparing identifiers."
+          ]
+        ]
+      },
+      {
+        "frame": "The message named [problem] yet gave no indication of [remedy].",
+        "pairs": [
+          [
+            "消息指出格式有误，却没说接受哪种格式。",
+            "The message named a format error yet gave no indication of which format to use."
+          ],
+          [
+            "消息指出空间不足，却没说要腾出多少空间。",
+            "The message named a storage shortage yet gave no indication of how much space to free."
+          ],
+          [
+            "消息指出存在冲突，却没说保留哪个版本。",
+            "The message named a conflict yet gave no indication of which version to keep."
+          ]
+        ]
+      },
+      {
+        "frame": "Recovering from [error] took [effort].",
+        "pairs": [
+          [
+            "选错筛选条件后只需点一下就能恢复。",
+            "Recovering from selecting the wrong filter took one tap."
+          ],
+          [
+            "修复错误合并需要仔细比对两份副本。",
+            "Recovering from a faulty merge took a careful comparison of both copies."
+          ],
+          [
+            "误删后要打电话给客服才能恢复。",
+            "Recovering from accidental deletion took a call to support."
+          ]
+        ]
+      },
+      {
+        "frame": "[Finding] violated the heuristic of [principle].",
+        "pairs": [
+          [
+            "隐藏上传进度违反了系统状态可见性原则。",
+            "Hiding upload progress violated the heuristic of visibility of system status."
+          ],
+          [
+            "用两个名称指代同一工具违反了一致性原则。",
+            "Using two names for one tool violated the heuristic of consistency."
+          ],
+          [
+            "把用户困在向导内违反了用户控制与自由原则。",
+            "Trapping users in a wizard violated the heuristic of user control and freedom."
+          ]
+        ]
+      },
+      {
+        "frame": "Although [issue] occurred rarely, [reason] justified a high severity rating.",
+        "pairs": [
+          [
+            "虽然草稿很少丢失，但无法找回足以评为高严重度。",
+            "Although draft loss occurred rarely, the lack of recovery options justified a high severity rating."
+          ],
+          [
+            "虽然账号很少被锁定，但耽误一整天足以评为高严重度。",
+            "Although account lockout occurred rarely, a full day of delay justified a high severity rating."
+          ],
+          [
+            "虽然错发很少发生，但可能泄露隐私足以评为高严重度。",
+            "Although misdelivery occurred rarely, the risk of exposing private details justified a high severity rating."
+          ]
+        ]
+      },
+      {
+        "frame": "[Design] allowed users to correct [error] without [burden].",
+        "pairs": [
+          [
+            "行内编辑让用户无需重填表单就能改正拼写错误。",
+            "Inline editing allowed users to correct a typo without restarting the form."
+          ],
+          [
+            "历史面板让用户无需找管理员就能纠正误删。",
+            "The history panel allowed users to correct an accidental deletion without contacting an administrator."
+          ],
+          [
+            "返回链接让用户无需丢弃购物车就能改正地址。",
+            "A back link allowed users to correct an address error without losing the cart."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "区分误触移动与主动选移动，把两者归入不同错误机制。",
+        "基线6人想复制却误触，试验4人误以为移动会保留两份。"
+      ],
+      [
+        "借两个操作目标解释为什么拉开间距只能解决部分问题。",
+        "Bren针对相邻键，主动选错语义者即使点准仍可能移错。"
+      ],
+      [
+        "比较三个任务一分钟后的残留问题，指出收益最大的任务。",
+        "单册少3，活动文件夹少5，共享档案少2，分母均18。"
+      ],
+      [
+        "解释一分钟后放错位置的数量为何不能代表首次误操作数。",
+        "试验版可在8秒内撤销，两版也可手动移回，终态包含恢复。"
+      ],
+      [
+        "用回到原文件夹才察觉的行为分析撤销窗口。",
+        "2人打开源目录后才发现，缺具体耗时，不能断言已超8秒。"
+      ],
+      [
+        "用可见性和用户控制两条启发式审视目的地提示。",
+        "显示去向并可撤销，源目录是否保留仍可能不清楚。"
+      ],
+      [
+        "把Wen的建议写成一条适用于共享档案的预览要求。",
+        "预览需明确原位置是否还有相册，共享档案试验版仍错7次。"
+      ],
+      [
+        "解释两组网盘经验不平衡会怎样影响对撤销的判断。",
+        "试验组更熟悉共享盘，可能本来就擅长定位和手动移回。"
+      ],
+      [
+        "设计记录方法，分清阻止误触与加快恢复各贡献多少。",
+        "记录意图、首击、发现与复位时间，另设只改间距或只加撤销的条件。"
+      ],
+      [
+        "给俱乐部写一段取舍，说明何种行为值得增加一次确认。",
+        "活动文件夹与共享任务风险不同，须权衡额外确认和熟练者机械跳过。"
+      ]
+    ]
+  },
+  {
+    "unit": 7,
+    "title": "借出一套露营装备要走哪些分支",
+    "brief": "An equipment desk lends camping kits. Clerks verify membership, gather items, replace missing parts if the borrower agrees, then record the final contents before release. A refusal sends the clerk back to kit selection. Observers shadowed 15 loans on each route with a linear checklist and 15 with a branching guide. The chart counts records that matched the bag at release. During three refusal cases with the guide, clerks reopened selection but kept the rejected kit identifier. One clerk said the check beside membership looked like clearance for the whole loan. Only experienced staff used the branching guide. In fictional manuals, Remi Holt (2021) decomposes work until each step has a visible completion test. Lia Porr (2024) stops at the point where staff can choose the next action reliably.",
+    "chart": {
+      "caption": "Records matching the released bag out of 15 loans",
+      "columns": [
+        "Route",
+        "Linear list",
+        "Branching guide"
+      ],
+      "rows": [
+        [
+          "Complete kit",
+          15,
+          14
+        ],
+        [
+          "Accepted substitute",
+          10,
+          14
+        ],
+        [
+          "Refused substitute",
+          6,
+          10
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "The top-level goal was to [outcome], regardless of [variation].",
+        "pairs": [
+          [
+            "无论使用哪种设备，顶层目标都是提交申请。",
+            "The top-level goal was to file an application, regardless of the device used."
+          ],
+          [
+            "无论走哪条路线，顶层目标都是到达集合点。",
+            "The top-level goal was to reach the meeting point, regardless of the route taken."
+          ],
+          [
+            "无论怎样付款，顶层目标都是续订。",
+            "The top-level goal was to renew the subscription, regardless of the payment method."
+          ]
+        ]
+      },
+      {
+        "frame": "We broke [task] down into [parts].",
+        "pairs": [
+          [
+            "我们把退货分解为打包和寄件。",
+            "We broke the return process down into packing and shipping."
+          ],
+          [
+            "我们把排班分解为收集空闲时间和分配班次。",
+            "We broke scheduling down into collecting availability and assigning shifts."
+          ],
+          [
+            "我们把数字化分解为扫描、命名和归档。",
+            "We broke digitization down into scanning, naming, and filing."
+          ]
+        ]
+      },
+      {
+        "frame": "[Step] must precede [step] because [dependency].",
+        "pairs": [
+          [
+            "选座必须先于付款，因为价格取决于座位。",
+            "Seat selection must precede payment because the fare depends on the seat."
+          ],
+          [
+            "校准必须先于测量，因为传感器需要基准。",
+            "Calibration must precede measurement because the sensor needs a reference."
+          ],
+          [
+            "注册必须先于报名选课，因为表单需要学号。",
+            "Registration must precede enrollment because the form requires a student number."
+          ]
+        ]
+      },
+      {
+        "frame": "Once [condition] is met, [steps] can proceed in either order.",
+        "pairs": [
+          [
+            "达到最低人数后，订餐和安排座位可以不分先后。",
+            "Once the minimum attendance requirement is met, ordering food and assigning seats can proceed in either order."
+          ],
+          [
+            "符合资格要求后，拍照和录入地址可以不分先后。",
+            "Once the eligibility requirement is met, taking a photo and entering an address can proceed in either order."
+          ],
+          [
+            "满足空间要求后，导入新文件和标注旧文件可以不分先后。",
+            "Once the space requirement is met, importing new files and tagging old ones can proceed in either order."
+          ]
+        ]
+      },
+      {
+        "frame": "The plan branches according to whether [condition].",
+        "pairs": [
+          [
+            "计划根据包裹能否放进柜子分支。",
+            "The plan branches according to whether the parcel fits in the locker."
+          ],
+          [
+            "计划根据访客是否已有通行证分支。",
+            "The plan branches according to whether the visitor already has a pass."
+          ],
+          [
+            "计划根据两份记录是否一致分支。",
+            "The plan branches according to whether the records agree."
+          ]
+        ]
+      },
+      {
+        "frame": "Repeat [operation] until [condition].",
+        "pairs": [
+          [
+            "重复扫描，直到清单上每件物品都有标记。",
+            "Repeat the scan until every item on the list is marked."
+          ],
+          [
+            "反复调整焦距，直到文字清晰可辨。",
+            "Repeat the focus adjustment until the text is legible."
+          ],
+          [
+            "反复核对，直到两边总数一致。",
+            "Repeat the check until the totals match."
+          ]
+        ]
+      },
+      {
+        "frame": "[Step] can be skipped if [condition].",
+        "pairs": [
+          [
+            "如果已保存送货信息，就可以跳过地址录入。",
+            "Address entry can be skipped if delivery details are on file."
+          ],
+          [
+            "如果所有人都在线，就可以跳过电话通知。",
+            "The call can be skipped if everyone is online."
+          ],
+          [
+            "如无附件，就可以跳过文件检查。",
+            "The file check can be skipped if there are no attachments."
+          ]
+        ]
+      },
+      {
+        "frame": "While [process] runs, [actor] can [parallel task].",
+        "pairs": [
+          [
+            "备份进行时，编辑可以给照片分类。",
+            "While the backup runs, the editor can sort photos."
+          ],
+          [
+            "测试运行时，技师可以准备下一台设备。",
+            "While the test runs, the technician can prepare the next device."
+          ],
+          [
+            "搜索进行时，读者可以修改阅读清单。",
+            "While the search runs, the reader can revise the reading list."
+          ]
+        ]
+      },
+      {
+        "frame": "We stopped decomposing [task] at [level] because [reason].",
+        "pairs": [
+          [
+            "我们把打字分解到单词层面就停了，因为研究不涉及按键。",
+            "We stopped decomposing typing at the word level because keystrokes were outside the study."
+          ],
+          [
+            "我们把分拣分解到单件物品就停了，因为错误按件记录。",
+            "We stopped decomposing sorting at the item level because errors were logged per item."
+          ],
+          [
+            "我们把导航分解到路口就停了，因为决策都发生在那里。",
+            "We stopped decomposing navigation at intersections because that was where decisions occurred."
+          ]
+        ]
+      },
+      {
+        "frame": "The observed sequence diverged from the plan at [point], when [event].",
+        "pairs": [
+          [
+            "实际顺序在结账时偏离计划，当时顾客返回去找优惠券。",
+            "The observed sequence diverged from the plan at checkout, when a shopper went back for a coupon."
+          ],
+          [
+            "实际顺序在签到时偏离计划，当时工作人员先发了胸牌。",
+            "The observed sequence diverged from the plan at check-in, when staff handed out badges first."
+          ],
+          [
+            "实际顺序在导出时偏离计划，当时作者先预览了文件。",
+            "The observed sequence diverged from the plan at export, when the author previewed the file first."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "给层次任务分析写一个能检验的总目标，解释为什么结束于交付。",
+        "借用要核资格并交付与记录一致的包，会员通过仅是子目标。"
+      ],
+      [
+        "把正常路径分成同层子目标，说明哪一步有先决条件。",
+        "核验、集齐、登记和放行有顺序，登记应基于最终内容。"
+      ],
+      [
+        "为缺件写一个计划规则，分别交代同意和拒绝替换后的去向。",
+        "同意才能采用替代品，拒绝回选包，最终都要核对登记。"
+      ],
+      [
+        "用保留旧编号的观察定位循环中缺失的状态更新。",
+        "3 次拒绝后，店员重新打开选择页却保留原编号。尚不清楚是否已选新包，应检查退出旧分支时的状态清理。"
+      ],
+      [
+        "解释会员勾选为何容易让人跳过包内核验。",
+        "一位职员把局部完成当全局放行，需区分标记作用域。"
+      ],
+      [
+        "比较两种异常分支的增益与残余差距。",
+        "接受与拒绝都多4单一致，但引导版分别14与10单。"
+      ],
+      [
+        "论证是否有必要让完整包也走分支引导。",
+        "正常路径线性15单全对，引导14单，样本小且组别经验不同。"
+      ],
+      [
+        "用两位作者的停止准则讨论重选包应拆到哪一步。",
+        "Holt要求可见验收，Porr关心可靠选下一步，旧编号说明能走下去仍会错。"
+      ],
+      [
+        "写一段反驳，指出资深员工的工作习惯怎样影响结果。",
+        "仅资深者用分支版，可能自行核对或绕过提示，需同经验对比。"
+      ],
+      [
+        "为连续两次拒绝设计走查，明确如何判定循环正确退出。",
+        "每次拒绝后重选并清理旧标识，最后按新包和登记一致性判定。"
+      ]
+    ]
+  },
+  {
+    "unit": 8,
+    "title": "换班后谁知道布景改到了哪里",
+    "brief": "At a touring theater, builders chalk revised scenery positions on the floor. The outgoing lead photographs the marks and radios the next crew. A pilot board links each photo to a revision number and a named receiver. Observers followed 12 changes per handoff type under each routine. The chart counts incoming crews that placed the scenery at the latest mark without calling back. At remote handoffs, the board cached old photos twice despite showing the new revision number. One receiver said a colleague's initials meant somebody had already checked the floor. During overlap, outgoing builders sometimes pointed at the mark in person. Only the pilot tour used smaller sets. In fictional accounts, Etta Vire (2021) stresses persistent shared records. Noam Tett (2024) treats explicit acknowledgment as a way to expose conflicting interpretations.",
+    "chart": {
+      "caption": "Correct placements without a callback per 12 changes",
+      "columns": [
+        "Handoff",
+        "Photo and radio",
+        "Pilot board"
+      ],
+      "rows": [
+        [
+          "Shift overlap",
+          11,
+          10
+        ],
+        [
+          "No overlap",
+          6,
+          10
+        ],
+        [
+          "Remote crew",
+          4,
+          7
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "The unit of analysis included [people] along with [artifacts].",
+        "pairs": [
+          [
+            "分析单位包括调度员及其路线图。",
+            "The unit of analysis included dispatchers along with their route maps."
+          ],
+          [
+            "分析单位包括厨房员工及其点菜单。",
+            "The unit of analysis included kitchen staff along with their order slips."
+          ],
+          [
+            "分析单位包括馆员及其共享目录。",
+            "The unit of analysis included librarians along with their shared catalog."
+          ]
+        ]
+      },
+      {
+        "frame": "[Information] reached [recipient] via [medium].",
+        "pairs": [
+          [
+            "房间变更信息通过白板传给了清洁人员。",
+            "News of room changes reached the cleaning crew via a whiteboard."
+          ],
+          [
+            "特殊要求通过纸条传给了面包师。",
+            "Special requests reached the baker via a paper slip."
+          ],
+          [
+            "维修记录通过平板传给了夜班人员。",
+            "Repair records reached the night shift via a tablet."
+          ]
+        ]
+      },
+      {
+        "frame": "[Artifact] carried information across [boundary] by [mechanism].",
+        "pairs": [
+          [
+            "日志通过保留待办事项把信息传到下一班。",
+            "The log carried information across shifts by preserving open items."
+          ],
+          [
+            "物品转移到另一间房时，标签保留了原来的货架号。",
+            "The tag carried information across rooms by preserving the original shelf number."
+          ],
+          [
+            "看板通过显示阻塞的任务让信息在团队间传递。",
+            "The board carried information across teams by displaying blocked tasks."
+          ]
+        ]
+      },
+      {
+        "frame": "What [person] saw as [original form] became [new form] for [recipient].",
+        "pairs": [
+          [
+            "店员看到的订单号成了顾客手中的取货码。",
+            "What the clerk saw as an order number became a pickup code for the customer."
+          ],
+          [
+            "领队看到的地图标记成了司机看到的街道地址。",
+            "What the guide saw as a map pin became a street address for the driver."
+          ],
+          [
+            "调度员看到的延迟成了乘客看到的新到达时间。",
+            "What the dispatcher saw as a delay became a revised arrival time for riders."
+          ]
+        ]
+      },
+      {
+        "frame": "During the handoff, [detail] was lost because [reason].",
+        "pairs": [
+          [
+            "交接时丢了截止日期，因为表格没有相应的栏位。",
+            "During the handoff, the deadline was lost because the form lacked a field for it."
+          ],
+          [
+            "交接时遗漏了例外情况，因为便条只写了常规流程。",
+            "During the handoff, the exception was lost because the note covered only routine steps."
+          ],
+          [
+            "交接时丢了修改理由，因为记录只保留了最终数值。",
+            "During the handoff, the reason for the change was lost because the log kept only the final value."
+          ]
+        ]
+      },
+      {
+        "frame": "[Role] handled [first task], leaving [second task] to [role].",
+        "pairs": [
+          [
+            "调度员负责排序，把装车交给司机。",
+            "Dispatchers handled sequencing, leaving loading to drivers."
+          ],
+          [
+            "前台负责登记，把座位安排交给引座员。",
+            "Receptionists handled registration, leaving seating to ushers."
+          ],
+          [
+            "馆员负责分类，把贴标交给志愿者。",
+            "Librarians handled classification, leaving labeling to volunteers."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] had to consult [source] to reconstruct [detail].",
+        "pairs": [
+          [
+            "接班人员得查聊天记录才能弄清改道原因。",
+            "Incoming staff had to consult the chat history to reconstruct the reason for the detour."
+          ],
+          [
+            "剪辑师得查时间轴才能还原剪辑顺序。",
+            "Editors had to consult the timeline to reconstruct the sequence of cuts."
+          ],
+          [
+            "组长得查纸质清单才能确定谁接过钥匙。",
+            "Team leads had to consult the paper log to reconstruct who had received the keys."
+          ]
+        ]
+      },
+      {
+        "frame": "When [sources] fell out of sync, [consequence].",
+        "pairs": [
+          [
+            "当墙上的钟和计时器不同步时，两组人出发时间不同。",
+            "When the wall clock and the timer fell out of sync, the groups left at different times."
+          ],
+          [
+            "当名单和应用不同步时，两位志愿者去了同一站。",
+            "When the roster and the app fell out of sync, two volunteers covered the same stop."
+          ],
+          [
+            "当库存记录和货架标签不同步时，员工重新清点了箱子。",
+            "When the stock records and shelf labels fell out of sync, staff recounted the boxes."
+          ]
+        ]
+      },
+      {
+        "frame": "[Trace] made it possible for [people] to resume [task].",
+        "pairs": [
+          [
+            "页边的记号让助教得以继续核查引文。",
+            "Margin marks made it possible for assistants to resume checking citations."
+          ],
+          [
+            "带时间的便条让维修人员得以继续排查故障。",
+            "A time-stamped note made it possible for technicians to resume troubleshooting."
+          ],
+          [
+            "标有颜色的格子让理货员得以继续盘点。",
+            "Colored cells made it possible for stock clerks to resume counting inventory."
+          ]
+        ]
+      },
+      {
+        "frame": "No single [role] knew [whole], yet the team could [action].",
+        "pairs": [
+          [
+            "没有一位志愿者知道整条路线，团队却能引导访客到出口。",
+            "No single volunteer knew the entire route, yet the team could guide visitors to the exit."
+          ],
+          [
+            "没有一位编辑知道所有修改，团队却能还原草稿。",
+            "No single editor knew every change, yet the team could reconstruct the draft."
+          ],
+          [
+            "没有一个店员熟悉所有货架，团队却能找到每件退货。",
+            "No single clerk knew every shelf, yet the team could locate each return."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "沿一次改位追踪信息怎样在地面、照片、口头说明和看板间转换。",
+        "粉笔标记代表现场位置，照片和口述传递，版本号与接收人补充来源。"
+      ],
+      [
+        "解释为什么以整条交接链为分析单位会改变归责。",
+        "两次旧照配新版本号，接班者即使照图执行也会错。"
+      ],
+      [
+        "比较有无重叠班次时新看板的收益。",
+        "重叠少1次正确且无需回电，无重叠多4次，均按12次变更统计。"
+      ],
+      [
+        "推断现场指点补上了照片里缺失的什么线索。",
+        "交班者有时能直接指地标，能校准方向，未量到每次是否指点。"
+      ],
+      [
+        "分析姓名缩写如何改变接班者对核查责任的判断。",
+        "一人把缩写理解为已实地核过，登记接收与确认位置不同。"
+      ],
+      [
+        "从缓存冲突推导一条需要跨人和设备保持的一致性要求。",
+        "照片内容须与版本同批更新，缺匹配时明确显示待核。"
+      ],
+      [
+        "用两篇短文解释为什么持久记录仍可能需要复述确认。",
+        "Vire强调留存，Tett强调暴露分歧，旧照可能持久保留错误。"
+      ],
+      [
+        "评价无需回电这个限定会怎样低估有效协作。",
+        "远程版7次达标，另5次可能含打电话后正确摆放的情况。"
+      ],
+      [
+        "说明布景规模差异怎样妨碍判断看板价值。",
+        "试点巡演布景较小，摆放可能更容易，应匹配变更复杂度。"
+      ],
+      [
+        "设计远程交接复测，指出应该何时主动请求澄清。",
+        "引入照片与编号不符的练习，分别记录发现冲突、回电和最终位置。"
+      ]
+    ]
+  },
+  {
+    "unit": 9,
+    "title": "社区工具借用榜让谁承担了代价",
+    "brief": "A neighborhood workshop wants tools returned promptly. Its current notice lists overdue tools without names. A proposed board adds borrowers' first names and a colored reliability badge. Facilitators showed both mockups in alternating order to 20 people in each stakeholder group. The chart counts support for adopting each design. A caretaker explained that late returns sometimes reflect the hours of the only accessible bus. A coordinator wanted names to arrange pickup. Three borrowers described a badge as a warning to future lenders. People could endorse both boards. The workshop recruited at its weekday meeting and heard from no former members. Fictional columnist Ria Fenn (2022) argues that visibility helps neighbors coordinate scarce resources. Fictional researcher Tomi Garr (2025) says reputation can outlast a delay and shift costs onto people with the least flexibility.",
+    "chart": {
+      "caption": "Endorsements out of 20 people in each group",
+      "columns": [
+        "Stakeholder",
+        "Tools only",
+        "Names and badges"
+      ],
+      "rows": [
+        [
+          "Coordinators",
+          11,
+          18
+        ],
+        [
+          "Regular borrowers",
+          16,
+          12
+        ],
+        [
+          "Occasional borrowers",
+          17,
+          5
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Group] benefited from [feature], whereas [group] bore [cost].",
+        "pairs": [
+          [
+            "房东受益于自动登记，而房客承担了额外的录入工作。",
+            "Landlords benefited from automatic registration, whereas tenants bore the extra data entry burden."
+          ],
+          [
+            "家长受益于位置共享，而孩子付出了隐私代价。",
+            "Parents benefited from location sharing, whereas children bore the privacy cost."
+          ],
+          [
+            "旅客受益于自助服务，而车站员工承担了维护工作。",
+            "Travelers benefited from self-service kiosks, whereas station staff bore the maintenance burden."
+          ]
+        ]
+      },
+      {
+        "frame": "[People] were affected even though they never [interaction].",
+        "pairs": [
+          [
+            "路人从没用过摄像头也受到了影响。",
+            "Passersby were affected even though they never used the camera."
+          ],
+          [
+            "室友从没注册服务也受到了影响。",
+            "Roommates were affected even though they never signed up for the service."
+          ],
+          [
+            "邻居从没打开过地图也受到了影响。",
+            "Neighbors were affected even though they never opened the map."
+          ]
+        ]
+      },
+      {
+        "frame": "The interests of [group] came into conflict with [value].",
+        "pairs": [
+          [
+            "调度员的利益与司机的自主权发生了冲突。",
+            "The interests of dispatchers came into conflict with drivers' autonomy."
+          ],
+          [
+            "商家的利益与消费者的隐私发生了冲突。",
+            "The interests of merchants came into conflict with customer privacy."
+          ],
+          [
+            "组织者的利益与访客的匿名需求发生了冲突。",
+            "The interests of organizers came into conflict with visitors' need for anonymity."
+          ]
+        ]
+      },
+      {
+        "frame": "[Data] could reveal [detail] even in the absence of [identifier].",
+        "pairs": [
+          [
+            "即便没有姓名，路线记录也可能暴露家庭住址。",
+            "Route histories could reveal home addresses even in the absence of names."
+          ],
+          [
+            "即便没有照片，班表也可能暴露身份。",
+            "Shift schedules could reveal identities even in the absence of photos."
+          ],
+          [
+            "即便没有账号，时间戳也可能暴露日常规律。",
+            "Timestamps could reveal daily routines even in the absence of account numbers."
+          ]
+        ]
+      },
+      {
+        "frame": "Collecting [data] would go beyond what [purpose] requires.",
+        "pairs": [
+          [
+            "收集通讯录会超出配送所需的范围。",
+            "Collecting contact lists would go beyond what delivery requires."
+          ],
+          [
+            "收集出生日期会超出预约房间所需的范围。",
+            "Collecting birth dates would go beyond what room booking requires."
+          ],
+          [
+            "收集精确坐标会超出查询全市天气所需的范围。",
+            "Collecting precise coordinates would go beyond what a citywide forecast requires."
+          ]
+        ]
+      },
+      {
+        "frame": "[Decision] rested with [group], although [others] faced [risk].",
+        "pairs": [
+          [
+            "追踪与否由主管决定，尽管员工面临被监控的风险。",
+            "The tracking decision rested with managers, although employees faced the risk of surveillance."
+          ],
+          [
+            "校方决定是否录制，尽管学生面临尴尬的风险。",
+            "The decision to record rested with the school, although students faced potential embarrassment."
+          ],
+          [
+            "委员会决定是否关停，尽管居民面临失去访问权限的风险。",
+            "The closure decision rested with the board, although residents faced the loss of access."
+          ]
+        ]
+      },
+      {
+        "frame": "Before repurposing [data], we would ask [people] whether [use].",
+        "pairs": [
+          [
+            "在将录音改作他用前，我们会询问说话者是否同意用于培训。",
+            "Before repurposing recordings, we would ask speakers whether they agreed to their use in training."
+          ],
+          [
+            "在将照片改作他用前，我们会询问访客是否接受公开展出。",
+            "Before repurposing photos, we would ask visitors whether public display was acceptable."
+          ],
+          [
+            "在将日志改作他用前，我们会询问司机是否接受路线分析。",
+            "Before repurposing logs, we would ask drivers whether they were comfortable with route analysis."
+          ]
+        ]
+      },
+      {
+        "frame": "[Policy] gave [group] a way to challenge [decision].",
+        "pairs": [
+          [
+            "复核政策让骑手有渠道质疑停用决定。",
+            "The review policy gave couriers a way to challenge a suspension."
+          ],
+          [
+            "申诉流程让申请人有渠道质疑拒绝决定。",
+            "The appeals process gave applicants a way to challenge a rejection."
+          ],
+          [
+            "公开听证让居民有渠道质疑改道决定。",
+            "A public hearing gave residents a way to challenge the rerouting decision."
+          ]
+        ]
+      },
+      {
+        "frame": "If [access] depends on [disclosure], [group] may feel pressured to comply.",
+        "pairs": [
+          [
+            "如果借用设备必须提供电话号码，学生可能迫于压力照办。",
+            "If borrowing equipment depends on sharing a phone number, students may feel pressured to comply."
+          ],
+          [
+            "如果入场必须提供照片，观众可能迫于压力照办。",
+            "If admission depends on providing a photo, guests may feel pressured to comply."
+          ],
+          [
+            "如果排班必须共享位置，员工可能迫于压力照办。",
+            "If shift booking depends on location sharing, employees may feel pressured to comply."
+          ]
+        ]
+      },
+      {
+        "frame": "We invited [group] to define what would count as [value].",
+        "pairs": [
+          [
+            "我们邀请租户界定怎样才算充分告知。",
+            "We invited tenants to define what would count as adequate notice."
+          ],
+          [
+            "我们邀请志愿者界定怎样才算公平排班。",
+            "We invited volunteers to define what would count as fair scheduling."
+          ],
+          [
+            "我们邀请访客界定怎样才算有意义的选择。",
+            "We invited visitors to define what would count as meaningful choice."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "列出榜单决策中有发言权的人与可能承受后果却没有出现的人。",
+        "协调员和两类借用者在场，前成员未受访，工作日招募可能遗漏其他群体。"
+      ],
+      [
+        "说明协调员需要联系借用者能否推出公开姓名的必要性。",
+        "一人希望安排取件，需比较限协调员联系与全员可见。"
+      ],
+      [
+        "用偶尔借用者的数据写出两版支持率差异。",
+        "17/20为85%，5/20为25%，署名版低60个百分点。"
+      ],
+      [
+        "回应把协调员的两列支持数相加当人数的做法。",
+        "11和18来自同20人且可双选，至少9人两版都支持。"
+      ],
+      [
+        "从公交时间限制推演徽章可能如何放大原有不便。",
+        "唯一可乘公交线路的运营时间可能造成迟还，声誉标记又影响后续借用。"
+      ],
+      [
+        "解释三位借用者的担忧与已发生的拒借之间还缺哪类证据。",
+        "三人描述预期警示效应，模型展示没有真实后续借用记录。"
+      ],
+      [
+        "对照Fenn与Garr，提出能兼顾调度和声誉保护的机制。",
+        "区分物品可用性和个人历史，说明谁可见及何时撤下。"
+      ],
+      [
+        "指出现有两版比较无法回答徽章本身的哪项问题。",
+        "姓名与徽章同时出现，可另测只署名或只显示取回时间。"
+      ],
+      [
+        "讨论把所有群体的票数汇总会掩盖何种分歧。",
+        "署名版协调员多7票，常借者少4票，偶借者少12票，群体各20人。"
+      ],
+      [
+        "写一个可撤回的试点方案，交代申诉与停止条件。",
+        "同时跟踪回收及时性和误标造成的借用障碍，不以模型支持度替代行为。"
+      ]
+    ]
+  },
+  {
+    "unit": 10,
+    "title": "谁能自在地拒绝参加排班研究",
+    "brief": "A makerspace tested two ways to recruit assistants for a scheduling study. Supervisors at one site handed out invitations at a briefing. An independent team sent private messages at a second site. Each route reached 60 eligible assistants. The chart follows the same people within each route through a reply, a signed form and a completed visit. At the first site, five visitors asked whether supervisors would see who declined. At the second, four people wanted to attend but could not leave evening shifts. The form bundled interview participation with permission to record faces. Researchers kept no reasons for silence. In fictional essays, Iri Moss (2021) values personal invitations for explaining unfamiliar studies. Ansel Rook (2024) warns that a familiar inviter may make refusal visible even when answers stay private.",
+    "chart": {
+      "caption": "People remaining from 60 invitees per route",
+      "columns": [
+        "Stage",
+        "Supervisor",
+        "Private message"
+      ],
+      "rows": [
+        [
+          "Replied",
+          48,
+          36
+        ],
+        [
+          "Signed",
+          39,
+          32
+        ],
+        [
+          "Visited",
+          30,
+          28
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We recruited through [channel] to reach [group].",
+        "pairs": [
+          [
+            "我们通过工会通讯招募夜班工人。",
+            "We recruited through a union newsletter to reach night workers."
+          ],
+          [
+            "我们通过社区电台招募没有网络的居民。",
+            "We recruited through community radio to reach residents without internet access."
+          ],
+          [
+            "我们通过图书馆公告栏招募偶尔来访的读者。",
+            "We recruited through library noticeboards to reach occasional visitors."
+          ]
+        ]
+      },
+      {
+        "frame": "Eligibility depended on [experience] within [period].",
+        "pairs": [
+          [
+            "参与资格取决于过去一个月内是否退过货。",
+            "Eligibility depended on returning an item within the past month."
+          ],
+          [
+            "参与资格取决于过去一周是否用过读屏软件。",
+            "Eligibility depended on using a screen reader within the past week."
+          ],
+          [
+            "参与资格取决于过去一年内是否换过住处。",
+            "Eligibility depended on moving house within the past year."
+          ]
+        ]
+      },
+      {
+        "frame": "By recruiting only [group], we risked overlooking [perspective].",
+        "pairs": [
+          [
+            "只招募会员可能让我们忽略首次到访者的顾虑。",
+            "By recruiting only members, we risked overlooking first-time visitors' concerns."
+          ],
+          [
+            "只招募司机可能让我们忽略乘客的体验。",
+            "By recruiting only drivers, we risked overlooking passengers' experiences."
+          ],
+          [
+            "只招募毕业生可能让我们忽略退学学生遇到的障碍。",
+            "By recruiting only graduates, we risked overlooking barriers faced by students who left."
+          ]
+        ]
+      },
+      {
+        "frame": "[Group] accounted for [share] of those who responded to [invitation].",
+        "pairs": [
+          [
+            "在回复邮件邀请的人中，退休人员占一半。",
+            "Retirees accounted for half of those who responded to the email invitation."
+          ],
+          [
+            "在回复传单邀请的人中，通勤者占三分之一。",
+            "Commuters accounted for a third of those who responded to the flyer."
+          ],
+          [
+            "在回应论坛招募帖的人中，版主占四分之一。",
+            "Moderators accounted for a quarter of those who responded to the forum post."
+          ]
+        ]
+      },
+      {
+        "frame": "The invitation specified [detail] so that [people] could [decision].",
+        "pairs": [
+          [
+            "邀请中写明了时长，方便家长安排托管。",
+            "The invitation specified the duration so that parents could arrange childcare."
+          ],
+          [
+            "邀请中写明了场地，方便访客确认能否无障碍进入。",
+            "The invitation specified the venue so that visitors could check accessibility."
+          ],
+          [
+            "邀请中写明了主题，方便工人判断是否愿意讨论。",
+            "The invitation specified the topic so that workers could decide whether to discuss it."
+          ]
+        ]
+      },
+      {
+        "frame": "We sought separate permission to [action] because [reason].",
+        "pairs": [
+          [
+            "我们单独征求了拍照许可，因为画面里能看到面孔。",
+            "We sought separate permission to take photos because faces were visible."
+          ],
+          [
+            "我们单独征求了引用原话的许可，因为措辞可能暴露身份。",
+            "We sought separate permission to quote participants because the wording might identify them."
+          ],
+          [
+            "我们单独征求了保留录音的许可，因为之后可能有其他人听到。",
+            "We sought separate permission to retain recordings because others might hear them later."
+          ]
+        ]
+      },
+      {
+        "frame": "[Group] could decline [request] and still [benefit].",
+        "pairs": [
+          [
+            "访客即使拒绝拍照仍能参观。",
+            "Visitors could decline a photo and still take the tour."
+          ],
+          [
+            "学生即使拒绝随访仍能拿到礼券。",
+            "Students could decline a follow-up and still receive the voucher."
+          ],
+          [
+            "司机即使拒绝位置追踪仍能参加访谈。",
+            "Drivers could decline location tracking and still join the interview."
+          ]
+        ]
+      },
+      {
+        "frame": "To check understanding, we asked [people] to explain in their own words [point].",
+        "pairs": [
+          [
+            "为确认理解，我们请志愿者用自己的话解释退出方式。",
+            "To check understanding, we asked volunteers to explain in their own words how to leave the study."
+          ],
+          [
+            "为确认理解，我们请读者用自己的话解释谁能看到笔记。",
+            "To check understanding, we asked readers to explain in their own words who could see the notes."
+          ],
+          [
+            "为确认理解，我们请受访者用自己的话解释录音会保留多久。",
+            "To check understanding, we asked interviewees to explain in their own words how long recordings would be kept."
+          ]
+        ]
+      },
+      {
+        "frame": "After [event], we stopped [activity] and [response].",
+        "pairs": [
+          [
+            "参与者撤回同意后，我们停止录音并确认了对方的要求。",
+            "After a participant withdrew consent, we stopped recording and confirmed the request."
+          ],
+          [
+            "达到配额后，我们停止招募并关闭了表单。",
+            "After filling the quota, we stopped recruiting and closed the form."
+          ],
+          [
+            "获悉日程冲突后，我们暂停排期并提供了其他日期。",
+            "After learning of the conflict, we stopped scheduling and offered other dates."
+          ]
+        ]
+      },
+      {
+        "frame": "Having [person] issue the invitation could make [group] reluctant to [choice].",
+        "pairs": [
+          [
+            "让主管发邀请可能让员工不愿拒绝。",
+            "Having a supervisor issue the invitation could make employees reluctant to say no."
+          ],
+          [
+            "让教练发邀请可能让队员不愿退出。",
+            "Having a coach issue the invitation could make players reluctant to withdraw."
+          ],
+          [
+            "让房东发邀请可能让租户不愿提出顾虑。",
+            "Having a landlord issue the invitation could make tenants reluctant to raise concerns."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "界定有资格参加、回复、签字和到场之间的关系，说明为何不能累加人数。",
+        "每渠道60人，三个阶段逐层包含，到场者已在前两行出现。"
+      ],
+      [
+        "比较两条渠道的初始响应率和最终到场率。",
+        "回复80%与60%，到场50%与约46.7%，优势缩小。"
+      ],
+      [
+        "以签字者为分母重算到场比例，解释排序改变的原因。",
+        "30/39约76.9%，28/32为87.5%，分母取决于前期筛选。"
+      ],
+      [
+        "用五人的顾虑区分回答保密与拒绝行为是否可见。",
+        "首站5名到访者担心上司知道谁拒绝，不能据此说上司确实看过名单。"
+      ],
+      [
+        "从晚班限制判断仅补发私信能否改善样本覆盖。",
+        "次站4人想来却无法离岗，应改变时段或参与方式。"
+      ],
+      [
+        "为拒绝录像但愿访谈的人设计一次分开的选择。",
+        "原表捆绑访谈与面部记录，应说明拒录后能否继续以及替代记录方式。"
+      ],
+      [
+        "用两位作者的观点解释主管发邀请的双重作用。",
+        "Moss强调解释便利，Rook关注拒绝压力，回复多未必更自愿。"
+      ],
+      [
+        "分析只问到场者会如何扭曲对招募压力的理解。",
+        "未回复者原因未记，首站五人的意见不能代表沉默者。"
+      ],
+      [
+        "设计一个能区分场地差异和邀请者影响的比较。",
+        "两个渠道分属两站，可在各站分配不同邀请方式并保持时段一致。"
+      ],
+      [
+        "写一段招募修订说明，明确谁能看参加名单及怎样退出。",
+        "围绕主管可见性疑虑，区分排班信息与报名记录，避免承诺不存在的匿名性。"
+      ]
+    ]
+  },
+  {
+    "unit": 11,
+    "title": "访谈里的找货流程和柜台前的动作",
+    "brief": "At a fabric shop, 18 clerks described how they usually locate a requested bolt. Each then handled one staged request while a researcher watched. The chart counts clerks mentioning each resource in interviews and those using it during the request. Multiple resources counted per clerk. Ten clerks both mentioned and opened the stock app. Just two clerks mentioned the handwritten shelf card and also consulted it. A clerk called the card a temporary reminder, then checked it before touching the screen. The researcher stood beside the app terminal. Every staged request involved a recently moved fabric. In fictional readings, Beni Hale (2022) says interviews reveal what workers believe a proper procedure requires. Miri Kest (2024) uses observed departures from a procedure to identify local knowledge that formal descriptions omit.",
+    "chart": {
+      "caption": "Clerks out of 18 by resource",
+      "columns": [
+        "Resource",
+        "Mentioned",
+        "Observed use"
+      ],
+      "rows": [
+        [
+          "Stock app",
+          16,
+          12
+        ],
+        [
+          "Shelf card",
+          4,
+          13
+        ],
+        [
+          "Colleague",
+          6,
+          8
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We opened the interview by asking [person] about [recent event].",
+        "pairs": [
+          [
+            "我们在访谈开头请厨师谈谈最近一次加急订单。",
+            "We opened the interview by asking the cook about the last rush order."
+          ],
+          [
+            "我们在访谈开头请馆员谈谈最近一次图书遗失。",
+            "We opened the interview by asking the librarian about the last time a book went missing."
+          ],
+          [
+            "我们在访谈开头请乘客谈谈上周的误车经历。",
+            "We opened the interview by asking the rider about last week's missed train."
+          ]
+        ]
+      },
+      {
+        "frame": "Rather than assume [interpretation], we asked what [cue] meant to [person].",
+        "pairs": [
+          [
+            "我们没有假定红色表示危险，而是问司机红色对他意味着什么。",
+            "Rather than assume red meant danger, we asked what the color meant to the driver."
+          ],
+          [
+            "我们没有假定沉默表示同意，而是问主持人那段停顿意味着什么。",
+            "Rather than assume silence meant agreement, we asked what the pause meant to the host."
+          ],
+          [
+            "我们没有假定星号表示优先，而是问编辑这个符号意味着什么。",
+            "Rather than assume stars marked priority, we asked what the symbol meant to the editor."
+          ]
+        ]
+      },
+      {
+        "frame": "When invited to walk through [event], [person] recalled [detail].",
+        "pairs": [
+          [
+            "在受邀回顾结账过程时，顾客想起丢了一张优惠券。",
+            "When invited to walk through checkout, the customer recalled a missing coupon."
+          ],
+          [
+            "在受邀回顾搬家过程时，租户想起有扇门锁着。",
+            "When invited to walk through the move, the tenant recalled a locked door."
+          ],
+          [
+            "在受邀回顾注册过程时，学生想起邮件晚到了。",
+            "When invited to walk through registration, the student recalled a late email."
+          ]
+        ]
+      },
+      {
+        "frame": "[Person] paused before [action], then [behavior].",
+        "pairs": [
+          [
+            "店员在确认前停了下来，随后查看纸条。",
+            "The clerk paused before confirming, then checked a note."
+          ],
+          [
+            "读者在翻页前停了下来，随后圈出标题。",
+            "The reader paused before turning the page, then circled the title."
+          ],
+          [
+            "访客在进门前停了下来，随后向外张望。",
+            "The visitor paused before entering, then looked outside."
+          ]
+        ]
+      },
+      {
+        "frame": "We observed [person] in [setting] to see how [constraint] shaped [activity].",
+        "pairs": [
+          [
+            "我们在工作间观察技师，了解噪声怎样影响沟通。",
+            "We observed the technician in the workshop to see how noise shaped communication."
+          ],
+          [
+            "我们在家里观察家长，了解频繁打断怎样影响购物。",
+            "We observed a parent in their home to see how interruptions shaped shopping."
+          ],
+          [
+            "我们在大厅观察旅客，了解拥挤怎样影响找路。",
+            "We observed travelers in the lobby to see how crowding shaped wayfinding."
+          ]
+        ]
+      },
+      {
+        "frame": "[Person] described [routine], but our notes documented [exception].",
+        "pairs": [
+          [
+            "厨师说每天列清单，但我们的笔记记下了有一次只靠口头交代。",
+            "The cook described a daily checklist, but our notes documented one verbal handoff."
+          ],
+          [
+            "司机说路线固定，但我们的笔记记下了两次绕行。",
+            "The driver described a fixed route, but our notes documented two detours."
+          ],
+          [
+            "店长说每周盘点，但我们的笔记记下了临时抽查。",
+            "The manager described weekly counts, but our notes documented an unscheduled spot check."
+          ]
+        ]
+      },
+      {
+        "frame": "Our follow-up focused on what happened immediately before [event].",
+        "pairs": [
+          [
+            "我们的追问集中在断开连接前一刻发生了什么。",
+            "Our follow-up focused on what happened immediately before the connection dropped."
+          ],
+          [
+            "我们的追问集中在访客离开队伍前一刻发生了什么。",
+            "Our follow-up focused on what happened immediately before the visitor left the line."
+          ],
+          [
+            "我们的追问集中在文件消失前一刻发生了什么。",
+            "Our follow-up focused on what happened immediately before the file disappeared."
+          ]
+        ]
+      },
+      {
+        "frame": "[Person] corrected our interpretation by pointing out that [detail].",
+        "pairs": [
+          [
+            "导游指出标志是临时的，纠正了我们的理解。",
+            "The guide corrected our interpretation by pointing out that the sign was temporary."
+          ],
+          [
+            "编辑指出两张照片其实相同，纠正了我们的理解。",
+            "The editor corrected our interpretation by pointing out that the photos were identical."
+          ],
+          [
+            "助理指出清单已过期，纠正了我们的理解。",
+            "The assistant corrected our interpretation by pointing out that the list was out of date."
+          ]
+        ]
+      },
+      {
+        "frame": "Because [observer] was present, [behavior] may have been [distortion].",
+        "pairs": [
+          [
+            "由于店长在场，问候可能比平常更正式。",
+            "Because the manager was present, the greeting may have been more formal than usual."
+          ],
+          [
+            "由于摄像师在场，操作演示可能比平常更慢。",
+            "Because a camera operator was present, the demonstration may have been slower than usual."
+          ],
+          [
+            "由于同事在场，回答可能不够坦率。",
+            "Because a coworker was present, the answer may have been less candid."
+          ]
+        ]
+      },
+      {
+        "frame": "We recorded [observation] without inferring [state] from it.",
+        "pairs": [
+          [
+            "我们记录了反复叹气的行为，没有据此推断当事人感到沮丧。",
+            "We recorded a series of sighs without inferring frustration from it."
+          ],
+          [
+            "我们记录了长时间停顿，没有据此推断当事人感到困惑。",
+            "We recorded a long pause without inferring confusion from it."
+          ],
+          [
+            "我们记录了微笑，没有据此推断当事人感到满意。",
+            "We recorded a smile without inferring satisfaction from it."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "说明访谈和观察实际上各回答了一个什么问题。",
+        "18人谈平时做法，再处理一次近期移位的布料请求，时间范围不同。"
+      ],
+      [
+        "利用交集重建库存应用的自述与观察组合。",
+        "提过且用过10人，仅提6，仅见2，均无0，共18人。"
+      ],
+      [
+        "算出没提货架卡却使用的人数，并解释为何不同于两列之差。",
+        "13人用且2人也提过，观察独有11人，净差9人还扣除了只提的2人。"
+      ],
+      [
+        "描述那位先查卡的店员时，写清笔记里哪部分才是推断。",
+        "临时提醒是原话，先查卡是行为，认为卡更可信属于推断。"
+      ],
+      [
+        "提出一句不暗示说谎的追问，解释为何应回到具体动作。",
+        "以先看货架卡再碰屏幕为起点，询问当时想确认什么。"
+      ],
+      [
+        "对照Hale和Kest，解释为何库存应用常被提及而卡片常被使用。",
+        "16 人提到库存应用，13 人使用手写卡。可讨论规范与地方知识，不能据此断定动机。"
+      ],
+      [
+        "评估观察员站位会怎样改变查找路线。",
+        "研究者靠近终端，可能提示用应用或让人回避，需比较不同站位。"
+      ],
+      [
+        "判断能否从同事一行知道有几名店员只在现场求助。",
+        "提6人，用8人，交集未知，观察独有可为2到8人。"
+      ],
+      [
+        "提出一次反例观察，检验移位布料是否才需要卡片。",
+        "原请求全部近期移位，需加入位置稳定、难度相近的布料。"
+      ],
+      [
+        "说明何种证据足以支持把手写内容纳入应用。",
+        "13 人查阅过卡片。还应核对内容时效、找货准确性和维护成本。"
+      ]
+    ]
+  },
+  {
+    "unit": 12,
+    "title": "预约问卷里的满意到底指什么",
+    "brief": "A ceramics center surveyed members after a kiln booking. By coin toss, 40 members received a general form and 40 a form anchored to today's visit. For each topic, the chart counts ratings of 4 or 5 on an agreement scale with five points. Blank answers remain in the denominator. The general form asked whether changes were quick and clear. The visit form asked whether the member found the new time without help. On this topic, two general forms and twelve visit forms were blank. Nine visit respondents wrote that they had never changed a booking. The survey reached only people who completed a booking. In fictional articles, Una Ross (2021) favors stable wording for tracking trends. Pio Dane (2025) favors questions about a specific event to limit recall errors.",
+    "chart": {
+      "caption": "High ratings per 40 forms including blanks",
+      "columns": [
+        "Booking topic",
+        "General",
+        "Today's visit"
+      ],
+      "rows": [
+        [
+          "Finding a kiln",
+          32,
+          30
+        ],
+        [
+          "Changing time",
+          28,
+          18
+        ],
+        [
+          "Reading receipt",
+          26,
+          29
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We operationalized [construct] as [measure].",
+        "pairs": [
+          [
+            "我们用用户重试的意愿来衡量坚持程度。",
+            "We operationalized persistence as willingness to try again."
+          ],
+          [
+            "我们用每次行程中求助的次数来衡量依赖程度。",
+            "We operationalized dependence as requests for help per trip."
+          ],
+          [
+            "我们用受访者预计需要付出的精力来衡量感知难度。",
+            "We operationalized perceived difficulty as the effort respondents expected to expend."
+          ]
+        ]
+      },
+      {
+        "frame": "Respondents rated [attribute] on a scale ranging from [low] to [high].",
+        "pairs": [
+          [
+            "受访者在从很暗到很亮的量表上评价屏幕亮度。",
+            "Respondents rated screen brightness on a scale ranging from very dim to very bright."
+          ],
+          [
+            "受访者在从完全不清楚到非常清楚的量表上评价说明的清晰度。",
+            "Respondents rated instruction clarity on a scale ranging from not at all clear to very clear."
+          ],
+          [
+            "受访者在从极慢到极快的量表上评价响应速度。",
+            "Respondents rated response speed on a scale ranging from extremely slow to extremely fast."
+          ]
+        ]
+      },
+      {
+        "frame": "The original item combined [first attribute] with [second attribute], making [result] hard to interpret.",
+        "pairs": [
+          [
+            "原题把布局和措辞放在一起，低分因此难以解读。",
+            "The original item combined layout with wording, making a low score hard to interpret."
+          ],
+          [
+            "原题把速度和准确性放在一起，中间分因此难以解读。",
+            "The original item combined speed with accuracy, making a midpoint rating hard to interpret."
+          ],
+          [
+            "原题把配送和安装放在一起，负面回答因此难以解读。",
+            "The original item combined delivery with installation, making a negative response hard to interpret."
+          ]
+        ]
+      },
+      {
+        "frame": "We replaced [wording] with [alternative] to anchor answers in [context].",
+        "pairs": [
+          [
+            "我们把“经常”换成“上周有几天”，让回答对应明确的时段。",
+            "We replaced “often” with “on how many days last week” to anchor answers in a specific period."
+          ],
+          [
+            "我们把“平时”换成“上次到访时”，让回答对应具体经历。",
+            "We replaced “usually” with “on your last visit” to anchor answers in a particular experience."
+          ],
+          [
+            "我们把“有用”换成“帮你找到了车站”，让回答对应具体任务。",
+            "We replaced “useful” with “helped you find the station” to anchor answers in a concrete task."
+          ]
+        ]
+      },
+      {
+        "frame": "Of those who [condition], [share] selected [option].",
+        "pairs": [
+          [
+            "在用过聊天功能的人中，一半选择了“不满意”。",
+            "Of those who used chat, half selected “dissatisfied”."
+          ],
+          [
+            "在最近搬家的人中，三分之一选择了“邮寄”。",
+            "Of those who moved recently, a third selected “by mail”."
+          ],
+          [
+            "在跳过教程的人中，四分之一选择了“太长”。",
+            "Of those who skipped the tutorial, a quarter selected “too long”."
+          ]
+        ]
+      },
+      {
+        "frame": "A high score on [item] need not imply [outcome].",
+        "pairs": [
+          [
+            "信心这一项得分高未必意味着操作准确。",
+            "A high score on the confidence item need not imply accurate performance."
+          ],
+          [
+            "舒适度这一项得分高未必意味着用户会再次使用。",
+            "A high score on the comfort item need not imply repeat use."
+          ],
+          [
+            "信任这一项得分高未必意味着用户理解了规则。",
+            "A high score on the trust item need not imply understanding of the rules."
+          ]
+        ]
+      },
+      {
+        "frame": "[Option] allowed respondents to distinguish [first state] from [second state].",
+        "pairs": [
+          [
+            "“不适用”选项让受访者能区分缺乏经验与持中立态度。",
+            "The “not applicable” option allowed respondents to distinguish lack of experience from neutrality."
+          ],
+          [
+            "“不确定”选项让受访者能区分不确定与不同意。",
+            "The “unsure” option allowed respondents to distinguish uncertainty from disagreement."
+          ],
+          [
+            "“不愿回答”选项让受访者能区分不愿透露与不知道。",
+            "The “prefer not to answer” option allowed respondents to distinguish reluctance to disclose from lack of knowledge."
+          ]
+        ]
+      },
+      {
+        "frame": "Responses clustered at [point], leaving little room to detect [change].",
+        "pairs": [
+          [
+            "回答集中在最高分，很难再测出改善。",
+            "Responses clustered at the maximum, leaving little room to detect further improvement."
+          ],
+          [
+            "回答集中在最低档，很难再测出下降。",
+            "Responses clustered at the lowest category, leaving little room to detect a further decline."
+          ],
+          [
+            "回答集中在量表顶端，很难再测出信任增加。",
+            "Responses clustered at the top of the scale, leaving little room to detect an increase in trust."
+          ]
+        ]
+      },
+      {
+        "frame": "We excluded [cases] from the denominator when calculating [measure].",
+        "pairs": [
+          [
+            "计算满意用户比例时，我们从分母中排除了非用户。",
+            "We excluded nonusers from the denominator when calculating the share of satisfied users."
+          ],
+          [
+            "计算回答率时，我们从分母中排除了重复邀请。",
+            "We excluded duplicate invitations from the denominator when calculating the response rate."
+          ],
+          [
+            "计算选择邮寄的比例时，我们从分母中排除了不符合条件的家庭。",
+            "We excluded ineligible households from the denominator when calculating the proportion choosing delivery by mail."
+          ]
+        ]
+      },
+      {
+        "frame": "[Item] measures [construct] only to the extent that [assumption].",
+        "pairs": [
+          [
+            "重试能在多大程度上反映决心，关于重试的题目就能在多大程度上衡量坚持程度。",
+            "The retry item measures persistence only to the extent that retries reflect determination."
+          ],
+          [
+            "停顿在多大程度上反映不确定感，关于停顿的题目就能在多大程度上衡量犹豫程度。",
+            "The pause item measures hesitation only to the extent that pauses reflect uncertainty."
+          ],
+          [
+            "推荐行为在多大程度上体现支持，关于推荐的题目就能在多大程度上衡量认可度。",
+            "The referral item measures approval only to the extent that recommendations reflect endorsement."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "把快速且清楚拆成两个可测问题，解释可能出现怎样的分歧。",
+        "原改期题合并速度与清晰度，能找到时间的人也可能花很久。"
+      ],
+      [
+        "分析具体到今天的新题还改变了哪个测量对象。",
+        "新题询问能否独立找到新时间，除回忆范围还引入求助维度。"
+      ],
+      [
+        "按全部问卷计算改期高分差距，注明高分界线。",
+        "4或5分计高分，28/40与18/40相差25个百分点。"
+      ],
+      [
+        "去掉改期空白后重算两组比例，解释与上段差异。",
+        "28/38约73.7%，18/28约64.3%，差约9.4个百分点，回答者构成不同。"
+      ],
+      [
+        "讨论能否把12个空白中的9个直接归作从未改期。",
+        "9人写了没改过，未知与空白者是否重合，不能直接扣除。"
+      ],
+      [
+        "用回执一行质疑具体题总会压低评分的说法。",
+        "回执高分由26到29，方向与另两项相反。"
+      ],
+      [
+        "评价随机分配能够处理什么，为什么仍无法判断哪种问法更准。",
+        "各40人随机收表，表述与测量构念同时变，缺外部参照。"
+      ],
+      [
+        "解释只找预约完成者会漏掉什么体验。",
+        "放弃者未入样，找窑高分32与30不能代表所有尝试者。"
+      ],
+      [
+        "为两篇文章提出一个保持跨期可比的过渡办法。",
+        "保留Ross关注的旧题作锚，同时平行试用Dane的具体事件题。"
+      ],
+      [
+        "设计跳题与预试，让空白、未经历和低分有可区分的含义。",
+        "先问是否改期，单列不适用，再请成员解释如何选分。"
+      ]
+    ]
+  },
+  {
+    "unit": 13,
+    "title": "“放回去换个尺寸”该怎么编码",
+    "brief": "A repair café studied why volunteers revisit the parts drawer. Two analysts independently coded the same 24 video episodes. Each could assign several codes per episode. The chart reports how often each analyst applied each code. Both marked label confusion in eight episodes. One volunteer said, \"I put it back to try another size.\" Analyst A counted this as a label problem. Analyst B required explicit uncertainty about a printed name. Drawer logs showed a second opening in 15 episodes, including five of the eight shared label cases. Interviews came only from volunteers who returned the following week. Fictional analyst Mei Tor (2023) treats disagreement as a clue to hidden assumptions. In a fictional methods note, Alen Wick (2024) asks whether independent traces contradict the proposed explanation.",
+    "chart": {
+      "caption": "Video episodes coded out of 24",
+      "columns": [
+        "Code",
+        "Analyst A",
+        "Analyst B"
+      ],
+      "rows": [
+        [
+          "Label confusion",
+          14,
+          10
+        ],
+        [
+          "Peer advice",
+          6,
+          6
+        ],
+        [
+          "Fit check",
+          9,
+          13
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We applied the code [label] to passages in which [event].",
+        "pairs": [
+          [
+            "我们把提到用户核实总数的段落标为“复核”。",
+            "We applied the code “verification” to passages in which users checked the total."
+          ],
+          [
+            "我们把提到司机绕过自动提示的段落标为“变通”。",
+            "We applied the code “workaround” to passages in which drivers bypassed automatic prompts."
+          ],
+          [
+            "我们把提到职员请求支援的段落标为“升级处理”。",
+            "We applied the code “escalation” to passages in which clerks called for backup."
+          ]
+        ]
+      },
+      {
+        "frame": "[Excerpt] qualified for both [first code] and [second code].",
+        "pairs": [
+          [
+            "关于问路的片段同时符合“迷路”和“求助”。",
+            "The passage about asking for directions qualified for both “disorientation” and “help seeking”."
+          ],
+          [
+            "关于反复登录的片段同时符合“延迟”和“挫败”。",
+            "The account of repeated logins qualified for both “delay” and “frustration”."
+          ],
+          [
+            "关于纸质备份的片段同时符合“预防”和“重复劳动”。",
+            "The comment on paper backups qualified for both “precaution” and “duplicate work”."
+          ]
+        ]
+      },
+      {
+        "frame": "Coders disagreed over whether [behavior] reflected [meaning] or [alternative].",
+        "pairs": [
+          [
+            "编码者对停顿究竟反映困惑还是谨慎意见不一。",
+            "Coders disagreed over whether the pause reflected confusion or caution."
+          ],
+          [
+            "编码者对笑声究竟反映放松还是尴尬意见不一。",
+            "Coders disagreed over whether laughter reflected relief or embarrassment."
+          ],
+          [
+            "编码者对沉默究竟反映同意还是抽离意见不一。",
+            "Coders disagreed over whether silence reflected agreement or disengagement."
+          ]
+        ]
+      },
+      {
+        "frame": "After comparing [evidence], we split [category] into [subcategories].",
+        "pairs": [
+          [
+            "比对访谈记录后，我们把“等待”拆成了排队和处理时间。",
+            "After comparing interview notes, we split “waiting” into queue time and processing time."
+          ],
+          [
+            "比对投诉后，我们把“获取服务”拆成了费用和可用性。",
+            "After comparing complaints, we split “access” into cost and availability."
+          ],
+          [
+            "比对录像后，我们把“重试”拆成了纠错和重复操作。",
+            "After comparing recordings, we split “retries” into corrections and repetitions."
+          ]
+        ]
+      },
+      {
+        "frame": "The theme of [theme] emerged across [sources].",
+        "pairs": [
+          [
+            "失去控制这一主题在日记和访谈中都有体现。",
+            "The theme of loss of control emerged across diaries and interviews."
+          ],
+          [
+            "非正式互助这一主题在不同地点的现场笔记中都有体现。",
+            "The theme of informal support emerged across field notes from several sites."
+          ],
+          [
+            "时间压力这一主题在两个班次的叙述中都有体现。",
+            "The theme of time pressure emerged across accounts from both shifts."
+          ]
+        ]
+      },
+      {
+        "frame": "[Evidence] supported the inference we drew from [source] that [claim].",
+        "pairs": [
+          [
+            "重复扫描的记录支持了我们根据访谈提出的解释，即用户不确定扫描是否成功。",
+            "Logs of repeated scans supported the inference we drew from interviews that users were unsure whether the scan had worked."
+          ],
+          [
+            "照片支持了我们根据笔记提出的解释，即标志被遮挡。",
+            "Photos supported the inference we drew from our notes that the sign was obstructed."
+          ],
+          [
+            "聊天记录支持了我们根据日记提出的解释，即同伴提供了帮助。",
+            "Chat logs supported the inference we drew from diaries that peers had helped."
+          ]
+        ]
+      },
+      {
+        "frame": "Where [first source] suggested [finding], [second source] showed [conflict].",
+        "pairs": [
+          [
+            "访谈显示人们信心十足，录像却显示他们反复核对。",
+            "Where interviews suggested confidence, recordings showed repeated checking."
+          ],
+          [
+            "评分显示大家满意，评论却流露出不满。",
+            "Where ratings suggested satisfaction, comments showed frustration."
+          ],
+          [
+            "日志显示任务很快完成，日记却反映准备时间很长。",
+            "Where logs suggested quick completion, diaries showed lengthy preparation."
+          ]
+        ]
+      },
+      {
+        "frame": "One case challenged [claim] by showing that [evidence].",
+        "pairs": [
+          [
+            "一个案例显示有新手无需提示就完成了任务，挑战了所有新手都需要提示的说法。",
+            "One case challenged the claim that all novices needed prompts by showing that a beginner completed the task without prompts."
+          ],
+          [
+            "一个案例显示有专家重读说明，挑战了熟练操作毫不费力的假设。",
+            "One case challenged the assumption of effortless expert use by showing that an expert reread the instructions."
+          ],
+          [
+            "一个案例显示有顾客主动等待，挑战了把延迟等同于困惑的解释。",
+            "One case challenged the interpretation of delay as confusion by showing that a customer waited deliberately."
+          ]
+        ]
+      },
+      {
+        "frame": "We retained [distinction] because it changed how we interpreted [behavior].",
+        "pairs": [
+          [
+            "我们保留了公开和私下求助的区别，因为它会改变我们对沉默的解读。",
+            "We retained the distinction between public and private help because it changed how we interpreted silence."
+          ],
+          [
+            "我们保留了主动退出与意外退出的区别，因为它会改变我们对放弃的解读。",
+            "We retained the distinction between deliberate and accidental exits because it changed how we interpreted abandonment."
+          ],
+          [
+            "我们保留了查看与修改的区别，因为它会改变我们对回访的解读。",
+            "We retained the distinction between viewing and editing because it changed how we interpreted return visits."
+          ]
+        ]
+      },
+      {
+        "frame": "[Source] could corroborate [fact] without establishing [motive].",
+        "pairs": [
+          [
+            "单靠日志可以印证访问时间，却无法确定用户为何返回。",
+            "Logs could corroborate the time of access without establishing why users returned."
+          ],
+          [
+            "单靠录像可以印证停顿，却无法确定职员是否害怕出错。",
+            "Video could corroborate the pause without establishing whether the clerk feared an error."
+          ],
+          [
+            "单靠收据可以印证购买，却无法确定顾客是否信任商家。",
+            "Receipts could corroborate the purchase without establishing whether the buyer trusted the seller."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "为标签困惑写一条纳入和一条排除规则，应用到换尺寸原话。",
+        "原话只提另试尺寸，B要求明确质疑印刷名称，需区分试配与识别。"
+      ],
+      [
+        "解释为什么每位分析者的三行总和能超过24。",
+        "两人各标29次，同一片段允许多码，不能按互斥分类求占比总和。"
+      ],
+      [
+        "根据标签交集还原分歧落在哪些片段类型。",
+        "共同8，仅A为6，仅B为2，两人均未标8。"
+      ],
+      [
+        "计算标签代码的简单一致率，并说明它遗漏的评价维度。",
+        "共同标和共同不标共16/24约66.7%，未校正偶然一致。"
+      ],
+      [
+        "同伴建议两列都是6，说明为何还不能宣布逐段完全一致。",
+        "两组各6个片段，交集可能为0到6，需核片段编号。"
+      ],
+      [
+        "用抽屉日志检验标签困惑必然引发二次开启的说法。",
+        "8个共同标签案例仅5个再开，另3个与必然关系不符。"
+      ],
+      [
+        "从另一方向检验二次开启可否作为标签困惑的替代指标。",
+        "15个再开中10个不在共同标签集合内，不能直接视作都没困惑。"
+      ],
+      [
+        "说明只访谈下周回访者会漏掉怎样的反例。",
+        "未再来的志愿者可能经历未解决的困难，回访访谈不能覆盖。"
+      ],
+      [
+        "让Tor和Wick分别指导一次分歧讨论和一次证据核对。",
+        "先揭示A与B对尺寸话语的假设，再逐段对齐录像和抽屉日志。"
+      ],
+      [
+        "制定修订编码本后的复核办法，避免共识掩盖原始分歧。",
+        "保存原始双人标注，另取未讨论片段独立编码并追踪标签边界。"
+      ]
+    ]
+  },
+  {
+    "unit": 14,
+    "title": "周末市集该怎样给摊主分配空位",
+    "brief": "A weekend market fills empty stalls on short notice. The team sketched a public queue, a private invitation and a rotating offer that expires before passing to the next vendor. Two groups of 20 vendors each tried every sketch in shuffled order. The chart counts vendors who claimed a suitable stall before a simulated opening bell. Several newcomers hesitated to display their names. Four regulars said private invitations made the allocation hard to verify. The rotation assumed that every phone could receive a message within a minute. A facilitator sent messages by hand, and all vendors were in one room. In fictional essays, Dani Reeve (2022) wants teams to explore different allocation rules before styling screens. Len Firth (2024) argues that an idea should survive a test of its most fragile assumption before a vote.",
+    "chart": {
+      "caption": "Vendors claiming a suitable stall out of 20",
+      "columns": [
+        "Sketch",
+        "Newcomers",
+        "Regulars"
+      ],
+      "rows": [
+        [
+          "Public queue",
+          9,
+          18
+        ],
+        [
+          "Private invitation",
+          16,
+          12
+        ],
+        [
+          "Rotating offer",
+          14,
+          16
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We reframed [problem] as a question of how to [goal].",
+        "pairs": [
+          [
+            "我们把队伍过长的问题改写为如何减少柜台上的决策。",
+            "We reframed long queues as a question of how to reduce decisions at the counter."
+          ],
+          [
+            "我们把忘记预约的问题改写为如何在合适的时候提醒。",
+            "We reframed forgotten appointments as a question of how to time reminders well."
+          ],
+          [
+            "我们把屏幕杂乱的问题改写为如何给信息排序。",
+            "We reframed cluttered screens as a question of how to prioritize information."
+          ]
+        ]
+      },
+      {
+        "frame": "One idea borrowed [feature] from [source] to [purpose].",
+        "pairs": [
+          [
+            "有个方案借鉴了地铁图的颜色编码来区分工作流程。",
+            "One idea borrowed color coding from subway maps to distinguish workflows."
+          ],
+          [
+            "有个方案借鉴了食谱的分步说明来指导设备设置。",
+            "One idea borrowed stepwise instructions from recipes to guide device setup."
+          ],
+          [
+            "有个方案借鉴了超市的快速通道来服务回头客。",
+            "One idea borrowed express lanes from supermarkets to serve repeat customers."
+          ]
+        ]
+      },
+      {
+        "frame": "To avoid fixating on [idea], we sketched [alternative].",
+        "pairs": [
+          [
+            "为了避免思路局限在菜单上，我们画了语音交互草图。",
+            "To avoid fixating on a menu, we sketched a voice interaction."
+          ],
+          [
+            "为了避免思路局限在列表上，我们画了空间地图草图。",
+            "To avoid fixating on a list, we sketched a spatial map."
+          ],
+          [
+            "为了避免思路局限在提醒上，我们画了自动续期流程草图。",
+            "To avoid fixating on reminders, we sketched an automatic renewal flow."
+          ]
+        ]
+      },
+      {
+        "frame": "[Option] saves [resource] at the cost of [drawback].",
+        "pairs": [
+          [
+            "紧凑视图节省了空间，代价是点击目标更小。",
+            "The compact view saves space at the cost of smaller touch targets."
+          ],
+          [
+            "批量审批节省了时间，代价是逐项审查更少。",
+            "Batch approval saves time at the cost of less scrutiny of each item."
+          ],
+          [
+            "本地缓存节省了带宽，代价是设备存储占用增加。",
+            "Local caching saves bandwidth at the cost of greater storage use."
+          ]
+        ]
+      },
+      {
+        "frame": "Compared with [alternative], [option] places less demand on [resource].",
+        "pairs": [
+          [
+            "与手势相比，按钮对记忆的要求更低。",
+            "Compared with gestures, a button places less demand on memory."
+          ],
+          [
+            "与视频相比，文字指南对带宽的要求更低。",
+            "Compared with video, a text guide places less demand on bandwidth."
+          ],
+          [
+            "与实时聊天相比，留言板占用的员工时间更少。",
+            "Compared with live chat, a message board places less demand on staff time."
+          ]
+        ]
+      },
+      {
+        "frame": "[Option] becomes preferable when [first priority] outweighs [second priority].",
+        "pairs": [
+          [
+            "当隐私比便利更重要时，本地存储更合适。",
+            "Local storage becomes preferable when privacy outweighs convenience."
+          ],
+          [
+            "当精度比速度更重要时，数字输入更合适。",
+            "Numeric entry becomes preferable when precision outweighs speed."
+          ],
+          [
+            "当覆盖面比深度更重要时，问卷更合适。",
+            "A survey becomes preferable when reach outweighs depth."
+          ]
+        ]
+      },
+      {
+        "frame": "We ruled out [idea] on the grounds that [constraint].",
+        "pairs": [
+          [
+            "我们排除了语音控制，因为大厅太吵。",
+            "We ruled out voice control on the grounds that the lobby was too noisy."
+          ],
+          [
+            "我们排除了横向滚动，因为设备只能上下滚动。",
+            "We ruled out horizontal scrolling on the grounds that the device supported only vertical scrolling."
+          ],
+          [
+            "我们排除了印刷地图，因为路线每天都变。",
+            "We ruled out printed maps on the grounds that routes changed daily."
+          ]
+        ]
+      },
+      {
+        "frame": "Combining [first idea] with [second idea] preserved [benefit] while reducing [cost].",
+        "pairs": [
+          [
+            "把快捷键和菜单结合既保留了速度又降低了学习成本。",
+            "Combining shortcuts with menus preserved speed while reducing learning costs."
+          ],
+          [
+            "把缩略图和按需放大结合既保留了概览又减少了杂乱。",
+            "Combining thumbnails with on-demand zoom preserved the overview while reducing clutter."
+          ],
+          [
+            "把默认值和预览结合既保留了便利又减少了意外。",
+            "Combining defaults with previews preserved convenience while reducing surprises."
+          ]
+        ]
+      },
+      {
+        "frame": "Had we given [criterion] greater weight, [option] would have ranked higher.",
+        "pairs": [
+          [
+            "假如更看重便携性，折叠版的排名就会更高。",
+            "Had we given portability greater weight, the folding version would have ranked higher."
+          ],
+          [
+            "假如更看重可维修性，模块化设计的排名就会更高。",
+            "Had we given repairability greater weight, the modular design would have ranked higher."
+          ],
+          [
+            "假如更看重易学性，带标签的布局排名就会更高。",
+            "Had we given ease of learning greater weight, the labeled layout would have ranked higher."
+          ]
+        ]
+      },
+      {
+        "frame": "The choice between [options] hinges on how often [event].",
+        "pairs": [
+          [
+            "选搜索还是浏览取决于用户多常知道确切名称。",
+            "The choice between search and browsing hinges on how often users know the exact name."
+          ],
+          [
+            "选提醒还是摘要取决于有多频繁需要立即行动。",
+            "The choice between alerts and digests hinges on how often immediate action is needed."
+          ],
+          [
+            "选共享还是私人看板取决于协作频率。",
+            "The choice between shared and private boards hinges on how often people collaborate."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "把设计问题从排队页面长什么样改写成允许多种解法的目标。",
+        "空位要在开市前分给合适摊主，公开程度和接收顺序都可变。"
+      ],
+      [
+        "按分配规则与身份可见性分解三张草图，指出尚未探索的组合。",
+        "公开排队与私人邀请同时改变规则和可见性，轮转的身份展示尚未说明。"
+      ],
+      [
+        "比较三案对新老摊主的差距并解释差距方向。",
+        "公开老手多9人，私邀新人多4人，轮转老手多2人。"
+      ],
+      [
+        "若以较弱群体成功人数最大为标准，说明会选哪案及代价。",
+        "各案较低人数为9、12、14，轮转最高，熟客成功仍低于公开排队。"
+      ],
+      [
+        "分析在线性加权总分中给新人更大权重会如何改变私邀与轮转的取舍。",
+        "私邀新人多2人，熟客少4人，新人权重超过熟客两倍才占优。"
+      ],
+      [
+        "用新人和熟客意见提出第四种构想并说明保留了哪些价值。",
+        "新人顾虑公开姓名，4名熟客在意分配可核查，例如采用匿名序号。"
+      ],
+      [
+        "指出轮转方案最容易在真实市集中失效的假设。",
+        "所有人同室且由主持人发信，一分钟内可达未在真实网络测过。"
+      ],
+      [
+        "解释为何打乱草图顺序仍不能代表真实抢位表现。",
+        "顺序随机可分散练习效应，模拟铃声和同室环境未体现真摊位压力。"
+      ],
+      [
+        "用Reeve和Firth的建议安排下一次构思会的先后顺序。",
+        "先展开分配机制，再为候选识别脆弱假设，投票前优先验证。"
+      ],
+      [
+        "为网络延迟场景制定能推翻首选方案的试验。",
+        "记录过期前是否收到通知及两组各自成功，预先说明何时放弃轮转。"
+      ]
+    ]
+  },
+  {
+    "unit": 15,
+    "title": "纸面语音向导能验证什么",
+    "brief": "A science museum is designing a voice guide for exhibits. In a paper simulation, visitors speak to a facilitator who chooses a response card and silently corrects mispronounced exhibit names. A working prototype uses a small speech recognizer and plays recorded replies. Separate groups of 20 visitors each try three requests in a quiet gallery. The chart counts visitors reaching the intended exhibit description within two turns. Four paper users point at a printed list while speaking. Six users of the working guide repeat a name more loudly after a mismatch. Only the paper version shows example phrases. In fictional chapters, Asa Kent (2022) values rough simulations for discovering the words visitors choose. Mira Joss (2024) argues that repair behavior depends on experiencing realistic delays and errors.",
+    "chart": {
+      "caption": "Visitors reaching the right description within two turns out of 20",
+      "columns": [
+        "Request",
+        "Paper simulation",
+        "Working guide"
+      ],
+      "rows": [
+        [
+          "Named exhibit",
+          19,
+          16
+        ],
+        [
+          "Similar names",
+          18,
+          10
+        ],
+        [
+          "Corrected request",
+          15,
+          9
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Our prototype represented [first feature] in detail but left [second feature] unspecified.",
+        "pairs": [
+          [
+            "原型详细呈现了座位选择，却没定义付款流程。",
+            "Our prototype represented seat selection in detail but left payment unspecified."
+          ],
+          [
+            "原型详细呈现了照片裁剪，却没定义导出格式。",
+            "Our prototype represented photo cropping in detail but left export formats unspecified."
+          ],
+          [
+            "原型详细呈现了路线规划，却没定义账号恢复。",
+            "Our prototype represented route planning in detail but left account recovery unspecified."
+          ]
+        ]
+      },
+      {
+        "frame": "We used [material] to stand in for [component].",
+        "pairs": [
+          [
+            "我们用纸条代替滚动列表。",
+            "We used paper strips to stand in for a scrolling list."
+          ],
+          [
+            "我们用泡沫块代替手柄。",
+            "We used a foam block to stand in for a handle."
+          ],
+          [
+            "我们用透明薄片代替地图图层。",
+            "We used transparent sheets to stand in for map layers."
+          ]
+        ]
+      },
+      {
+        "frame": "[Feature] looked functional even though [limitation].",
+        "pairs": [
+          [
+            "搜索框看起来能用，实际上输入的字不会显示。",
+            "The search field looked functional even though typed text never appeared."
+          ],
+          [
+            "计时器看起来能用，实际上它只是一张图片。",
+            "The timer looked functional even though it was just an image."
+          ],
+          [
+            "地图看起来能用，实际上无法放大。",
+            "The map looked functional even though users could not zoom in."
+          ]
+        ]
+      },
+      {
+        "frame": "Behind the scenes, [person] simulated [function] by [action].",
+        "pairs": [
+          [
+            "一名研究员在幕后通过选择预写回复来模拟聊天机器人。",
+            "Behind the scenes, a researcher simulated a chatbot by selecting scripted replies."
+          ],
+          [
+            "一名助手在幕后通过切换灯光来模拟感应器。",
+            "Behind the scenes, an assistant simulated a sensor by switching lights on and off."
+          ],
+          [
+            "一名主持人在幕后通过移动卡片来模拟排序。",
+            "Behind the scenes, a moderator simulated sorting by rearranging cards."
+          ]
+        ]
+      },
+      {
+        "frame": "Only [path] was interactive, so [task] fell outside the test.",
+        "pairs": [
+          [
+            "只有预约流程能交互，因此测试不包括取消预约。",
+            "Only the booking flow was interactive, so cancellation fell outside the test."
+          ],
+          [
+            "只有教程能交互，因此测试不包括独立探索。",
+            "Only the tutorial was interactive, so independent exploration fell outside the test."
+          ],
+          [
+            "只有购物车能交互，因此测试不包括查找商品。",
+            "Only the cart was interactive, so product discovery fell outside the test."
+          ]
+        ]
+      },
+      {
+        "frame": "Increasing [dimension] would help us assess [property] more accurately.",
+        "pairs": [
+          [
+            "提高视觉保真度有助于我们更准确地评估可读性。",
+            "Increasing visual fidelity would help us assess legibility more accurately."
+          ],
+          [
+            "提高内容真实度有助于我们更准确地评估搜索难度。",
+            "Increasing content realism would help us assess search difficulty more accurately."
+          ],
+          [
+            "提高时间精度有助于我们更准确地评估节奏。",
+            "Increasing timing precision would help us assess pacing more accurately."
+          ]
+        ]
+      },
+      {
+        "frame": "[Artifact] was sufficient to test [question] before we invested in [work].",
+        "pairs": [
+          [
+            "在投入开发前，草图足以检验图标是否容易理解。",
+            "A sketch was sufficient to test whether the icons made sense before we invested in development."
+          ],
+          [
+            "在投入加工前，纸板模型足以检验把手是否够得着。",
+            "A cardboard model was sufficient to test whether the handle was within reach before we invested in fabrication."
+          ],
+          [
+            "在投入动画制作前，故事板足以检验步骤是否连贯。",
+            "A storyboard was sufficient to test whether the steps fit together before we invested in animation."
+          ]
+        ]
+      },
+      {
+        "frame": "[Input] always produced [output] regardless of [variable].",
+        "pairs": [
+          [
+            "不管搜索词是什么，按回车总会显示同一列表。",
+            "Pressing Enter always produced the same list regardless of the search term."
+          ],
+          [
+            "不管账户余额是多少，刷卡总会显示成功消息。",
+            "Tapping a card always produced a success message regardless of the balance."
+          ],
+          [
+            "不管目的地在哪，选择配送总会显示固定费用。",
+            "Selecting delivery always produced a flat fee regardless of the destination."
+          ]
+        ]
+      },
+      {
+        "frame": "We held [detail] constant while varying [dimension] across prototypes.",
+        "pairs": [
+          [
+            "各原型保持文案相同，只改变视觉细节。",
+            "We held the wording constant while varying visual detail across prototypes."
+          ],
+          [
+            "各原型保持任务相同，只改变输入方式。",
+            "We held the task constant while varying the input method across prototypes."
+          ],
+          [
+            "各原型保持布局相同，只改变响应时间。",
+            "We held the layout constant while varying response time across prototypes."
+          ]
+        ]
+      },
+      {
+        "frame": "Any conclusion about [property] would be premature given [limitation].",
+        "pairs": [
+          [
+            "考虑到回复全靠人工，现在判断自动化的可靠性还太早。",
+            "Any conclusion about automation reliability would be premature given the manual replies."
+          ],
+          [
+            "考虑到只使用了短姓名，现在判断文字是否会溢出还太早。",
+            "Any conclusion about text overflow would be premature given the exclusive use of short names."
+          ],
+          [
+            "考虑到数据是静态的，现在判断加载速度还太早。",
+            "Any conclusion about loading speed would be premature given the static data."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "区分这两版在外观、输入处理和响应方面各模拟了什么。",
+        "纸卡由人选且会纠音，工作版用识别器和录音，示例词只在纸版。"
+      ],
+      [
+        "根据三类请求找出落差最大的一项并给出百分点差。",
+        "近似名称18/20对10/20，差40个百分点。"
+      ],
+      [
+        "解释纸版中指着清单说话如何改变语音交互的性质。",
+        "4人辅以手势，人能结合指向，设备是否能利用该信息未得到验证。"
+      ],
+      [
+        "用6人提高音量复述的动作提出一个纠错机制假设。",
+        "不匹配后加大音量，可能以为系统没听到，需区分音量与名称混淆。"
+      ],
+      [
+        "讨论示例短语会如何影响Kent想收集的自然表达。",
+        "仅纸版有示例，访客可能照读，应记录无示例时自发表述。"
+      ],
+      [
+        "说明两轮内成功为什么可能掩盖首轮失败。",
+        "工作版点名16人达标，可能含第二轮才成功者，需逐轮日志。"
+      ],
+      [
+        "为Joss关心的修复行为设计一个不必完成全部功能的原型。",
+        "控制错误类型和等待时间，观察重复、改词及放弃，避免主持人暗中修复。"
+      ],
+      [
+        "评估分别招募两组人的比较还受什么影响。",
+        "每版20人，发音和展品熟悉度可能不同，未说明随机分配。"
+      ],
+      [
+        "说明安静展厅的结果能否用于高峰参观团。",
+        "原场景安静，需引入背景说话声并保持请求类型一致。"
+      ],
+      [
+        "给策展人写下一轮制作优先级，指出哪类结论要暂缓。",
+        "可先查近名纠错与示例效应，纸版高成功不能承诺真实识别表现。"
+      ]
+    ]
+  },
+  {
+    "unit": 16,
+    "title": "快捷键真的让字幕校对更快吗",
+    "brief": "A caption editor offers a toolbar or keyboard shortcuts for jumping between errors. Twenty editors tried both interfaces on matched clips of three lengths. Ten started with the toolbar and ten with shortcuts. The chart shows median completion time for all submitted clips, including those with missed corrections. Every editor submitted one clip per length per interface. On long clips, 18 toolbar submissions and 14 shortcut submissions caught every seeded error. Three editors said their fingers moved before they recognized the next label. The long shortcut clip always had fewer speaker changes than the long toolbar clip. In fictional essays, Petra Finn (2021) praises paired designs for holding typing ability constant. Enzo Rue (2024) warns that a familiar sequence can teach an editor where to look next.",
+    "chart": {
+      "caption": "Median time per submitted clip in seconds",
+      "columns": [
+        "Clip length",
+        "Toolbar",
+        "Shortcuts"
+      ],
+      "rows": [
+        [
+          "30 seconds",
+          34,
+          39
+        ],
+        [
+          "90 seconds",
+          88,
+          76
+        ],
+        [
+          "180 seconds",
+          162,
+          135
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Each participant completed [task] under both [first condition] and [second condition].",
+        "pairs": [
+          [
+            "每位参与者分别在明亮和昏暗的灯光下完成了阅读任务。",
+            "Each participant completed the reading task under both bright lighting and dim lighting."
+          ],
+          [
+            "每位参与者分别在安静和嘈杂的环境中完成了搜索。",
+            "Each participant completed the search under both quiet conditions and noisy conditions."
+          ],
+          [
+            "每位参与者分别在严格和宽松的时间限制下完成了拼图。",
+            "Each participant completed the puzzle under both strict time limits and relaxed time limits."
+          ]
+        ]
+      },
+      {
+        "frame": "We randomly assigned [people] to either [first condition] or [second condition].",
+        "pairs": [
+          [
+            "我们把访客随机分到有导览和无导览两组。",
+            "We randomly assigned visitors to either a guided tour or an unguided tour."
+          ],
+          [
+            "我们把编辑随机分配到紧凑工具栏和扩展工具栏两种条件下。",
+            "We randomly assigned editors to either a compact toolbar or an expanded toolbar."
+          ],
+          [
+            "我们把司机随机分配到语音提示和文字提示两种条件下。",
+            "We randomly assigned drivers to either audio prompts or text prompts."
+          ]
+        ]
+      },
+      {
+        "frame": "Half the sample started with [first condition], and the rest began with [second condition].",
+        "pairs": [
+          [
+            "一半人先用触控，另一半先用鼠标。",
+            "Half the sample started with touch input, and the rest began with a mouse."
+          ],
+          [
+            "一半人先看简短说明，另一半先看完整教程。",
+            "Half the sample started with a short explanation, and the rest began with the full tutorial."
+          ],
+          [
+            "一半人先用列表，另一半先用地图。",
+            "Half the sample started with the list, and the rest began with the map."
+          ]
+        ]
+      },
+      {
+        "frame": "To isolate the effect of [factor], we kept [controls] identical.",
+        "pairs": [
+          [
+            "为单独考察间距的影响，我们让字号和颜色保持一致。",
+            "To isolate the effect of spacing, we kept font size and color identical."
+          ],
+          [
+            "为单独考察动画的影响，我们让时长和文字保持一致。",
+            "To isolate the effect of animation, we kept duration and wording identical."
+          ],
+          [
+            "为单独考察输入方式的影响，我们让设备和任务保持一致。",
+            "To isolate the effect of input method, we kept the device and task identical."
+          ]
+        ]
+      },
+      {
+        "frame": "We matched the tasks on [attribute] so that [factor] would not favor [condition].",
+        "pairs": [
+          [
+            "我们按字数匹配任务，避免阅读负担使语音版占优。",
+            "We matched the tasks on word count so that reading load would not favor the audio version."
+          ],
+          [
+            "我们按转弯次数匹配任务，避免路线复杂度使地图占优。",
+            "We matched the tasks on number of turns so that route complexity would not favor the map."
+          ],
+          [
+            "我们按物品重量匹配任务，避免体力负担使推车占优。",
+            "We matched the tasks on item weight so that physical effort would not favor the cart."
+          ]
+        ]
+      },
+      {
+        "frame": "Timing began when [start] and ended when [end].",
+        "pairs": [
+          [
+            "计时从菜单出现开始，到用户选定菜品结束。",
+            "Timing began when the menu appeared and ended when the user chose a dish."
+          ],
+          [
+            "计时从提示音响起开始，到玩家按键结束。",
+            "Timing began when the tone sounded and ended when the player pressed a key."
+          ],
+          [
+            "计时从地图加载完成开始，到乘客指出车站结束。",
+            "Timing began when the map loaded and ended when the rider identified the stop."
+          ]
+        ]
+      },
+      {
+        "frame": "A trial counted as successful only if [criterion] within [limit].",
+        "pairs": [
+          [
+            "只有参与者在一分钟内找到正确文件才算该轮成功。",
+            "A trial counted as successful only if the participant found the correct file within one minute."
+          ],
+          [
+            "只有骑手在两次尝试内解锁单车才算该轮成功。",
+            "A trial counted as successful only if the rider unlocked the bike within two attempts."
+          ],
+          [
+            "只有职员在规定时限内改正两项错误才算该轮成功。",
+            "A trial counted as successful only if the clerk fixed both errors within the allotted time."
+          ]
+        ]
+      },
+      {
+        "frame": "Whenever [trigger], the moderator read [prompt] verbatim.",
+        "pairs": [
+          [
+            "每当参与者求助时，主持人都照读第一条提示。",
+            "Whenever participants asked for help, the moderator read the first hint verbatim."
+          ],
+          [
+            "每当设备卡住时，主持人都照读重置说明。",
+            "Whenever the device froze, the moderator read the reset instructions verbatim."
+          ],
+          [
+            "每当时间用尽时，主持人都照读结束语。",
+            "Whenever time ran out, the moderator read the closing statement verbatim."
+          ]
+        ]
+      },
+      {
+        "frame": "We inserted [break] between [trials] to reduce [effect].",
+        "pairs": [
+          [
+            "我们在两个区组间加入短暂休息以减轻疲劳。",
+            "We inserted a short break between blocks to reduce fatigue."
+          ],
+          [
+            "我们在两次听力测试间加入静默期以减少干扰。",
+            "We inserted a silent interval between listening tests to reduce interference."
+          ],
+          [
+            "我们在两轮记忆任务间插入无关任务以减少记忆残留。",
+            "We inserted an unrelated task between recall trials to reduce carryover."
+          ]
+        ]
+      },
+      {
+        "frame": "A manipulation check asked participants to [action] after [event].",
+        "pairs": [
+          [
+            "操纵检验要求参与者在每轮后指出提示的位置。",
+            "A manipulation check asked participants to identify the cue location after each trial."
+          ],
+          [
+            "操纵检验要求参与者在倒计时结束后评价时间压力。",
+            "A manipulation check asked participants to rate time pressure after the countdown."
+          ],
+          [
+            "操纵检验要求参与者在听完录音后指出听到的是哪种声音。",
+            "A manipulation check asked participants to identify which voice they heard after hearing the recording."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "写出操作方式和片长两个因素各有几个水平，明确实验单位。",
+        "2种界面、3种片长，每人6次共120次提交，只有20位独立参与者。"
+      ],
+      [
+        "说明为何同一人试两版有助于比较打字熟练度不同的编辑。",
+        "配对可减少稳定个体差异，Finn的理由不消除练习效应。"
+      ],
+      [
+        "解释短片与长片的时间差如何提示交互效应。",
+        "短片快捷键慢5秒，长片快27秒，描述性反转未做推断检验。"
+      ],
+      [
+        "把长片的速度优势换成相对节省，说明选择哪个基准。",
+        "以工具栏的 162 秒为基准，中位用时相对节省 27/162，约 16.7%。两个中位数之比为 135/162，约 83.3%。"
+      ],
+      [
+        "用长片的全对率审查只按用时选胜者的风险。",
+        "工具栏18/20为90%，快捷键14/20为70%，时间统计含漏改。"
+      ],
+      [
+        "把手指抢先动作的证词转成可观察的速度与准确性假设。",
+        "3人描述提前动作，可对照跳转与标签停留记录，不能推定均漏改。"
+      ],
+      [
+        "解释十人先用各版能控制哪种次序效应，还有什么没控制。",
+        "两种起始界面平衡，但长片说话人切换少总与快捷键绑定。"
+      ],
+      [
+        "为Rue提出的学习影响安排一组新材料，避免记住错误位置。",
+        "匹配错误数量与切换难度，轮换新片和界面，避免重播同一错误序列。"
+      ],
+      [
+        "分析为何不能从图里推出每位编辑都快了27秒。",
+        "162与135是两列中位数，个体配对差及其分布未知。"
+      ],
+      [
+        "写出复现实验的主结果指标与准确率保护条件。",
+        "明确计时起止和漏改定义，预设可容忍全对率损失并保留全部提交。"
+      ]
+    ]
+  },
+  {
+    "unit": 17,
+    "title": "分组都落后，合并后为何领先",
+    "brief": "A campus archive compared two search pages at different branches. Visitors had one attempt to locate a requested photograph without assistance. The old page served 30 first-time visitors and 10 returning visitors. At the other branch, the new page served 10 first-time visitors and 30 returning visitors. On the old page, 18 newcomers and 9 returners succeeded. On the new page, 5 newcomers and 24 returners succeeded. The chart converts these counts to percentages. A returning visitor said she recognized the collection code from a class. Only the branch using the new page advertised in that class. Fictional analyst Ona Kir (2022) argues that overall rates describe the service as actually used. Fictional statistician Javi Lorne (2025) recommends comparing like experience groups before attributing a difference to a page.",
+    "chart": {
+      "caption": "Visitors finding the photo without help in percent",
+      "columns": [
+        "Visitor group",
+        "Old page",
+        "New page"
+      ],
+      "rows": [
+        [
+          "First visit",
+          60,
+          50
+        ],
+        [
+          "Returning",
+          90,
+          80
+        ],
+        [
+          "All visits",
+          67.5,
+          72.5
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "The median [measure] fell from [first value] to [second value] after [change].",
+        "pairs": [
+          [
+            "改版后，等待时间中位数从九秒降至六秒。",
+            "The median wait time fell from nine seconds to six after the redesign."
+          ],
+          [
+            "加入预览后，错误次数中位数从三次降至一次。",
+            "The median error count fell from three to one after we added a preview."
+          ],
+          [
+            "缩短表格后，点击次数中位数从十二次降至八次。",
+            "The median number of clicks fell from twelve to eight after we shortened the form."
+          ]
+        ]
+      },
+      {
+        "frame": "[Observation] pulled the mean [direction] while leaving the median unchanged.",
+        "pairs": [
+          [
+            "一次特别长的暂停拉高了均值，中位数保持不变。",
+            "One unusually long pause pulled the mean upward while leaving the median unchanged."
+          ],
+          [
+            "一次极低的评分拉低了均值，中位数保持不变。",
+            "An exceptionally low rating pulled the mean downward while leaving the median unchanged."
+          ],
+          [
+            "一次异常大的下载拉高了均值，中位数保持不变。",
+            "One unusually large download pulled the mean upward while leaving the median unchanged."
+          ]
+        ]
+      },
+      {
+        "frame": "The interval for [difference] included both [first possibility] and [second possibility].",
+        "pairs": [
+          [
+            "时间差的区间既包含小幅节省也包含轻微延迟。",
+            "The interval for the time difference included both a small saving and a slight delay."
+          ],
+          [
+            "完成率之差的区间既包含零也包含明显提升。",
+            "The interval for the difference in completion rates included both zero and a substantial gain."
+          ],
+          [
+            "错误次数之差的区间既包含减少两次也包含增加一次。",
+            "The interval for the difference in error counts included both a decrease of two and an increase of one."
+          ]
+        ]
+      },
+      {
+        "frame": "Although [result] was statistically significant, [magnitude] fell short of [threshold].",
+        "pairs": [
+          [
+            "虽然速度提升有统计显著性，但节省的半秒低于两秒目标。",
+            "Although the speed improvement was statistically significant, the half-second saving fell short of the two-second target."
+          ],
+          [
+            "虽然评分变化有统计显著性，但增幅低于预设标准。",
+            "Although the rating change was statistically significant, the gain fell short of the preset criterion."
+          ],
+          [
+            "虽然错误有所减少且有统计显著性，但降幅低于实际要求。",
+            "Although the reduction in errors was statistically significant, its size fell short of the practical threshold."
+          ]
+        ]
+      },
+      {
+        "frame": "A nonsignificant result does not establish that [claim].",
+        "pairs": [
+          [
+            "结果不显著不能证明两个布局同样快。",
+            "A nonsignificant result does not establish that the layouts are equally fast."
+          ],
+          [
+            "结果不显著不能证明提醒没有影响。",
+            "A nonsignificant result does not establish that reminders have no effect."
+          ],
+          [
+            "结果不显著不能证明所有年龄组表现相同。",
+            "A nonsignificant result does not establish that all age groups perform alike."
+          ]
+        ]
+      },
+      {
+        "frame": "Treating [observations] as independent would ignore [dependency].",
+        "pairs": [
+          [
+            "把每次点击视为相互独立会忽略同一人多次点击的相关性。",
+            "Treating clicks as independent would ignore correlation among clicks by the same person."
+          ],
+          [
+            "把每份评分视为相互独立会忽略同一评委反复打分的情况。",
+            "Treating ratings as independent would ignore repeated scoring by the same judge."
+          ],
+          [
+            "把学生视为相互独立会忽略班内聚集的影响。",
+            "Treating students as independent would ignore clustering within classrooms."
+          ]
+        ]
+      },
+      {
+        "frame": "Because [factor] varied with [condition], we cannot attribute [outcome] solely to [cause].",
+        "pairs": [
+          [
+            "由于硬件随布局变化，我们无法把提速完全归因于新菜单。",
+            "Because hardware varied with layout, we cannot attribute the speedup solely to the new menu."
+          ],
+          [
+            "由于噪声随时段变化，我们无法把遗漏警报完全归因于疲劳。",
+            "Because noise varied with session time, we cannot attribute missed alerts solely to fatigue."
+          ],
+          [
+            "由于培训随站点变化，我们无法把较低错误率完全归因于工具。",
+            "Because training varied with site, we cannot attribute the lower error rate solely to the tool."
+          ]
+        ]
+      },
+      {
+        "frame": "[Group] was underrepresented, limiting what we can infer about [population].",
+        "pairs": [
+          [
+            "老年人代表性不足，这限制了我们对年龄较大的用户的推断。",
+            "The older age group was underrepresented, limiting what we can infer about older users."
+          ],
+          [
+            "夜班人员代表性不足，这限制了我们对夜间工作人员的推断。",
+            "The night shift was underrepresented, limiting what we can infer about overnight staff."
+          ],
+          [
+            "新手代表性不足，这限制了我们对首次使用者的推断。",
+            "The novice group was underrepresented, limiting what we can infer about first-time users."
+          ]
+        ]
+      },
+      {
+        "frame": "If [group] dropped out more often, [estimate] could be biased [direction].",
+        "pairs": [
+          [
+            "如果操作慢的人更常退出，平均用时估计可能偏低。",
+            "If slower users dropped out more often, the mean time estimate could be biased downward."
+          ],
+          [
+            "如果不满的人更常退出，满意度估计可能偏高。",
+            "If dissatisfied users dropped out more often, estimated satisfaction could be biased upward."
+          ],
+          [
+            "如果新手更常退出，经验水平估计可能偏高。",
+            "If beginners dropped out more often, the estimated experience level could be biased upward."
+          ]
+        ]
+      },
+      {
+        "frame": "We reran the analysis without [cases] to see whether [finding] persisted.",
+        "pairs": [
+          [
+            "我们剔除超时记录后重新分析，查看速度优势是否还在。",
+            "We reran the analysis without timeouts to see whether the speed advantage persisted."
+          ],
+          [
+            "我们剔除专家后重新分析，查看偏好差距是否还在。",
+            "We reran the analysis without experts to see whether the preference gap persisted."
+          ],
+          [
+            "我们剔除中途被打断的场次后重新分析，查看长尾是否还在。",
+            "We reran the analysis without interrupted sessions to see whether the long tail persisted."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "从原始成功数复算两版总体成功率，写清分母。",
+        "旧版27/40为67.5%，新版29/40为72.5%，相差5个百分点。"
+      ],
+      [
+        "比较两类经验人群内的变化，说明它与总体方向如何相反。",
+        "首次60%到50%，回访90%到80%，两组新版都低10个百分点。"
+      ],
+      [
+        "用回访者权重解释这种反转为何不矛盾。",
+        "旧版回访仅25%，新版75%，回访组两版成功率都更高。"
+      ],
+      [
+        "假定目标人群新老各半，重算标准化结果并说明用途。",
+        "等权旧版75%，新版65%，估计同构成情形，不是现场原始比例。"
+      ],
+      [
+        "解释为何不能把新版总体优势写成成功率提高了5%。",
+        "绝对差5个百分点，相对旧版约7.4%，还需限制因果措辞。"
+      ],
+      [
+        "用课堂代码的证词指出经验分层后仍有何混杂。",
+        "仅新版分馆在课上宣传，熟悉代码可能在回访者内部也不同。"
+      ],
+      [
+        "讨论小分组一个人的表现变化能否改变判断。",
+        "新版新手10人中多1人成功就到60%，与旧版新手持平，差距不稳。"
+      ],
+      [
+        "区分Kir关心的服务现状和Lorne关心的页面比较。",
+        "实际两处的使用构成不同，总体适合描述现场，分层更接近同类比较。"
+      ],
+      [
+        "评价两馆各测40人能否支持统计显著性结论。",
+        "每馆40人不保证分层精度，未给区间或检验，分馆还与版本绑定。"
+      ],
+      [
+        "为下一次比较规定分配方式、目标构成和不确定性报告。",
+        "在各馆内按经验分配页面，记录课程接触，报告分层差和区间。"
+      ]
+    ]
+  },
+  {
+    "unit": 18,
+    "title": "经过两轮改版，剪辑工具能交付了吗",
+    "brief": "A local radio station trains volunteers to remove pauses without clipping speech. The original editor had plain handles. Revision one added a waveform preview. Revision two also played a short sound at each boundary. Twenty returning volunteers tried every version in order on the same recording. At each round, 20 different newcomers tried that version once on a fresh clip. The chart counts clean edits within 90 seconds. The station set a final target of at least 16 clean edits among 20 newcomers and at most two reports of distracting sound. In the final round, five newcomers said the boundary sound masked a soft syllable. In fictional reports, Nola West (2022) values repeated sessions for tracking emerging strategies. Peri Mott (2025) asks for fresh users on unseen material before judging readiness.",
+    "chart": {
+      "caption": "Clean edits within 90 seconds per 20 volunteers",
+      "columns": [
+        "Version",
+        "Returning",
+        "New"
+      ],
+      "rows": [
+        [
+          "Plain handles",
+          11,
+          10
+        ],
+        [
+          "Preview",
+          16,
+          15
+        ],
+        [
+          "Preview and sound",
+          19,
+          14
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Feedback from [source] prompted us to [revision].",
+        "pairs": [
+          [
+            "第一轮测试的反馈促使我们把标签移到上方。",
+            "Feedback from the first test round prompted us to move labels above the fields."
+          ],
+          [
+            "夜班人员的反馈促使我们调低亮度。",
+            "Feedback from overnight staff prompted us to lower the brightness."
+          ],
+          [
+            "随访的反馈促使我们恢复撤销按钮。",
+            "Feedback from follow-up interviews prompted us to restore the undo button."
+          ]
+        ]
+      },
+      {
+        "frame": "In response to [problem], we changed [element] from [old] to [new].",
+        "pairs": [
+          [
+            "为解决漏看提醒的问题，我们把提示从横幅改为对话框。",
+            "In response to missed reminders, we changed the alert from a banner to a dialog."
+          ],
+          [
+            "为解决看错日期的问题，我们把月份从数字改为文字。",
+            "In response to date confusion, we changed the month format from numbers to words."
+          ],
+          [
+            "为解决误触的问题，我们把删除方式从点击改为长按。",
+            "In response to accidental taps, we changed the delete gesture from a tap to a long press."
+          ]
+        ]
+      },
+      {
+        "frame": "We carried [feature] forward because [evidence].",
+        "pairs": [
+          [
+            "我们保留了预览，因为每位新手都用它核对过订单。",
+            "We carried the preview forward because every novice used it to check the order."
+          ],
+          [
+            "我们保留了快捷键，因为编辑每天都依赖它。",
+            "We carried the shortcut forward because editors relied on it daily."
+          ],
+          [
+            "我们保留了文字标签，因为访客认不出单独的图标。",
+            "We carried text labels forward because visitors could not recognize the icons alone."
+          ]
+        ]
+      },
+      {
+        "frame": "To make the rounds comparable, we kept [control] the same but changed [detail].",
+        "pairs": [
+          [
+            "为了让各轮可比，我们沿用了路线长度，但改了目的地。",
+            "To make the rounds comparable, we kept the route length the same but changed the destination."
+          ],
+          [
+            "为了让各轮可比，我们沿用了评分规则，但改了例子。",
+            "To make the rounds comparable, we kept the scoring rules the same but changed the examples."
+          ],
+          [
+            "为了让各轮可比，我们沿用了设备，但换了测试文件。",
+            "To make the rounds comparable, we kept the device the same but changed the test files."
+          ]
+        ]
+      },
+      {
+        "frame": "[Metric] improved in the second round, only to [reversal] at follow-up.",
+        "pairs": [
+          [
+            "完成率在第二轮提高，却在随访时回到基线。",
+            "The completion rate improved in the second round, only to return to baseline at follow-up."
+          ],
+          [
+            "准确率在第二轮提高，却在随访时降至目标以下。",
+            "Accuracy improved in the second round, only to fall below the target at follow-up."
+          ],
+          [
+            "满意度在第二轮提高，却在随访时又有所下降。",
+            "Satisfaction improved in the second round, only to decline again at follow-up."
+          ]
+        ]
+      },
+      {
+        "frame": "[Revision] resolved [initial issue] for [first group] but introduced [new issue] for [second group].",
+        "pairs": [
+          [
+            "较大按钮解决了新手误触问题，却给专家带来了更多滚动操作。",
+            "Larger buttons resolved the problem of accidental taps for novices but introduced extra scrolling for experts."
+          ],
+          [
+            "声音提示解决了步行者漏看信息的问题，却给读者带来干扰。",
+            "Audio prompts resolved the problem of missed messages for walkers but introduced distractions for readers."
+          ],
+          [
+            "自动排序解决了访客查找困难，却给老用户带来位置变化。",
+            "Automatic sorting resolved search difficulties for visitors but introduced unexpected position changes for regulars."
+          ]
+        ]
+      },
+      {
+        "frame": "The final evaluation tested whether [gain] extended to [new setting].",
+        "pairs": [
+          [
+            "最终评估检验了提速效果能否延伸到共用设备上。",
+            "The final evaluation tested whether the speed gain extended to shared devices."
+          ],
+          [
+            "最终评估检验了准确率的提升能否延伸到陌生路线。",
+            "The final evaluation tested whether the improvement in accuracy extended to unfamiliar routes."
+          ],
+          [
+            "最终评估检验了错误减少的效果能否延伸到高峰时段。",
+            "The final evaluation tested whether the reduction in errors extended to peak hours."
+          ]
+        ]
+      },
+      {
+        "frame": "[Design] met [criterion] on [first task] but fell short on [second task].",
+        "pairs": [
+          [
+            "改版达到了查询任务的速度目标，但在编辑任务上未达标。",
+            "The revision met the speed target on lookup tasks but fell short on editing tasks."
+          ],
+          [
+            "原型达到了阅读任务的准确率目标，但在搜索任务上未达标。",
+            "The prototype met the accuracy target on reading tasks but fell short on search tasks."
+          ],
+          [
+            "语音界面达到了拨号任务的成功率目标，但在留言任务上未达标。",
+            "The voice interface met the success threshold on dialing tasks but fell short on voicemail tasks."
+          ]
+        ]
+      },
+      {
+        "frame": "We deferred [change] until we could determine whether [question].",
+        "pairs": [
+          [
+            "我们暂缓加入教程，等弄清新手是否需要帮助。",
+            "We deferred adding a tutorial until we could determine whether beginners needed help."
+          ],
+          [
+            "我们暂缓删除筛选器，等弄清专家是否仍在使用。",
+            "We deferred removing the filter until we could determine whether experts still used it."
+          ],
+          [
+            "我们暂缓加快动画，等弄清用户是否能跟上。",
+            "We deferred speeding up the animation until we could determine whether users could follow it."
+          ]
+        ]
+      },
+      {
+        "frame": "Our decision to stop iterating rested on [evidence] rather than [weak basis].",
+        "pairs": [
+          [
+            "我们决定停止迭代的依据是结果趋于稳定，单凭团队偏好还不够。",
+            "Our decision to stop iterating rested on stable results rather than team preference."
+          ],
+          [
+            "我们决定停止迭代的依据是持续达标，单凭一次成功还不够。",
+            "Our decision to stop iterating rested on sustained success rather than a single successful trial."
+          ],
+          [
+            "我们决定停止迭代的依据是独立复测，单凭演示顺利还不够。",
+            "Our decision to stop iterating rested on an independent retest rather than a smooth demonstration."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "把干净剪辑写成可重复判定的标准，补充时限与语音完整性。",
+        "90秒内去停顿且不切掉说话声，需规定如何听审边界。"
+      ],
+      [
+        "比较首轮预览对两组的描述性变化。",
+        "回访11变16，新手10变15，均多5人达标，不能据此确定原因。"
+      ],
+      [
+        "指出加声音后的第二轮变化与第一轮有何不同。",
+        "回访再多3人，新手反少1人，趋势分开。"
+      ],
+      [
+        "把最终版本逐条对照台里预设的验收要求。",
+        "新手14人干净剪辑，差2人，5人反映遮蔽，比上限多3人。"
+      ],
+      [
+        "分析同一录音反复使用会怎样改变对回访者的解释。",
+        "回访者按固定次序剪同一段，19人成功可能包含记住停顿位置。"
+      ],
+      [
+        "说明各轮新手也并非理想的纵向对照。",
+        "每轮换20名新手和新片段，难度与构成可能一起变化。"
+      ],
+      [
+        "用轻声音节被遮蔽的报告提出一次针对性改动与反例。",
+        "5人提出遮蔽，可改变提示播放时点，若静音也漏切应查其他因素。"
+      ],
+      [
+        "用West和Mott区分本轮可报告的学习线索与交付结论。",
+        "重复会话适合看策略，新手新材料才接近初用，需结合门槛。"
+      ],
+      [
+        "评价直接退回仅预览版是否已经满足最终目标。",
+        "预览版新手15人，仍比16少1人，不能当作已通过。"
+      ],
+      [
+        "为最终复测写出保留条件和退出条件，避免事后改门槛。",
+        "保留16人与最多2次干扰反馈的双标准，用新手和匹配录音独立复测。"
+      ]
+    ]
+  },
+  {
+    "unit": 19,
+    "title": "即时提示能否带来隔周迁移",
+    "brief": "A weaving school must decide when to show hints for a new knot. Two fictional papers inform the decision. Ada Voss (2021) randomly assigned 48 novices to immediate hints or hints after an attempt. She found fewer abandoned rows with immediate help during one lesson and recommended early guidance. Ren Tir (2024) followed 16 experienced weavers who chose their own hint timing. A week later, those who had waited described more ways to recover from a mistake. Tir credits effort before help. The school then assigned 20 novices per timing condition by lot. The chart counts correct knots during practice with hints available and on two later tasks without hints. Each student attempted each task once. One student said the practice diagram looked familiar on the next day. Only the final task used a new pattern.",
+    "chart": {
+      "caption": "Students tying the correct knot out of 20",
+      "columns": [
+        "Task",
+        "Immediate hint",
+        "Hint after attempt"
+      ],
+      "rows": [
+        [
+          "Guided practice",
+          18,
+          13
+        ],
+        [
+          "Same pattern next day",
+          15,
+          14
+        ],
+        [
+          "New pattern next week",
+          9,
+          14
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Both studies link [factor] to [outcome], though they define [concept] differently.",
+        "pairs": [
+          [
+            "两项研究都把反馈与信心联系起来，但对信心的定义不同。",
+            "Both studies link feedback to confidence, though they define confidence differently."
+          ],
+          [
+            "两项研究都把任务切换与延迟联系起来，但对切换的定义不同。",
+            "Both studies link task switching to delay, though they define a switch differently."
+          ],
+          [
+            "两项研究都把培训与独立操作联系起来，但对独立性的定义不同。",
+            "Both studies link training to unaided use, though they define independence differently."
+          ]
+        ]
+      },
+      {
+        "frame": "Whereas the first study relies on [first source], the second draws on [second source].",
+        "pairs": [
+          [
+            "第一项研究依赖访谈，第二项研究使用日志。",
+            "Whereas the first study relies on interviews, the second draws on activity logs."
+          ],
+          [
+            "第一项研究依赖实验室测试，第二项研究使用实地观察。",
+            "Whereas the first study relies on laboratory tests, the second draws on field observations."
+          ],
+          [
+            "第一项研究依赖自我报告的用时，第二项研究使用录像。",
+            "Whereas the first study relies on self-reported times, the second draws on video recordings."
+          ]
+        ]
+      },
+      {
+        "frame": "The apparent disagreement may stem from differences in [dimension].",
+        "pairs": [
+          [
+            "表面上的分歧可能源于参与者经验的差异。",
+            "The apparent disagreement may stem from differences in participant experience."
+          ],
+          [
+            "表面上的分歧可能源于成功判定方式的差异。",
+            "The apparent disagreement may stem from differences in how success was defined."
+          ],
+          [
+            "表面上的分歧可能源于随访时间长短的差异。",
+            "The apparent disagreement may stem from differences in the length of follow-up."
+          ]
+        ]
+      },
+      {
+        "frame": "Read together, the findings suggest that [effect] depends on [condition].",
+        "pairs": [
+          [
+            "综合来看，这些发现表明，提醒的价值取决于时机。",
+            "Read together, the findings suggest that the value of reminders depends on timing."
+          ],
+          [
+            "综合来看，这些发现表明，快捷键的益处取决于练习。",
+            "Read together, the findings suggest that the benefit of shortcuts depends on practice."
+          ],
+          [
+            "综合来看，这些发现表明，用户对自动化的信任取决于错误是否可见。",
+            "Read together, the findings suggest that trust in automation depends on error visibility."
+          ]
+        ]
+      },
+      {
+        "frame": "The author's argument presupposes that [assumption], which [evidence] calls into question.",
+        "pairs": [
+          [
+            "作者的论证预设用户独自操作，而共用设备的记录使这一预设受到质疑。",
+            "The author's argument presupposes that users work alone, which the record of shared device use calls into question."
+          ],
+          [
+            "作者的论证预设越快越好，而错误增加使这一预设受到质疑。",
+            "The author's argument presupposes that faster is better, which the rise in errors calls into question."
+          ],
+          [
+            "作者的论证预设访问不受限制，而登录记录使这一预设受到质疑。",
+            "The author's argument presupposes that access is unrestricted, which the login history calls into question."
+          ]
+        ]
+      },
+      {
+        "frame": "[Evidence] speaks to [claim] but leaves open the question of [uncertainty].",
+        "pairs": [
+          [
+            "访谈涉及感知上的便利性，但实际节省多少时间仍不清楚。",
+            "The interview evidence speaks to perceived convenience but leaves open the question of how much time users saved."
+          ],
+          [
+            "日志涉及使用频率，但人们为何返回仍不清楚。",
+            "The activity log speaks to frequency of use but leaves open the question of why people returned."
+          ],
+          [
+            "实验涉及即时表现，但效果能持续多久仍不清楚。",
+            "The experiment speaks to immediate performance but leaves open the question of how long the effect lasts."
+          ]
+        ]
+      },
+      {
+        "frame": "Unlike [earlier source], [later source] treats [factor] as [role].",
+        "pairs": [
+          [
+            "与综述不同，实地研究把经验当成混杂因素。",
+            "Unlike the review, the field study treats experience as a confounder."
+          ],
+          [
+            "与访谈报告不同，实验把信心当成结果变量。",
+            "Unlike the interview report, the experiment treats confidence as an outcome."
+          ],
+          [
+            "与理论论文不同，案例研究把延迟当成设计约束。",
+            "Unlike the theoretical paper, the case study treats delay as a design constraint."
+          ]
+        ]
+      },
+      {
+        "frame": "The evidence for [claim] is strongest in studies that [method].",
+        "pairs": [
+          [
+            "支持长期记忆的证据在安排延迟测试的研究中最有力。",
+            "The evidence for long-term retention is strongest in studies that include delayed tests."
+          ],
+          [
+            "支持真实使用的证据在观察日常行为的研究中最有力。",
+            "The evidence for everyday use is strongest in studies that observe routine behavior."
+          ],
+          [
+            "支持跨设备迁移的证据在让用户更换设备的研究中最有力。",
+            "The evidence for cross-device transfer is strongest in studies that ask users to switch devices."
+          ]
+        ]
+      },
+      {
+        "frame": "Neither account explains why [observation] under [condition].",
+        "pairs": [
+          [
+            "两种解释都没说明为什么用户在时间紧迫时忽略提醒。",
+            "Neither account explains why users ignored alerts under time pressure."
+          ],
+          [
+            "两种解释都没说明为什么在相同照明下错误仍然存在。",
+            "Neither account explains why errors persisted under identical lighting."
+          ],
+          [
+            "两种解释都没说明为什么在严格监督下偏好发生逆转。",
+            "Neither account explains why preferences reversed under close supervision."
+          ]
+        ]
+      },
+      {
+        "frame": "A direct test of [proposal] would require [comparison].",
+        "pairs": [
+          [
+            "直接检验时机假说需要比较即时提醒和延迟提醒。",
+            "A direct test of the timing hypothesis would require a comparison of immediate and delayed reminders."
+          ],
+          [
+            "直接检验练习效应的解释需要比较练习时长不同的两组人。",
+            "A direct test of the practice hypothesis would require a comparison of groups given different amounts of practice."
+          ],
+          [
+            "直接检验有关噪声的主张需要在不同音量下重复相同任务。",
+            "A direct test of the claim about noise would require the same task at different sound levels."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "围绕学习目标写一句能同时容纳两篇研究的问题，指出需要区分的结果。",
+        "Voss测当堂放弃，Tir看隔周描述，学校关注实际打结及迁移。"
+      ],
+      [
+        "比较两篇研究在参与者经验和分配方式上的差别。",
+        "48名新手随机分配，16名熟手自行选择时机，选择偏差可能影响后者。"
+      ],
+      [
+        "解释为什么两位作者看似冲突的建议可能同时成立。",
+        "较少中途放弃与能描述更多恢复方法针对不同阶段和行为。"
+      ],
+      [
+        "用学校图表量化即时提示的优势怎样随任务改变。",
+        "每组20人，即时组先多5人、再多1人、最后少5人。"
+      ],
+      [
+        "评价学校练习数据在什么程度上支持Voss。",
+        "练习18比13是正确打结，Voss指标是放弃行数，方向相容但不等价。"
+      ],
+      [
+        "评估学校隔周结果能否直接证明Tir提出的努力机制。",
+        "延后组14比9，学校测操作且对象为新手，没有直接测努力或恢复策略。"
+      ],
+      [
+        "用熟悉图样的证词分析次日测试作为迁移证据的局限。",
+        "一人说看着熟悉，次日仍是原图样，可能依赖识别。"
+      ],
+      [
+        "说明为何不能只用最后两行估计一周遗忘量。",
+        "次日与隔周同时改变间隔和图样，且此前做过一次无提示测试。"
+      ],
+      [
+        "设计能区分时间与图样新颖性的后续研究。",
+        "两个时点都安排新旧图样，控制重复练习及图样难度，记录实际纠错。"
+      ],
+      [
+        "向学校提出有条件的提示策略，明确还缺何种证据。",
+        "首课即时帮助表现好，隔周新图样延后组占优，策略组合尚未直接比较。"
+      ]
+    ]
+  },
+  {
+    "unit": 20,
+    "title": "团队怎样把研究分歧写进发布建议",
+    "brief": "A student team studied an exhibit booking form for a city gallery. The facilitator counted a reservation as complete if the visitor reached a receipt. The log analyst required a valid booking number. The chart records both counts for the same 20 attempts per device. Every valid number appeared on a receipt. On tablets, three receipts were marked Pending and two displayed a sample number. A designer's slide said all tablet bookings succeeded. A partner wanted a single figure for a Friday briefing. During debriefing, a volunteer said the sample number looked official. Only desktop sessions used the live service. Other devices used a test service with its own valid numbers. In fictional essays, Mina Lorr (2022) assigns one owner to each public claim. Elio Senn (2025) asks teams to preserve minority interpretations until the evidence behind them is visible.",
+    "chart": {
+      "caption": "Attempts meeting each completion definition out of 20",
+      "columns": [
+        "Device",
+        "Receipt reached",
+        "Valid number"
+      ],
+      "rows": [
+        [
+          "Desktop",
+          19,
+          18
+        ],
+        [
+          "Phone",
+          17,
+          14
+        ],
+        [
+          "Tablet",
+          20,
+          15
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Member] took responsibility for [task], with [member] providing [support].",
+        "pairs": [
+          [
+            "米娅负责招募，陈负责提供翻译支持。",
+            "Mia took responsibility for recruitment, with Chen providing translation support."
+          ],
+          [
+            "诺亚负责分析，伊芙负责独立复核。",
+            "Noah took responsibility for analysis, with Eve providing an independent check."
+          ],
+          [
+            "林负责演示，萨姆负责技术支持。",
+            "Lin took responsibility for the demonstration, with Sam providing technical support."
+          ]
+        ]
+      },
+      {
+        "frame": "We agreed to [action] by [deadline] so that [dependency].",
+        "pairs": [
+          [
+            "我们约好周一前敲定脚本，以便主持人排练。",
+            "We agreed to finalize the script by Monday so that the moderator could rehearse."
+          ],
+          [
+            "我们约好中午前共享笔记，以便编码员开始工作。",
+            "We agreed to share notes by noon so that the coders could begin."
+          ],
+          [
+            "我们约好周五前敲定布局，以便测试人员准备任务。",
+            "We agreed to freeze the layout by Friday so that testers could prepare the tasks."
+          ]
+        ]
+      },
+      {
+        "frame": "[Work] is on hold pending [input].",
+        "pairs": [
+          [
+            "招募暂停，等待场地确认。",
+            "Recruitment is on hold pending confirmation of the venue."
+          ],
+          [
+            "剪辑暂停，等待最后一段录音。",
+            "Video editing is on hold pending the final recording."
+          ],
+          [
+            "数据合并暂停，等待字段定义达成一致。",
+            "Data integration is on hold pending agreement on field definitions."
+          ]
+        ]
+      },
+      {
+        "frame": "Our progress report distinguished [completed work] from [remaining work].",
+        "pairs": [
+          [
+            "进度报告区分了已完成的访谈和待安排的随访。",
+            "Our progress report distinguished completed interviews from pending follow-ups."
+          ],
+          [
+            "进度报告区分了已验证的修改和未测试的建议。",
+            "Our progress report distinguished verified fixes from untested suggestions."
+          ],
+          [
+            "进度报告区分了已编码的笔记和尚未核查的转写稿。",
+            "Our progress report distinguished coded notes from unchecked transcripts."
+          ]
+        ]
+      },
+      {
+        "frame": "In response to [reviewer] asking for [detail], we added [revision].",
+        "pairs": [
+          [
+            "应审阅者要求补充背景，我们加了场地说明。",
+            "In response to a reviewer asking for more context, we added a description of the site."
+          ],
+          [
+            "应同伴要求补充证据，我们加了引文。",
+            "In response to a peer asking for supporting evidence, we added a quotation."
+          ],
+          [
+            "应读者要求说明样本量，我们加了人数表。",
+            "In response to a reader asking for sample sizes, we added a table of counts."
+          ]
+        ]
+      },
+      {
+        "frame": "The caption states [fact] and explains how to read [encoding].",
+        "pairs": [
+          [
+            "图注写明时间单位，并解释如何看阴影区域。",
+            "The caption states the unit of time and explains how to read the shaded region."
+          ],
+          [
+            "图注写明参与人数，并解释如何看每个点。",
+            "The caption states the participant count and explains how to read each dot."
+          ],
+          [
+            "图注写明对照条件，并解释如何看虚线。",
+            "The caption states the reference condition and explains how to read the dashed line."
+          ]
+        ]
+      },
+      {
+        "frame": "For an audience of [people], we led with [point] before explaining [detail].",
+        "pairs": [
+          [
+            "面向设计师时，我们先讲导航问题，再解释编码流程。",
+            "For an audience of designers, we led with the navigation problem before explaining the coding procedure."
+          ],
+          [
+            "面向管理者时，我们先讲排队时间，再解释抽样方法。",
+            "For an audience of managers, we led with wait times before explaining the sampling method."
+          ],
+          [
+            "面向志愿者时，我们先讲隐私安排，再解释录制流程。",
+            "For an audience of volunteers, we led with privacy arrangements before explaining the recording process."
+          ]
+        ]
+      },
+      {
+        "frame": "[Evidence] lends support to our recommendation to [change], subject to [condition].",
+        "pairs": [
+          [
+            "试点研究支持我们在经费获批的前提下扩大试用范围。",
+            "The pilot study lends support to our recommendation to expand the trial, subject to funding approval."
+          ],
+          [
+            "访谈支持我们在获得许可的前提下保留录音。",
+            "The interview evidence lends support to our recommendation to keep the recordings, subject to permission from participants."
+          ],
+          [
+            "调查结果支持我们在有人员配合的前提下延长开放时间。",
+            "The survey lends support to our recommendation to extend opening hours, subject to staff availability."
+          ]
+        ]
+      },
+      {
+        "frame": "When asked about [concern], we pointed to [evidence] and acknowledged [limit].",
+        "pairs": [
+          [
+            "被问到偏差时，我们引用了招募记录，并承认覆盖面有限。",
+            "When asked about bias, we pointed to the recruitment log and acknowledged limited coverage."
+          ],
+          [
+            "被问到速度时，我们引用了计时记录，并承认缺少对照组。",
+            "When asked about speed, we pointed to the timing records and acknowledged the lack of a control group."
+          ],
+          [
+            "被问到可用性时，我们引用了观察笔记，并承认测试时间短。",
+            "When asked about usability, we pointed to observation notes and acknowledged the short test period."
+          ]
+        ]
+      },
+      {
+        "frame": "The contribution statement credits [first member] with [first task] and [second member] with [second task].",
+        "pairs": [
+          [
+            "贡献声明注明安起草了访谈提纲，李主持了访谈。",
+            "The contribution statement credits Ann with drafting the interview guide and Li with conducting the interviews."
+          ],
+          [
+            "贡献声明注明凯绘制了图表，乔核对了数字。",
+            "The contribution statement credits Kai with creating the charts and Jo with checking the figures."
+          ],
+          [
+            "贡献声明注明梅搭建了原型，亚历克斯撰写了报告。",
+            "The contribution statement credits Mei with building the prototype and Alex with writing the report."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "重写团队对完成的定义，说明流程走通和预约生效各需要什么证据。",
+        "主持人看回执页，日志分析员看有效编号，有编号者均有回执。"
+      ],
+      [
+        "按设备计算到达回执却没有有效编号的次数。",
+        "因有效编号是回执子集，桌面1、手机3、平板5次。"
+      ],
+      [
+        "用平板的两类回执解释幻灯片错在何处，避免断言全部失败。",
+        "20次到达，15次有效，3次待定，2次示例号，待定不等于永久失败。"
+      ],
+      [
+        "给周五简报写一个单一数字并用一句话限定它的用途。",
+        "可报60次中47次有有效编号，须说明测试环境混合，不能称真实预约成功率。"
+      ],
+      [
+        "对照另一种定义，量化更换口径会如何改变总数。",
+        "回执56/60约93.3%，有效47/60约78.3%，相差15个百分点。"
+      ],
+      [
+        "说明为何不宜按设备有效率直接安排工程修复优先级。",
+        "仅桌面连真实服务，其他设备环境与设备类型绑定，需统一后端复测。"
+      ],
+      [
+        "把志愿者对示例号的评价写成证据链，标明待查环节。",
+        "一人认为像真的，平板有2次示例号，需核对其会话与实际判断。"
+      ],
+      [
+        "依据Lorr划分数据、图表和口头表述的复核责任。",
+        "明确谁核实编号、谁核对图例和谁改正全成功说法，保留记录来源。"
+      ],
+      [
+        "用Senn的主张说明怎样保留主持人的发现而不混淆合作方。",
+        "把到达回执作为独立过程指标，附分歧和口径记录，避免当作预约成功。"
+      ],
+      [
+        "设计发布前交叉复查，规定什么问题会让团队撤下结论。",
+        "统一服务环境后逐条匹配回执和编号，未解的样例标识或口径冲突需暂停宣称。"
+      ]
+    ]
+  }
+]

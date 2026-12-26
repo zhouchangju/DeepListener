@@ -1,0 +1,338 @@
+{
+  "plausible": [
+    "adj. 看似合理的，可信的（但尚未证实）",
+    "ˈplɔːzəbəl"
+  ],
+  "plausibly": [
+    "adv. 看似合理地，令人信服地",
+    "ˈplɔːzəbli"
+  ],
+  "microwave": [
+    "n. 微波炉，微波",
+    "ˈmaɪkɹəweɪv"
+  ],
+  "keypad": [
+    "n. 数字键盘，按键区",
+    "ˈkiːpæd"
+  ],
+  "digit": [
+    "n. 数字，数位",
+    "ˈdɪdʒɪt"
+  ],
+  "selection": [
+    "n. 选择，选项",
+    "səˈlekʃən"
+  ],
+  "setting": [
+    "n. 设置，档位；环境",
+    "ˈsetɪŋ"
+  ],
+  "affordance": [
+    "n. 可供性，环境或物体提供的行动可能",
+    "əˈfɔːrdəns"
+  ],
+  "affordances": [
+    "n. 可供性（复数）",
+    "əˈfɔːrdənsɪz"
+  ],
+  "overfitting": [
+    "n. 过拟合",
+    "ˌoʊvərˈfɪtɪŋ"
+  ],
+  "underfitting": [
+    "n. 欠拟合",
+    "ˌʌndərˈfɪtɪŋ"
+  ],
+  "usability": [
+    "n. 可用性",
+    "ˌjuːzəˈbɪləti"
+  ],
+  "one-minute": [
+    "adj. 一分钟的",
+    "ˌwʌnˈmɪnɪt"
+  ],
+  "hci": [
+    "缩写 人机交互",
+    "ˌeɪtʃ siː ˈaɪ"
+  ],
+  "ml4t": [
+    "缩写 机器学习在交易中的应用",
+    "ˌem el fɔːr ˈtiː"
+  ],
+  "monday": [
+    "星期一",
+    "ˈmʌndeɪ"
+  ],
+  "tuesday": [
+    "星期二",
+    "ˈtuːzdeɪ"
+  ],
+  "wednesday": [
+    "星期三",
+    "ˈwenzdeɪ"
+  ],
+  "thursday": [
+    "星期四",
+    "ˈθɝːzdeɪ"
+  ],
+  "friday": [
+    "星期五",
+    "ˈfraɪdeɪ"
+  ],
+  "saturday": [
+    "星期六",
+    "ˈsætərdeɪ"
+  ],
+  "sunday": [
+    "星期日",
+    "ˈsʌndeɪ"
+  ],
+  "trips": [
+    "行程，出行次数",
+    "trɪps"
+  ],
+  "rmse": [
+    "均方根误差",
+    "ˌɑːr.em.esˈiː"
+  ],
+  "sliders": [
+    "滑块，滑动控件",
+    "ˈslaɪdərz"
+  ],
+  "leftmost": [
+    "最左侧的",
+    "ˈleftmoʊst"
+  ],
+  "barcode": [
+    "条形码",
+    "ˈbɑːrkoʊd"
+  ],
+  "sellers": [
+    "卖方，销售者",
+    "ˈselərz"
+  ],
+  "potters": [
+    "陶艺师，制陶者",
+    "ˈpɑːtərz"
+  ],
+  "resetting": [
+    "重置，重新设定",
+    "ˌriːˈsetɪŋ"
+  ],
+  "checklist": [
+    "核对清单",
+    "ˈtʃeklɪst"
+  ],
+  "remotes": [
+    "遥控器（复数）",
+    "rɪˈmoʊts"
+  ],
+  "cs": [
+    "计算机科学",
+    "ˌsiːˈes"
+  ],
+  "rearranges": [
+    "重新排列",
+    "ˌriːəˈreɪndʒɪz"
+  ],
+  "kneels": [
+    "跪下",
+    "niːlz"
+  ],
+  "sonification": [
+    "数据声化",
+    "ˌsɑːnɪfɪˈkeɪʃən"
+  ],
+  "audibility": [
+    "可听度，能否听清",
+    "ˌɔːdəˈbɪləti"
+  ],
+  "demo": [
+    "演示，示例",
+    "ˈdemoʊ"
+  ],
+  "sailings": [
+    "航次",
+    "ˈseɪlɪŋz"
+  ],
+  "annualization": [
+    "年化",
+    "ˌænjuələˈzeɪʃən"
+  ],
+  "aims": [
+    "目标；旨在",
+    "eɪmz"
+  ],
+  "survivorship": [
+    "存续，幸存",
+    "sərˈvaɪvərʃɪp"
+  ],
+  "covariances": [
+    "协方差（复数）",
+    "koʊˈveriənsɪz"
+  ],
+  "nonnegative": [
+    "非负的",
+    "ˌnɑːnˈneɡətɪv"
+  ],
+  "reconstructs": [
+    "重建，复原",
+    "ˌriːkənˈstrʌkts"
+  ],
+  "wristband": [
+    "腕带",
+    "ˈrɪstbænd"
+  ],
+  "numpy": [
+    "科学计算库",
+    "ˈnʌmpaɪ"
+  ],
+  "optimizer": [
+    "优化器",
+    "ˈɑːptəmaɪzər"
+  ],
+  "signifier": [
+    "意符，提示怎样操作的线索",
+    "ˈsɪɡnɪfaɪər"
+  ],
+  "goms": [
+    "目标、操作、方法和选择规则模型",
+    "ɡɑːmz"
+  ],
+  "needfinding": [
+    "发现用户需求",
+    "ˈniːdˌfaɪndɪŋ"
+  ],
+  "streetlight": [
+    "路灯",
+    "ˈstriːtlaɪt"
+  ],
+  "capm": [
+    "资本资产定价模型",
+    "ˈkæpəm"
+  ],
+  "argmax": [
+    "使函数值最大的参数",
+    "ˈɑːrɡmæks"
+  ],
+  "unobserved": [
+    "未观测到的",
+    "ˌʌnəbˈzɝːvd"
+  ],
+  "cross-validation": [
+    "交叉验证",
+    "ˌkrɔːs vælɪˈdeɪʃən"
+  ],
+  "q-learning": [
+    "Q学习",
+    "ˈkjuː ˌlɝːnɪŋ"
+  ],
+  "model-based": [
+    "基于模型的",
+    "ˈmɑːdəl beɪst"
+  ],
+  "model-free": [
+    "无模型的",
+    "ˈmɑːdəl friː"
+  ],
+  "mean-variance": [
+    "均值与方差",
+    "ˌmiːn ˈveriəns"
+  ],
+  "z-score": [
+    "标准分数",
+    "ˈziː skɔːr"
+  ],
+  "dyna-q": [
+    "结合规划与学习的强化学习算法",
+    "ˈdaɪnə kjuː"
+  ],
+  "four-day": [
+    "四天的",
+    "ˌfɔːr ˈdeɪ"
+  ],
+  "first-time": [
+    "第一次的",
+    "ˌfɝːst ˈtaɪm"
+  ],
+  "fifteen-minute": [
+    "十五分钟的",
+    "ˌfɪfˈtiːn ˌmɪnɪt"
+  ],
+  "two-week": [
+    "两周的",
+    "ˌtuː ˈwiːk"
+  ],
+  "computer-supported": [
+    "由计算机支持的",
+    "kəmˌpjuːtər səˈpɔːrtɪd"
+  ],
+  "three-day": [
+    "三天的",
+    "ˌθriː ˈdeɪ"
+  ],
+  "degree-eight": [
+    "八次的",
+    "dɪˌɡriː ˈeɪt"
+  ],
+  "first-degree": [
+    "一次的，一级的",
+    "ˌfɝːst dɪˈɡriː"
+  ],
+  "made-up": [
+    "编造的",
+    "ˌmeɪd ˈʌp"
+  ],
+  "degree-one": [
+    "一次的",
+    "dɪˌɡriː ˈwʌn"
+  ],
+  "degree-two": [
+    "二次的",
+    "dɪˌɡriː ˈtuː"
+  ],
+  "four-point": [
+    "四点的，四分的",
+    "ˌfɔːr ˈpɔɪnt"
+  ],
+  "roll-forward": [
+    "向前滚动，顺延",
+    "ˌroʊl ˈfɔːrwərd"
+  ],
+  "four-minute": [
+    "四分钟的",
+    "ˌfɔːr ˈmɪnɪt"
+  ],
+  "human-computer": [
+    "人与计算机之间的",
+    "ˌhjuːmən kəmˈpjuːtər"
+  ],
+  "risk-free": [
+    "无风险的",
+    "ˌrɪsk ˈfriː"
+  ],
+  "value-sensitive": [
+    "关注价值观的",
+    "ˌvæljuː ˈsensətɪv"
+  ],
+  "k-nearest": [
+    "最近的K个",
+    "ˌkeɪ ˈnɪrəst"
+  ],
+  "semi-strong": [
+    "半强式的",
+    "ˌsemi ˈstrɔːŋ"
+  ],
+  "q-table": [
+    "状态与动作对应的价值表",
+    "ˈkjuː ˌteɪbəl"
+  ],
+  "q-learner": [
+    "Q学习智能体",
+    "ˈkjuː ˌlɝːnər"
+  ],
+  "look-ahead": [
+    "前瞻，向前预看",
+    "ˌlʊk əˈhed"
+  ]
+}

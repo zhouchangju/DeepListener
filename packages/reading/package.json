@@ -1,0 +1,12 @@
+{
+  "name": "@deeplistener/reading",
+  "version": "0.1.0",
+  "private": true,
+  "exports": "./index.tsx",
+  "dependencies": {
+    "@deeplistener/course-kit": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

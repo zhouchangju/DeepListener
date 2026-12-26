@@ -1,0 +1,281 @@
+.panel {
+  --ink: #192d32;
+  --muted: #52686a;
+  --paper: #fffefb;
+  --line: #d6dfdb;
+  --pine: #106659;
+  --mist: #e3f2ed;
+  --brass: #9c6228;
+  --book: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+:global(.dark) .panel {
+  --ink: #e7f1ed;
+  --muted: #aac2bb;
+  --paper: #15272b;
+  --line: #405758;
+  --pine: #89d8c5;
+  --mist: #213e3c;
+  --brass: #e3ad76;
+}
+
+.panel, .task, .controls, .editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.panel h3, .panel h4, .panel p, .panel ul {
+  margin: 0;
+}
+
+.panel h3 {
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+
+.panel h4, .panel summary, .controls label, .editor > span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pine);
+}
+
+.panel small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.panel :is(button, select, textarea) {
+  box-sizing: border-box;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 13px;
+}
+
+.panel :is(button, select, summary) {
+  min-height: 42px;
+  cursor: pointer;
+}
+
+.panel :is(button, select) {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.panel :is(button, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 3px;
+}
+
+.panel button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.panel button:enabled:hover {
+  border-color: var(--pine);
+}
+
+.panel button.primary {
+  color: var(--paper);
+  background: var(--pine);
+  font-weight: 600;
+}
+
+.modes, .actions, .nav, .editor > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modes {
+  justify-content: start;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.modes button {
+  background: transparent;
+  border-color: transparent;
+}
+
+.modes button[aria-pressed="true"] {
+  color: var(--pine);
+  background: var(--mist);
+  font-weight: 600;
+}
+
+.controls {
+  grid-template-columns: minmax(0, 1fr) 145px;
+  gap: 12px;
+}
+
+.controls select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  text-overflow: ellipsis;
+}
+
+.passage, .first, .editor textarea {
+  font: 19px/1.72 var(--book);
+  white-space: pre-wrap;
+}
+
+.panel .passage > *, .panel .first {
+  margin-block: 10px;
+}
+
+.panel .passage > :last-child {
+  margin-bottom: 0;
+}
+
+.passage :is(li, p):lang(zh), .prompt p {
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.72;
+}
+
+.passage ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+
+.prompt {
+  border-left: 3px solid var(--brass);
+  padding-left: 16px;
+}
+
+.prompt h4 {
+  color: var(--brass);
+}
+
+.context, .review {
+  background: var(--paper);
+  padding: 5px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+
+.panel summary {
+  line-height: 1.6;
+  padding-block: 9px;
+}
+
+.panel details[open] {
+  padding-bottom: 16px;
+}
+
+.review {
+  background: var(--mist);
+  border-color: transparent;
+}
+
+.chart {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart caption {
+  text-align: left;
+  font: 19px/1.4 var(--book);
+  padding-bottom: 8px;
+}
+
+.chart :is(th, td) {
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chart th {
+  font-weight: 500;
+}
+
+.chart thead {
+  color: var(--muted);
+  background: var(--mist);
+}
+
+.track, .track span {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+}
+
+.track {
+  position: relative;
+  margin-top: 5px;
+  background: var(--line);
+}
+
+.track span {
+  position: absolute;
+  background: var(--pine);
+}
+
+.chart td:last-child .track span {
+  background: var(--brass);
+}
+
+.editor {
+  gap: 8px;
+}
+
+.editor textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 12px 15px;
+}
+
+.editor textarea::placeholder {
+  font: 16px/1.6 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.actions {
+  margin-top: -8px;
+}
+
+.nav {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+@container (max-width: 430px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel button, .chart :is(th, td) {
+    padding-inline: 7px;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .modes {
+    gap: 2px;
+  }
+}

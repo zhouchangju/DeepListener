@@ -28,13 +28,8 @@ export interface LeechItem {
 }
 
 export interface DashboardData {
-  countdownDays: number;
-  reached: boolean;
-  targetDateLabel: string;
   learntCount: number;
-  progressPercent: number;
   totalHours: number;
-  c1Progress: number;
   totalTracks: number;
   totalSentences: number;
   stabilityData: NamedValueDatum[];

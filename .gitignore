@@ -94,3 +94,6 @@ desktop/package-lock.json
 # local AI coding-tool state (not project content)
 .reasonix/
 .zcode/
+
+/apps/pocket/dist/
+/apps/pocket/node_modules/

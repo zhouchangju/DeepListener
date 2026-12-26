@@ -17,6 +17,10 @@ DeepListener 是一个专为高阶英语学习者设计的"原子级"听力解�
 
 <p align="center"><em>真实本地 Demo 截图：在 Library 导入素材 → 在 Practice 中按句精听 → 在 Shadowing 中跟读。</em></p>
 
+## 课程学习
+
+[课程工作区](docs/course-study.md)把听课、精读、写作、查词和复习放在同一课节，支持本机私有课程包。
+
 ## 两种使用方式
 
 ### 1. 桌面客户端（macOS Apple Silicon，内部 alpha）

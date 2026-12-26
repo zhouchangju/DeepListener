@@ -1,0 +1,12 @@
+{
+  "appId": "com.deeplistener.pocket",
+  "appName": "DeepListener",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto",
+    "loggingBehavior": "none"
+  }
+}

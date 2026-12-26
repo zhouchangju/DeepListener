@@ -1,0 +1,46 @@
+.review h2 {
+  font-size: 24px;
+  font-weight: 620;
+}
+.review > p {
+  margin: 12px 0;
+  color: var(--muted);
+}
+.review section {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.review section p {
+  font:
+    20px/1.65 Georgia,
+    serif;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+.review button {
+  color: var(--pine);
+  border: 1px solid var(--line);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.review button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.review button:hover {
+  background: var(--tint);
+}
+.review small {
+  color: var(--muted);
+}

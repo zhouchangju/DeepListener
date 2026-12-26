@@ -39,3 +39,6 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+      - name: Build offline client
+        run: npm run pocket:build

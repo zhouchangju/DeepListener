@@ -1,0 +1,151 @@
+.root {
+  --pine: #106659;
+  --muted: #536560;
+  --line: #cadbd4;
+  --wash: #edf5ef;
+  --paper: #fffdf6;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  line-height: 1.55;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+:global(.dark) .root {
+  --pine: #91e0ca;
+  --muted: #b3c8c2;
+  --line: #425e56;
+  --wash: #17352f;
+  --paper: #132622;
+}
+
+.root section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+}
+
+.root h3,
+.root p,
+.root dl,
+.root dd,
+.root ol {
+  margin: 0;
+}
+
+.root p:empty {
+  display: none;
+}
+.root h3 {
+  font-size: 1rem;
+}
+.root small,
+.note,
+.tallies dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.root button,
+.root select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--pine);
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: normal;
+}
+
+.root button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.root button:focus-visible,
+.root select:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+.root button:hover,
+.root select:hover {
+  border-color: var(--pine);
+}
+.root .primary {
+  color: var(--paper);
+  background: var(--pine);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.next {
+  background: var(--wash);
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+}
+
+.tallies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.4rem, 1fr));
+  gap: 0.45rem;
+}
+
+.tallies div {
+  border-top: 2px solid var(--line);
+  padding-block-start: 0.35rem;
+}
+.tallies dd {
+  font-size: 1.35rem;
+  color: var(--pine);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.path {
+  list-style: none;
+  padding: 0 0 0 1rem;
+}
+.path li {
+  position: relative;
+  padding-block: 0.25rem;
+}
+.path li::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--line);
+}
+
+.path li:first-child::before {
+  top: 50%;
+}
+.path li:last-child::before {
+  bottom: 50%;
+}
+.path li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-0.75rem + 1px);
+  transform: translate(-50%, -50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--pine);
+}
+
+.path button {
+  width: 100%;
+  display: grid;
+  text-align: left;
+}
+.path small {
+  font-weight: 400;
+}

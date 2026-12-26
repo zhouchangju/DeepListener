@@ -60,13 +60,8 @@ export function DashboardTabs({ data }: DashboardTabsProps) {
       >
         {activeTab === "overview" && (
           <OverviewSection
-            countdownDays={data.countdownDays}
-            reached={data.reached}
-            targetDateLabel={data.targetDateLabel}
             learntCount={data.learntCount}
-            progressPercent={data.progressPercent}
             totalHours={data.totalHours}
-            c1Progress={data.c1Progress}
             totalTracks={data.totalTracks}
             totalSentences={data.totalSentences}
           />

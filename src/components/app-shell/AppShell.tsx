@@ -70,7 +70,7 @@ export default function AppShell({ children }: AppShellProps) {
     // Setup has its own readiness-first journey. Opening the global tour on
     // top of it would obscure the checks the learner intentionally requested;
     // the Guide button still provides an explicit replay path there.
-    if (isReady && !hasCompleted && pathname !== "/setup" && !isExplicitFirstUseJourney) {
+    if (isReady && !hasCompleted && pathname !== "/setup" && pathname !== "/courses" && pathname !== "/dashboard" && !isExplicitFirstUseJourney) {
       const timer = window.setTimeout(() => setIsGuideOpen(true), 0);
       return () => window.clearTimeout(timer);
     }
@@ -141,6 +141,7 @@ export default function AppShell({ children }: AppShellProps) {
             */}
             <div className="no-scrollbar hidden h-full min-w-0 items-center gap-3 overflow-x-auto text-sm font-medium text-muted-foreground md:flex md:gap-6">
               <Link href="/library" data-tour="nav-library" className={navLinkClass("/library")} {...navLinkProps("/library")}>{navT("library")}</Link>
+              <Link href="/courses" className={navLinkClass("/courses")} {...navLinkProps("/courses")}>{navT("courses")}</Link>
               <Link href="/review" data-tour="nav-review" className={`${navLinkClass("/review")} inline-flex items-center gap-1.5`} {...navLinkProps("/review")}>{navT("review")}<NavReviewCount /></Link>
               <Link href="/vault" className={navLinkClass("/vault")} {...navLinkProps("/vault")}>{navT("vault")}</Link>
               <Link href="/dashboard" className={navLinkClass("/dashboard")} {...navLinkProps("/dashboard")}>{navT("analytics")}</Link>
@@ -166,6 +167,9 @@ export default function AppShell({ children }: AppShellProps) {
               <DropdownMenuContent align="end" className="min-w-[10rem]">
                 <DropdownMenuItem asChild>
                   <Link href="/library" className={`${navLinkClass("/library")} w-full cursor-pointer`} {...navLinkProps("/library")}>{navT("library")}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/courses" className={navLinkClass("/courses")} {...navLinkProps("/courses")}>{navT("courses")}</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/review" className={`${navLinkClass("/review")} inline-flex w-full cursor-pointer items-center gap-1.5`} {...navLinkProps("/review")}>

@@ -1,5 +1,13 @@
 # Repository Guidelines
 
+## Long-term architecture
+
+Design for at least five years of change. Keep one learning experience and one owner for each reusable capability. Keep course materials and personal evidence outside the distributable application. Treat AI output as replaceable content with provenance. Preserve learner originals across model changes, imports and rebuilds.
+
+- Reduce cognitive load. Record decisions and ownership once. Remove stale rules and inventories that the code already supplies.
+- Preserve constraints. Enforce boundaries at package interfaces, runtime validation and behavior tests before retiring prose. A change must remain safe when an agent never reads these notes.
+- Reduce maintenance. Prefer stable, versioned data and reversible upgrades. Keep a check or experiment only when it prevents a recurring failure or supports a repeatable workflow.
+
 ## Project Structure & Module Organization
 DeepListener is a Next.js App Router project. Route entry points live in `src/app` (`library`, `practice/[id]`, `review`, `vault`, `dashboard`) and API handlers live under `src/app/api`. Reusable UI is split between `src/components/ui` for primitives and `src/components/feature` for listening workflows such as `AudioPlayer` and `ShadowingConsole`. Shared logic lives in `src/lib`, with transcription providers in `src/lib/transcription`. Prisma schema lives in `prisma/`; with the default `DATABASE_URL="file:./dev.db"`, Prisma resolves the SQLite file as `prisma/dev.db`. Original audio and video-derived MP3 files live in `public/uploads/`; original local videos live in `public/videos/` and are intentionally excluded from remote sync. Project notes live in `docs/`.
 
@@ -45,8 +53,13 @@ Apply the Karpathy guideline set from `multica-ai/andrej-karpathy-skills` when w
 - Do not weaken lint, type, test, or build configuration to make a failing change pass. Fix the code or explain the blocker.
 - Prefer scoped verification while editing, then run the broader checks (`npm run verify`, falling back to `verify:quick` for a fast lint+test pass) before claiming completion for code changes.
 
-## CI Contract (do not refactor without intent)
-CI runs lint, test:ci, and build as three explicit steps rather than via `npm run verify`. This is intentional and is guarded by `src/lib/ci-workflow.test.ts`, which parses `.github/workflows/ci.yml` and asserts the three steps exist as separate `run:` commands. The contract makes the remote gate readable at a glance. Locally, `npm run verify` is the exact equivalent — use it. If you ever want to collapse CI into one step, update the contract test in the same change.
+## CI Contract
+
+Keep the desktop and offline client gates individually visible in CI. Update the workflow, local verify command and contract test together when a build target changes.
+
+## Offline course exchange
+
+Desktop and mobile share the versioned exchange contract. Give each submitted revision a stable identity. Never resolve concurrent edits by wall-clock order. Imports preserve both branches and a replay is a no-op. Only bring selected content to the mobile device, never the desktop media paths, database, credentials or AI account. Keep test devices isolated from learner profiles. See [course study](docs/course-study.md).
 
 ## Learned from Mistakes
 - `npm run lint` can accidentally scan generated files under `.worktrees/**/.next`; keep generated worktrees out of ESLint scope and do not treat generated build output as source.

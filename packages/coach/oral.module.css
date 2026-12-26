@@ -1,0 +1,119 @@
+.oral {
+  --pine: #106659;
+  --paper: #fcfaf3;
+  --line: #c5d6cd;
+  --ink: #1d332e;
+  --soft: #52655d;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+:global(.dark) .oral {
+  --pine: #8bdfc4;
+  --paper: #1b2b27;
+  --line: #466158;
+  --ink: #f4f4ec;
+  --soft: #baccc5;
+}
+
+.oral p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.question {
+  padding: 12px 16px;
+  background: var(--paper);
+  border-inline-start: 3px solid var(--pine);
+  font:
+    1.15rem/1.5 Georgia,
+    serif;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.row:empty {
+  display: none;
+}
+
+.clock {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--pine);
+}
+
+.oral button,
+.oral textarea {
+  box-sizing: border-box;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 9px 12px;
+  font: inherit;
+}
+
+.oral button,
+.oral summary {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--pine);
+  font-weight: 600;
+}
+
+.oral summary {
+  line-height: 44px;
+}
+
+.oral button.primary {
+  background: #106659;
+  border-color: #106659;
+  color: white;
+}
+
+.oral button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.oral :is(button, textarea, summary):focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+.oral small {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+.oral textarea,
+.oral audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.oral textarea {
+  margin-block-start: 6px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.saved {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}

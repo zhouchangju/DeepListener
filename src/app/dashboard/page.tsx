@@ -3,7 +3,7 @@ import { DashboardTabs } from "./DashboardTabs";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getTranslations } from "next-intl/server";
-import { getCountdownDays } from "./date-utils";
+import CourseDashboard from "./CourseDashboard";
 import { buildDailyStats, buildDashboardData, formatDuration } from "./analytics";
 import DatabaseRecoveryState from "@/components/readiness/DatabaseRecoveryState";
 import { getDatabaseRouteReadiness } from "@/lib/route-readiness";
@@ -16,34 +16,22 @@ export default async function DashboardPage() {
     return <DatabaseRecoveryState check={readiness.check} />;
   }
 
-  // Read target date from environment variable, default to a future exam window.
-  const targetDateStr = process.env.NEXT_PUBLIC_TARGET_DATE || "2026-12-31";
-  const targetDate = new Date(targetDateStr);
-  const diffDays = getCountdownDays(new Date(), targetDate);
-  const reached = diffDays <= 0;
-
+  const courses = !!process.env.DEEPLISTENER_COURSE_PACK;
+  const library = <Suspense fallback={<StatsSkeleton />}><DashboardContent /></Suspense>;
   return (
     <div className="container mx-auto py-8 px-4 space-y-8">
-      <Suspense fallback={<StatsSkeleton />}>
-        <DashboardContent countdownDays={diffDays} reached={reached} targetDateLabel={formatTargetLabel(targetDate)} />
-      </Suspense>
+      {courses ? <>
+        <CourseDashboard />
+        <details className="border-t pt-5 space-y-5">
+          <summary className="cursor-pointer font-medium">听力资料库 · 素材、记忆与每日记录</summary>
+          {library}
+        </details>
+      </> : library}
     </div>
   );
 }
 
-function formatTargetLabel(date: Date): string {
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
-
-async function DashboardContent({
-  countdownDays,
-  reached,
-  targetDateLabel,
-}: {
-  countdownDays: number;
-  reached: boolean;
-  targetDateLabel: string;
-}) {
+async function DashboardContent() {
   const now = new Date();
 
   const [tracks, tags, totalSentences, studySessions, reviewLogs, allReviewItems, leeches] = await Promise.all([
@@ -97,9 +85,6 @@ async function DashboardContent({
   ]);
 
   const dashboardData = buildDashboardData({
-    countdownDays,
-    reached,
-    targetDateLabel,
     tracks,
     tags,
     totalSentences,

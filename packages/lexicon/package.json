@@ -1,0 +1,16 @@
+{
+  "name": "@deeplistener/lexicon",
+  "version": "0.1.0",
+  "private": true,
+  "exports": "./index.tsx",
+  "scripts": {
+    "extract": "node extract.mjs",
+    "test": "node --import tsx --test lookup.test.ts"
+  },
+  "dependencies": {
+    "@deeplistener/course-kit": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  }
+}

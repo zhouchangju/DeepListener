@@ -1,0 +1,153 @@
+.dashboard {
+  --ink: #192d32;
+  --pine: #106659;
+  --muted: #546b6b;
+  --line: #d8e4df;
+  --paper: #fffefa;
+  --tint: #e3f2ed;
+  --gold: #9c6228;
+  max-width: 1120px;
+  margin: auto;
+  color: var(--ink);
+  padding-block: 8px;
+}
+:global(.dark) .dashboard {
+  --ink: #edfaf5;
+  --pine: #8fdbc6;
+  --muted: #acbfc4;
+  --line: #3a4e4d;
+  --paper: #172726;
+  --tint: #224039;
+  --gold: #efbb86;
+}
+.dashboard header,
+.dashboard a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dashboard header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dashboard header > div > span {
+  font-size: 13px;
+  letter-spacing: 0.13em;
+  color: var(--pine);
+}
+.dashboard h1 {
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  margin: 4px 0;
+}
+.dashboard a {
+  color: var(--pine);
+  font-weight: 600;
+  font-size: 14px;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 0;
+}
+.dashboard a:hover {
+  text-decoration: underline;
+}
+.dashboard header a {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 11px 18px;
+  border-radius: 14px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr 1fr;
+  gap: 16px;
+}
+.cards article {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 7px;
+  padding: 23px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+}
+.cards article > span,
+.cards article small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.cards article strong {
+  font-size: 30px;
+  line-height: 1.24;
+  color: var(--pine);
+  margin: 5px 0;
+  font-weight: 630;
+}
+.cards article p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+.cards article progress {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  accent-color: var(--pine);
+  margin: 4px 0 10px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.cards progress::-webkit-progress-bar {
+  background: var(--tint);
+}
+.cards progress::-webkit-progress-value {
+  background: var(--pine);
+  border-radius: 20px;
+}
+.cards .hero {
+  background: radial-gradient(ellipse at 95% 0%, #418374, transparent 64%), #124d45;
+  color: #fff;
+  border: 0;
+}
+.cards .hero strong,
+.cards .hero a {
+  color: #fff;
+}
+.cards .hero > span {
+  color: #d1ece3;
+}
+.cards .hero a {
+  margin-top: auto;
+}
+@media (max-width: 860px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cards .hero {
+    grid-column: 1/-1;
+  }
+  .cards article {
+    padding: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .cards article strong {
+    font-size: 24px;
+  }
+}
+
+.dashboard .cards .hero p {
+  color: #d8f4ed;
+}
+
+.dashboard .cards .hero small {
+  color: #d8f4ed;
+}

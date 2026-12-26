@@ -1,0 +1,4882 @@
+[
+  {
+    "unit": 1,
+    "title": "触及目标的概率与停止条件",
+    "brief": "The Juniper lab simulates a game that starts with zero points. A path earns or loses one point on each toss of a fair coin. It stops at +6, at a lower barrier, or after 80 tosses. The chart counts paths that reach +6 by each checkpoint among 2,000 starts per rule. The two rules share coin streams for each start. In a fictional note, Mara Quill (2024) credits the deeper floor with rescuing paths after early losses. A second fictional reading by Owen Voss (2025) warns that his dashboard excludes unfinished paths. At toss 80, 15 paths under the shallow rule and 175 under the deep rule remain open. An observer saw several recoveries, but the lab saved no intermediate traces for individual paths.",
+    "chart": {
+      "caption": "Cumulative target hits per 2,000 starts",
+      "columns": [
+        "Toss",
+        "Floor at -3",
+        "Floor at -6"
+      ],
+      "rows": [
+        [
+          "20",
+          367,
+          381
+        ],
+        [
+          "40",
+          583,
+          690
+        ],
+        [
+          "80",
+          668,
+          920
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We counted [event] as a success only if [condition].",
+        "pairs": [
+          [
+            "抽到红球时，只有盒里还剩球才算成功。",
+            "We counted drawing a red ball as a success only if the box still contained another ball."
+          ],
+          [
+            "只有在午前送达才算配送成功。",
+            "We counted a delivery as a success only if it arrived before noon."
+          ],
+          [
+            "只有连续两步得分为正才算这一轮成功。",
+            "We counted a run as a success only if the score stayed positive for two consecutive steps."
+          ]
+        ]
+      },
+      {
+        "frame": "The probability of [event] depends on whether [condition].",
+        "pairs": [
+          [
+            "缺货概率取决于能否补货。",
+            "The probability of a stockout depends on whether restocking is possible."
+          ],
+          [
+            "平局概率取决于规则是否允许零分。",
+            "The probability of a tie depends on whether the rules allow zero scores."
+          ],
+          [
+            "重复抽中的概率取决于抽出的票是否放回。",
+            "The probability of a repeat draw depends on whether tickets are replaced after each draw."
+          ]
+        ]
+      },
+      {
+        "frame": "Of the [sample], [subset] had already [event] by [time].",
+        "pairs": [
+          [
+            "在抽样的80条路径中，已有12条在第六步结束前越过零点。",
+            "Of the 80 sampled paths, 12 had already crossed zero by step six."
+          ],
+          [
+            "在200个模拟水箱中，已有9个在黎明前溢出。",
+            "Of the 200 simulated tanks, nine had already overflowed by dawn."
+          ],
+          [
+            "在40个虚拟队列中，已有一半在中午前清空。",
+            "Of the 40 virtual queues, half had already emptied by noon."
+          ]
+        ]
+      },
+      {
+        "frame": "Each trial began with [initial state] and ended when [stopping event].",
+        "pairs": [
+          [
+            "每次试验从空货架开始，到最后一箱送达为止。",
+            "Each trial began with an empty shelf and ended when the last shipment arrived."
+          ],
+          [
+            "每次试验从五枚代币开始，计时器响时结束。",
+            "Each trial began with five tokens and ended when the timer rang."
+          ],
+          [
+            "每次试验起初有两台正在处理任务的服务器，到积压任务清零时结束。",
+            "Each trial began with two busy servers and ended when the backlog cleared."
+          ]
+        ]
+      },
+      {
+        "frame": "Dividing [count] by [total] gave us [estimate].",
+        "pairs": [
+          [
+            "用延误次数除以发车总次数，得到延误率估计值。",
+            "Dividing the delay count by the total number of departures gave us an estimated delay rate."
+          ],
+          [
+            "用六轮未命中除以三十轮，得到百分之二十的未命中率。",
+            "Dividing six misses by thirty trials gave us a miss rate of twenty percent."
+          ],
+          [
+            "用存活个体数除以初始种群数量，得到存活比例。",
+            "Dividing the number of survivors by the initial population size gave us the survival fraction."
+          ]
+        ]
+      },
+      {
+        "frame": "Even after [event], a path could still [outcome].",
+        "pairs": [
+          [
+            "即使提前领先，路径最后仍可能跌到零以下。",
+            "Even after taking an early lead, a path could still finish below zero."
+          ],
+          [
+            "即使越过警戒线，路径仍可能回到安全区。",
+            "Even after crossing the warning line, a path could still return to the safe zone."
+          ],
+          [
+            "即使追平纪录，路径仍可能以亏损收尾。",
+            "Even after matching the record, a path could still end in a loss."
+          ]
+        ]
+      },
+      {
+        "frame": "We drew [sample] independently for each [unit] to [purpose].",
+        "pairs": [
+          [
+            "我们为每位顾客独立抽取一个等待时间，以模拟个体差异。",
+            "We drew a waiting time independently for each customer to model individual variation."
+          ],
+          [
+            "我们为每个班次独立抽取一个需求冲击，以避免沿用上次冲击。",
+            "We drew a demand shock independently for each shift to avoid carrying over the previous shock."
+          ],
+          [
+            "我们为每轮独立抽取一张票，以打破连续结果之间的关联。",
+            "We drew a ticket independently for each round to break the link between successive outcomes."
+          ]
+        ]
+      },
+      {
+        "frame": "Conditioning on [event] changed [estimate] because [reason].",
+        "pairs": [
+          [
+            "限定为早班后，延误率变了，因为早班交通更顺畅。",
+            "Conditioning on early departures changed the delay rate because traffic was lighter then."
+          ],
+          [
+            "限定为成功轮次后，平均时长变了，因为失败轮次通常较短。",
+            "Conditioning on success changed the average duration because failed runs tended to be short."
+          ],
+          [
+            "限定为非空抽样后，平均得分变了，因为空抽样得零分。",
+            "Conditioning on a nonempty draw changed the mean score because empty draws scored zero."
+          ]
+        ]
+      },
+      {
+        "frame": "A run that [event] contributes [value] to [measure].",
+        "pairs": [
+          [
+            "一轮若三次越线，对命中轮数只贡献一次。",
+            "A run that crosses the line three times contributes one hit to the count of successful runs."
+          ],
+          [
+            "一轮若以零分结束，对总分的贡献为零。",
+            "A run that ends at zero contributes zero points to the aggregate score."
+          ],
+          [
+            "一轮若提前停止，计入总耗时的是其实际持续时间。",
+            "A run that stops early contributes its actual duration to the total elapsed time."
+          ]
+        ]
+      },
+      {
+        "frame": "Seeing no [event] in [sample] does not rule out [possibility].",
+        "pairs": [
+          [
+            "试跑中没有溢出，仍有可能出现罕见的需求激增。",
+            "Seeing no overflows in the pilot runs does not rule out a rare demand surge."
+          ],
+          [
+            "首批样本中没有平局，平局概率仍可能为正。",
+            "Seeing no ties in the first batch does not rule out a positive probability of a tie."
+          ],
+          [
+            "短路径中没有反转，后期仍可能回落。",
+            "Seeing no reversals in short paths does not rule out a late decline."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "写一段定义成功事件，交代提前停止怎样影响最后一行。",
+        "+6 首次触及即停止，80 次内累计成功，分母各为 2,000。"
+      ],
+      [
+        "比较两个下界在末次检查时的成功概率，分清百分点和相对变化。",
+        "668 与 920 对应 33.4% 和 46%，相差 12.6 个百分点，相对增幅约 37.72%。"
+      ],
+      [
+        "用前两行判断哪条规则在中段新增更多成功路径。",
+        "第 20 次至第 40 次分别新增 216 和 309 条，累计值不可相加。"
+      ],
+      [
+        "重建末次检查的三种互斥结局，检查记录是否闭合。",
+        "浅界成功 668、未决 15、下界停止 1,317，深界分别为 920、175、905。"
+      ],
+      [
+        "说明 Voss 的仪表盘怎样改变深界的数字和问题。",
+        "深界只看 1,825 条已结束路径会得到约 50.41%，原问题计入 175 条未决路径。"
+      ],
+      [
+        "用相同的抛币序列说明哪些路径可能因下界改变而获益。",
+        "到 +6 前未碰到 -3 的路径结果相同，先到 -3 才有机会出现分歧。"
+      ],
+      [
+        "解释为何不能把 80 次时未决的路径都称为触底失败。",
+        "深界 175 条还在两界之间，超时只说明期限内未达标。"
+      ],
+      [
+        "综合两份阅读，判断恢复现象能支持多强的论断。",
+        "Quill 谈恢复机制，Voss 谈筛选口径，观察笔记没有给出恢复耗时分布。"
+      ],
+      [
+        "为成功率差设计一次保留配对关系的复测。",
+        "按 2,000 个起点保存两种规则的同序列结果，每对形成一个差值。"
+      ],
+      [
+        "给只看到第 20 次结果的读者写一段更正，说明延长期限的证据边界。",
+        "差距从 14 条增至 252 条，不能据此确定第 80 次以后的变化。"
+      ]
+    ]
+  },
+  {
+    "unit": 2,
+    "title": "路径离散程度与均值收敛",
+    "brief": "At a fictional simulation workshop, each path ends after 80 random steps. The chart shows the standard deviation of terminal scores within one growing sample and the standard deviation of sample means across 40 independent reruns of that size. Both columns use points. Each larger sample keeps the earlier paths in its own rerun. In the first rerun the mean shifts from 4.7 to 3.9 to 4.1. Mina Dole (2023) describes a stable estimate because the means cluster more tightly. Theo Marr (2024) objects that a single path is still unpredictable. A technician recalls two unusually low scores in the largest sample. The workshop retained no quantiles and never varied the step distribution.",
+    "chart": {
+      "caption": "Spread of final scores and rerun means in points",
+      "columns": [
+        "Paths",
+        "Individual scores",
+        "Rerun means"
+      ],
+      "rows": [
+        [
+          "100",
+          19.2,
+          2.1
+        ],
+        [
+          "400",
+          20.4,
+          1.1
+        ],
+        [
+          "1600",
+          20,
+          0.5
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "As [quantity] grew, [statistic] became [description].",
+        "pairs": [
+          [
+            "批次增多后，均值更稳定了。",
+            "As the number of batches grew, the mean became more stable."
+          ],
+          [
+            "时限延长后，尾部估计更不可靠了。",
+            "As the horizon grew, the tail estimate became less reliable."
+          ],
+          [
+            "样本扩大后，直方图更平滑了。",
+            "As the sample grew, the histogram became smoother."
+          ]
+        ]
+      },
+      {
+        "frame": "[Measure] remained within [range] throughout [interval].",
+        "pairs": [
+          [
+            "最后十轮均值始终在两分以内波动。",
+            "The mean remained within a two-point range throughout the last ten rounds."
+          ],
+          [
+            "试跑期间误差始终在容差内。",
+            "The error remained within tolerance throughout the pilot run."
+          ],
+          [
+            "整个夜班的中位数始终在一个狭窄区间内。",
+            "The median remained within a narrow interval throughout the night shift."
+          ]
+        ]
+      },
+      {
+        "frame": "The wider [band] reflects [cause] at [stage].",
+        "pairs": [
+          [
+            "中点处较宽的阴影带反映了路径差异较大。",
+            "The wider shaded band reflects greater variation across paths at the midpoint."
+          ],
+          [
+            "结尾处较宽的区间反映了样本流失。",
+            "The wider interval reflects sample attrition at the end."
+          ],
+          [
+            "开头较宽的误差棒反映了初始条件的不确定性。",
+            "The wider error bar reflects uncertainty about initial conditions at the start."
+          ]
+        ]
+      },
+      {
+        "frame": "Removing [observations] shifted [measure] by [amount].",
+        "pairs": [
+          [
+            "剔除最长路径后均值变了两步。",
+            "Removing the longest paths shifted the mean by two steps."
+          ],
+          [
+            "去掉平局后中位数变了一分。",
+            "Removing ties shifted the median by one point."
+          ],
+          [
+            "剔除超时样本后上四分位数变了五秒。",
+            "Removing timeouts shifted the upper quartile by five seconds."
+          ]
+        ]
+      },
+      {
+        "frame": "[Quantity] can shrink even as [other quantity] rises.",
+        "pairs": [
+          [
+            "即使方差上升，均值的标准误也可能下降。",
+            "The standard error of the mean can shrink even as the variance rises."
+          ],
+          [
+            "即使最大值上升，极差也可能缩小。",
+            "The range can shrink even as the maximum rises."
+          ],
+          [
+            "即使中位数上升，四分位距也可能缩小。",
+            "The interquartile range can shrink even as the median rises."
+          ]
+        ]
+      },
+      {
+        "frame": "We treated [feature] as evidence of [interpretation] over [scope].",
+        "pairs": [
+          [
+            "我们把末段的平坦部分视为局部稳定的证据。",
+            "We treated the plateau as evidence of local stability over the final stretch."
+          ],
+          [
+            "我们把试验期间反复出现的峰值视为不稳定的证据。",
+            "We treated repeated spikes as evidence of instability over the trial period."
+          ],
+          [
+            "我们把最后两批的尾部拉长视为离散程度增大的证据。",
+            "We treated longer tails as evidence of increased dispersion over the last two batches."
+          ]
+        ]
+      },
+      {
+        "frame": "At [point], half the observations fell between [lower] and [upper].",
+        "pairs": [
+          [
+            "午间一半的观测值落在三秒到七秒之间。",
+            "At noon, half the observations fell between three seconds and seven seconds."
+          ],
+          [
+            "收盘时一半的观测值落在负一分到两分之间。",
+            "At the close, half the observations fell between minus one point and two points."
+          ],
+          [
+            "峰时一半的观测值落在十到二十个任务之间。",
+            "At peak load, half the observations fell between ten jobs and twenty jobs."
+          ]
+        ]
+      },
+      {
+        "frame": "[Evidence] alone cannot establish that [claim].",
+        "pairs": [
+          [
+            "仅凭平坦区段无法证明序列收敛。",
+            "A flat segment alone cannot establish that the sequence converges."
+          ],
+          [
+            "均值相同无法证明两组分布吻合。",
+            "Equal means alone cannot establish that the distributions match."
+          ],
+          [
+            "区间重叠无法证明差异为零。",
+            "Overlapping intervals alone cannot establish that the difference is zero."
+          ]
+        ]
+      },
+      {
+        "frame": "With [factor] held constant, [statistic] varied across [groups].",
+        "pairs": [
+          [
+            "路径长度固定时，偏度因批次而异。",
+            "With path length held constant, skewness varied across batches."
+          ],
+          [
+            "均值固定时，尾部质量因场景而异。",
+            "With the mean held constant, tail mass varied across scenarios."
+          ],
+          [
+            "样本量固定时，极差随随机种子而变。",
+            "With sample size held constant, the range varied across seeds."
+          ]
+        ]
+      },
+      {
+        "frame": "To assess [property], we tracked [measure] against [axis].",
+        "pairs": [
+          [
+            "为评估精度，我们跟踪标准误随样本量的变化。",
+            "To assess precision, we tracked standard error against sample size."
+          ],
+          [
+            "为评估稳定性，我们跟踪批均值随时间的变化。",
+            "To assess stability, we tracked batch means against time."
+          ],
+          [
+            "为评估离散程度，我们跟踪四分位距随步数的变化。",
+            "To assess dispersion, we tracked the interquartile range against step count."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "给新读者区分两列标准差各自对什么取样。",
+        "第一列来自一次运行中的路径终值，第二列来自 40 次独立重跑的均值。"
+      ],
+      [
+        "把最小样本和最大样本的均值波动换算成倍数，并给出理论参照。",
+        "路径数扩大 16 倍，均值标准差缩至约四分之一，实测比为 4.2。"
+      ],
+      [
+        "判断首轮均值是否单调接近某个已知答案。",
+        "4.7、3.9、4.1 先降后升，材料没有给出总体均值。"
+      ],
+      [
+        "用 400 条路径的结果估算独立抽样下的均值标准误，并与重跑值比较。",
+        "20.4 除以 20 得 1.02 分，40 次重跑估计为 1.1 分。"
+      ],
+      [
+        "解释两位作者为何能对同一张图给出看似相反的判断。",
+        "Dole 讨论估计精度，Marr 讨论单条路径，末行两种标准差为 0.5 和 20 分。"
+      ],
+      [
+        "批评把三行合并成三组独立证据的做法。",
+        "每次扩大样本都保留原路径，独立性来自 40 次重跑。"
+      ],
+      [
+        "讨论两次极低终值是否足以判断尾部风险在增长。",
+        "最大样本含 1,600 条路径，缺少共同阈值和各档分位数。"
+      ],
+      [
+        "向只关心下一条路径的观察员解释增加模拟次数的作用。",
+        "单条路径标准差在 19.2 到 20.4 分之间，均值变稳未消除个体波动。"
+      ],
+      [
+        "若要把末行均值波动再减半，写出带条件的样本预算。",
+        "独立同分布且方差有限时，0.5 降到约 0.25 分需约 6,400 条。"
+      ],
+      [
+        "设计能区分随机误差与步长分布设错的检查。",
+        "固定分布重复模拟可估计随机误差。换分布只能检验敏感性，判断原分布是否设错还须对照独立观测或已知的生成过程。"
+      ]
+    ]
+  },
+  {
+    "unit": 3,
+    "title": "价格归一化与基准图的起点",
+    "brief": "A student newsletter compares an experimental basket with a broad index over a short exhibition. The basket first trades on Tuesday at 80 credits. The index closes at 250 on Monday and 240 on Tuesday. The chart divides each closing level by its own Tuesday close and multiplies by 100. At the midpoint the basket is worth 88 credits and the index stands at 252. Both series omit distributions. In a fictional column, Jules Renn (2024) praises the basket's early lead. A fictional reply by Anya Holt (2025) questions the editor's choice of Monday as the index base in an earlier draft. A reader remembers a sharp decline on an unplotted day. Only three shared closes survived the export.",
+    "chart": {
+      "caption": "Closing levels in index points with Tuesday set to 100",
+      "columns": [
+        "Close",
+        "Basket",
+        "Broad index"
+      ],
+      "rows": [
+        [
+          "Tuesday",
+          100,
+          100
+        ],
+        [
+          "Midpoint",
+          110,
+          105
+        ],
+        [
+          "Final",
+          106,
+          108
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Both [series] and [reference] start at [base] on [date].",
+        "pairs": [
+          [
+            "基金与指数在周一都从一百起步。",
+            "Both the fund and the index start at one hundred on Monday."
+          ],
+          [
+            "蓝线和灰线都以首个共同交易日的收盘价为起点。",
+            "Both the blue line and the gray line start at the closing price on the first shared trading day."
+          ],
+          [
+            "现金账户和模拟组合在重置日都从原始本金开始。",
+            "Both the cash account and the simulated portfolio start at the original principal on the reset date."
+          ]
+        ]
+      },
+      {
+        "frame": "We rebased [series] to [base] so that [purpose].",
+        "pairs": [
+          [
+            "我们把价格换基到一，以便直接看出相对变化。",
+            "We rebased prices to one so that relative changes were easy to read."
+          ],
+          [
+            "我们把指数换基到一百，使起点与基金一致。",
+            "We rebased the index to one hundred so that it matched the fund at the start."
+          ],
+          [
+            "我们把两组余额换基到十，便于同图展示。",
+            "We rebased both balances to ten so that they fit on one chart."
+          ]
+        ]
+      },
+      {
+        "frame": "[Series] crossed above [reference] shortly after [event].",
+        "pairs": [
+          [
+            "开盘后不久，组合曲线上穿指数线。",
+            "The portfolio line crossed above the index line shortly after the opening bell."
+          ],
+          [
+            "派息后不久，收益曲线上穿零线。",
+            "The return curve crossed above zero shortly after the dividend payment."
+          ],
+          [
+            "重置后不久，模拟账户净值升至基准之上。",
+            "The simulated account value crossed above the benchmark shortly after the reset."
+          ]
+        ]
+      },
+      {
+        "frame": "By [date], [series] had given up [share] of its [gain].",
+        "pairs": [
+          [
+            "到周五基金已回吐一半周内涨幅。",
+            "By Friday, the fund had given up half of its weekly gain."
+          ],
+          [
+            "到午间指数已回吐全部早盘涨幅。",
+            "By noon, the index had given up all of its morning gain."
+          ],
+          [
+            "到六月组合已回吐大部分春季涨幅。",
+            "By June, the portfolio had given up most of its spring gains."
+          ]
+        ]
+      },
+      {
+        "frame": "The gap between [lines] widened after [event].",
+        "pairs": [
+          [
+            "拆股后两条价格曲线的差距扩大。",
+            "The gap between the two price curves widened after the split."
+          ],
+          [
+            "支付费用后净值与毛值的差距扩大。",
+            "The gap between net and gross values widened after the fee payment."
+          ],
+          [
+            "反弹后基金与指数的差距扩大。",
+            "The gap between the fund and the index widened after the rebound."
+          ]
+        ]
+      },
+      {
+        "frame": "On a [scale] scale, equal steps represent equal [quantities].",
+        "pairs": [
+          [
+            "在线性刻度上，等长步幅表示相等的绝对变化。",
+            "On a linear scale, equal steps represent equal absolute changes."
+          ],
+          [
+            "在对数刻度上，等长步幅表示相等的比率。",
+            "On a logarithmic scale, equal steps represent equal ratios."
+          ],
+          [
+            "在均匀时间刻度上，等长步幅表示相等的时间间隔。",
+            "On a uniform time scale, equal steps represent equal time intervals."
+          ]
+        ]
+      },
+      {
+        "frame": "Changing [choice] altered [feature] without affecting [invariant].",
+        "pairs": [
+          [
+            "更改线色改变了对比度，交点没变。",
+            "Changing the line colors altered contrast without affecting the intersection."
+          ],
+          [
+            "更改基值改变了图中的数值，百分比收益没变。",
+            "Changing the base value altered the plotted levels without affecting percentage returns."
+          ],
+          [
+            "更改图例顺序改变了可读性，数据没变。",
+            "Changing the legend order altered readability without affecting the data."
+          ]
+        ]
+      },
+      {
+        "frame": "The caption identifies [series] as [role] for [comparison].",
+        "pairs": [
+          [
+            "图注注明虚线是全年比较的基准。",
+            "The caption identifies the dashed line as the benchmark for the full year."
+          ],
+          [
+            "图注注明现金是短期试验的参照。",
+            "The caption identifies cash as the reference for the short trial."
+          ],
+          [
+            "图注注明灰线是两个季度的对照线。",
+            "The caption identifies the gray curve as the control for both quarters."
+          ]
+        ]
+      },
+      {
+        "frame": "[Series] ended [distance] below [reference] despite [event].",
+        "pairs": [
+          [
+            "尽管尾盘上涨，基金收盘仍低于基准三点。",
+            "The fund ended three points below the benchmark despite a late gain."
+          ],
+          [
+            "尽管早盘领先，组合收盘仍低于初值两个单位。",
+            "The portfolio ended two units below its initial level despite an early lead."
+          ],
+          [
+            "尽管反弹，指数收盘仍低于峰值百分之五。",
+            "The index ended five percent below its peak despite a rebound."
+          ]
+        ]
+      },
+      {
+        "frame": "Reading [feature] as [quantity] would ignore [factor].",
+        "pairs": [
+          [
+            "把斜率当成绝对涨幅会忽略坐标刻度。",
+            "Reading the slope as an absolute gain would ignore the axis scale."
+          ],
+          [
+            "把终点值当成利润会忽略基值。",
+            "Reading the final level as profit would ignore the base value."
+          ],
+          [
+            "把价格变动当成总回报会忽略股息。",
+            "Reading price changes as total returns would ignore dividends."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "向编辑解释为什么 80 和 240 可以在图中从同一高度出发。",
+        "两列各除以周二收盘值并乘 100，纵轴是指数点。"
+      ],
+      [
+        "用两组原始中点价格核验图表，指出领先幅度的口径。",
+        "88 除以 80 为 1.10，252 除以 240 为 1.05，累计收益差 5 个百分点。"
+      ],
+      [
+        "根据最后一行还原两种资产的原始收盘水平。",
+        "篮子为 84.8 个计价单位，指数为 259.2 点。"
+      ],
+      [
+        "分析旧稿只把指数基期前移一天会如何改变末期排序。",
+        "259.2 对 250 得 103.68，低于篮子 106，且两者期限不同。"
+      ],
+      [
+        "把中点到结束的两段收益写给误把点数差当百分比的读者。",
+        "篮子为 106 除以 110 再减一，约跌 3.64%，指数约涨 2.86%。"
+      ],
+      [
+        "对照 Renn 的评论与终点结果，为早期领先补上时间限定。",
+        "中点领先 5 点，终点落后 2 点，两次收盘间至少发生一次排序切换。"
+      ],
+      [
+        "评估读者关于急跌的回忆能否用图中三点验证。",
+        "只保存了三个共同收盘点，无法复原区间内最低值和完整回撤。"
+      ],
+      [
+        "解释遗漏分配款对图表标题和结论的影响。",
+        "两列均未计入分配款，缺少金额与日期，不能断言总回报排序。"
+      ],
+      [
+        "写一段回应 Holt，说明选取共同交易日及处理周一空值的理由。",
+        "篮子周二才交易，周一指数 250 可保留作背景，不能伪造篮子周一价格。"
+      ],
+      [
+        "为重绘图形列出读者需要在图下注释中看到的信息。",
+        "标明周二基值 100、三次收盘、价格口径与广义指数，提醒无法看见日间路径。"
+      ]
+    ]
+  },
+  {
+    "unit": 4,
+    "title": "权重上限与组合风险",
+    "brief": "A classroom allocator holds three synthetic assets in nonnegative weights that sum to one. The chart compares annualized volatility under a 40% ceiling per asset and a 70% ceiling. In each window the team fits minimum variance weights on the preceding 60 days and measures risk on the next 20. In the last fit the strict allocation is 40%, 35%, and 25%. The loose allocation is 65%, 25%, and 10%. Its fitted volatility is 8%, against 9% for the strict allocation. In fictional research notes, Eda Moss (2023) favors the larger feasible set. Ravi Keel (2025) points to a late jump in correlations. The team saved no covariance matrices. A rebalance clerk recalls several large weight changes but kept no turnover log.",
+    "chart": {
+      "caption": "Realized annualized volatility in percent",
+      "columns": [
+        "Evaluation window",
+        "40% ceiling",
+        "70% ceiling"
+      ],
+      "rows": [
+        [
+          "First",
+          10,
+          9
+        ],
+        [
+          "Second",
+          11,
+          11.5
+        ],
+        [
+          "Third",
+          12,
+          16
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "No more than [share] of [quantity] went to [allocation].",
+        "pairs": [
+          [
+            "单一行业占资本的比例不超过三成。",
+            "No more than thirty percent of capital went to a single sector."
+          ],
+          [
+            "现金占预算的比例不超过一半。",
+            "No more than half of the budget went to cash."
+          ],
+          [
+            "最大持仓占风险预算的比例不超过四分之一。",
+            "No more than a quarter of the risk budget went to the largest holding."
+          ]
+        ]
+      },
+      {
+        "frame": "Imposing [constraint] left [quantity] available for [use].",
+        "pairs": [
+          [
+            "设定现金下限后仍有八成资金可配置。",
+            "Imposing a cash floor left eighty percent of the funds available for allocation."
+          ],
+          [
+            "设置行业上限后还剩两个名额可供小公司使用。",
+            "Imposing a sector cap left two slots available for smaller firms."
+          ],
+          [
+            "设定储备要求后还有十个单位可用于再平衡。",
+            "Imposing a reserve requirement left ten units available for rebalancing."
+          ]
+        ]
+      },
+      {
+        "frame": "The solution is feasible only when [condition] and [condition].",
+        "pairs": [
+          [
+            "只有权重非负且总和为一，方案才可行。",
+            "The solution is feasible only when weights are nonnegative and they sum to one."
+          ],
+          [
+            "只有现金充足且借款未超限，方案才可行。",
+            "The solution is feasible only when cash is sufficient and borrowing stays within the limit."
+          ],
+          [
+            "只有收益达标且风险低于上限，方案才可行。",
+            "The solution is feasible only when returns meet the target and risk stays below the cap."
+          ]
+        ]
+      },
+      {
+        "frame": "Relaxing [constraint] allowed [actor] to [change].",
+        "pairs": [
+          [
+            "放宽上限后，求解器可以增加现金权重。",
+            "Relaxing the cap allowed the solver to increase the cash weight."
+          ],
+          [
+            "放宽下限后，模型可以剔除一种资产。",
+            "Relaxing the floor allowed the model to drop an asset."
+          ],
+          [
+            "放宽预算约束后，团队可以测试更大的组合。",
+            "Relaxing the budget constraint allowed the team to test larger portfolios."
+          ]
+        ]
+      },
+      {
+        "frame": "[Factor] accounted for most of [measure] despite its [attribute].",
+        "pairs": [
+          [
+            "尽管权重低，能源板块仍贡献了大部分风险。",
+            "The energy sector accounted for most of the portfolio risk despite its low weight."
+          ],
+          [
+            "尽管期限短，该头寸仍造成了大部分亏损。",
+            "The position accounted for most of the loss despite its short duration."
+          ],
+          [
+            "尽管规模小，现金储备仍提供了大部分流动性。",
+            "The cash reserve accounted for most of the available liquidity despite its small size."
+          ]
+        ]
+      },
+      {
+        "frame": "If [constraint] binds, any increase in [allocation] requires [offset].",
+        "pairs": [
+          [
+            "若预算已用尽，增加现金配置就需要削减其他配置。",
+            "If the budget constraint binds, any increase in cash requires a cut elsewhere."
+          ],
+          [
+            "若已达到行业配置上限，增持银行股就需要减持该行业的其他股票。",
+            "If the sector cap binds, any increase in bank stocks requires a cut in other holdings within that sector."
+          ],
+          [
+            "若已达到借款上限，增加短期借款就需要偿还部分长期债务。",
+            "If the borrowing limit binds, any increase in short-term borrowing requires some repayment of long-term debt."
+          ]
+        ]
+      },
+      {
+        "frame": "We checked [output] against [criterion] before accepting [result].",
+        "pairs": [
+          [
+            "接受配置前，我们按上限检查了权重。",
+            "We checked the weights against the caps before accepting the allocation."
+          ],
+          [
+            "接受估计值前，我们按风险预算核对了预测波动率。",
+            "We checked projected volatility against the risk budget before accepting the estimate."
+          ],
+          [
+            "接受解前，我们按容差检查了残差。",
+            "We checked the residuals against the tolerance before accepting the solution."
+          ]
+        ]
+      },
+      {
+        "frame": "The risk contribution of [asset] varies with [factor].",
+        "pairs": [
+          [
+            "债券的风险贡献随相关性而变化。",
+            "The risk contribution of bonds varies with correlation."
+          ],
+          [
+            "最大持仓的风险贡献随市场波动而变化。",
+            "The risk contribution of the largest holding varies with market volatility."
+          ],
+          [
+            "对冲头寸的风险贡献随组合构成而变化。",
+            "The risk contribution of a hedge varies with the portfolio mix."
+          ]
+        ]
+      },
+      {
+        "frame": "[Criterion] favors [choice] when [condition].",
+        "pairs": [
+          [
+            "资产同步变动时，波动率标准偏向较平稳的资产。",
+            "The volatility criterion favors the steadier asset when assets move together."
+          ],
+          [
+            "费用较高时，成本标准偏向较少调整。",
+            "The cost criterion favors fewer adjustments when fees are high."
+          ],
+          [
+            "预测相近时，集中度惩罚项偏向更分散的权重。",
+            "The concentration penalty favors more dispersed weights when forecasts are similar."
+          ]
+        ]
+      },
+      {
+        "frame": "We found no allocation that could [goal] without [violation].",
+        "pairs": [
+          [
+            "没有任何配置能在不超预算的情况下达到目标。",
+            "We found no allocation that could meet the target without exceeding the budget."
+          ],
+          [
+            "没有任何配置能在不借款的情况下满足储备要求。",
+            "We found no allocation that could satisfy the reserve requirement without borrowing."
+          ],
+          [
+            "没有任何配置能在不突破上限的情况下吸收全部资金。",
+            "We found no allocation that could absorb all the capital without breaching a cap."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "核查末次两套权重是否可行，并说明哪条约束取等号。",
+        "两组均合计 100%，严格组首项恰为 40%，宽松组最高 65%。"
+      ],
+      [
+        "解释为什么三个非负权重都不超过 40% 时任一项不能太小。",
+        "其余两项最多合计 80%，第三项至少占 20%。"
+      ],
+      [
+        "比较末次拟合与随后实测的风险排序。",
+        "拟合时宽松组低 1 个百分点，实测时高 4 个百分点。"
+      ],
+      [
+        "用三个窗口评估“严格上限始终降低风险”的说法。",
+        "首窗严格组 10% 高于 9%，后两窗分别低 0.5 和 4 个百分点。"
+      ],
+      [
+        "把两组末次配置当作同一时刻的替代方案，量化从一组切换到另一组的单边调仓比例。",
+        "权重变化绝对值合计 50 个百分点，一半为 25%，这不是历史换手记录。"
+      ],
+      [
+        "解释 Moss 所说的可行集扩张在何种条件下约束最优值。",
+        "同一协方差估计和精确最小化下，40% 可行解也满足 70% 上限。"
+      ],
+      [
+        "针对 Keel 的相关性解释提出一种可分离波动率变化的检验。",
+        "末窗宽松组实测 16%，可固定各资产波动率只替换相关矩阵，现缺原矩阵。"
+      ],
+      [
+        "用资产集中程度解释为何首项波动变化值得复查。",
+        "首项权重从 40% 增至 65%，组合方差还取决于交叉项。"
+      ],
+      [
+        "说明为何不能把三个年度化波动率的平均值称为合并期波动率。",
+        "每窗 20 天。可从逐日收益重算，或用各窗样本数、均值和还原到日尺度的方差合并，并计入窗间均值差。"
+      ],
+      [
+        "给调仓员写下一轮记录要求，区分实际换手和两方案差异。",
+        "记录每次交易前漂移权重与执行后权重，末次两组静态权重无法重建历史。"
+      ]
+    ]
+  },
+  {
+    "unit": 5,
+    "title": "时间戳、缺失值与前视泄漏",
+    "brief": "A forecasting lab predicts tomorrow's closing level at 16:00 today. One pipeline fills missing readings with the next observation and scales values using the full archive. Its rival carries the last known value forward and fits the scaler on training rows only. The chart gives mean absolute error on the same 100 forecast dates in each period. The sensor reading is missing on 28 dates in the last period and six dates in the first. In a fictional audit, Finn Lace (2024) finds a Thursday revision stored under Monday's date. Pia Dunn (2025) suspects stale values explain the larger errors during outages. Operators recall a vendor change before the late period. The lab kept final files but no complete record of release times.",
+    "chart": {
+      "caption": "Mean absolute error in closing level points",
+      "columns": [
+        "Period",
+        "Full archive",
+        "Past only"
+      ],
+      "rows": [
+        [
+          "Early",
+          1.2,
+          1.4
+        ],
+        [
+          "Middle",
+          1.3,
+          1.8
+        ],
+        [
+          "Late",
+          1.5,
+          2.6
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Datum] was unavailable until [time], well after [event].",
+        "pairs": [
+          [
+            "营收数据到六月才公布，远晚于季末。",
+            "The revenue figure was unavailable until June, well after quarter end."
+          ],
+          [
+            "收盘价到四点才能获得，远晚于中午的决策。",
+            "The closing price was unavailable until four o'clock, well after the noon decision."
+          ],
+          [
+            "修订值到周五才可用，远晚于首轮预测。",
+            "The revision was unavailable until Friday, well after the first forecast."
+          ]
+        ]
+      },
+      {
+        "frame": "We matched each [record] to the most recent [datum] available at [time].",
+        "pairs": [
+          [
+            "我们为每笔订单匹配提交时最新可得的报价。",
+            "We matched each order to the most recent quote available at submission."
+          ],
+          [
+            "我们为每次预测匹配当时最新可得的报告。",
+            "We matched each forecast to the most recent report available at that time."
+          ],
+          [
+            "我们为每天匹配开盘时最新可得的利率。",
+            "We matched each day to the most recent rate available at the open."
+          ]
+        ]
+      },
+      {
+        "frame": "Using [source] would have exposed [model] to [future information].",
+        "pairs": [
+          [
+            "若使用修订档案，模型就会看到后续修正。",
+            "Using the revised archive would have exposed the model to later corrections."
+          ],
+          [
+            "若使用全样本均值，分类器就会接触测试期信息。",
+            "Using the full-sample mean would have exposed the classifier to test-period information."
+          ],
+          [
+            "若使用居中窗口，预测器就会看到明天的价格。",
+            "Using a centered window would have exposed the predictor to tomorrow's price."
+          ]
+        ]
+      },
+      {
+        "frame": "Rows with [defect] were excluded from [stage].",
+        "pairs": [
+          [
+            "时间戳冲突的行未参与合并。",
+            "Rows with conflicting timestamps were excluded from the merge."
+          ],
+          [
+            "历史不足的行未参与训练。",
+            "Rows with insufficient history were excluded from training."
+          ],
+          [
+            "缺少标签的行未参与评分。",
+            "Rows with missing labels were excluded from scoring."
+          ]
+        ]
+      },
+      {
+        "frame": "Before [operation], we verified that [condition].",
+        "pairs": [
+          [
+            "合并前，我们确认了两份文件使用同一时区。",
+            "Before merging, we verified that both files used the same time zone."
+          ],
+          [
+            "填补空档前，我们确认了交易所当时开市。",
+            "Before filling gaps, we verified that the exchange was open."
+          ],
+          [
+            "计算滞后项前，我们确认了日期按升序排列。",
+            "Before computing lags, we verified that dates were in ascending order."
+          ]
+        ]
+      },
+      {
+        "frame": "A gap of [duration] separated [period] from [period].",
+        "pairs": [
+          [
+            "训练与验证之间间隔一周。",
+            "A gap of one week separated training from validation."
+          ],
+          [
+            "采样与公布之间间隔两小时。",
+            "A gap of two hours separated sampling from publication."
+          ],
+          [
+            "最后一次拟合与首次测试之间间隔一个交易日。",
+            "A gap of one trading day separated the last fit from the first test."
+          ]
+        ]
+      },
+      {
+        "frame": "We shifted [series] back by [interval] to reconstruct [quantity].",
+        "pairs": [
+          [
+            "我们把延迟的日志时间往前调一小时以还原事件时间。",
+            "We shifted the delayed log times back by one hour to reconstruct event times."
+          ],
+          [
+            "我们把周六的标签往前调一天以还原周五日期。",
+            "We shifted the Saturday labels back by one day to reconstruct the Friday dates."
+          ],
+          [
+            "我们把结束时间往前调五分钟以还原区间起点。",
+            "We shifted the end times back by five minutes to reconstruct interval starts."
+          ]
+        ]
+      },
+      {
+        "frame": "Only [records] known by [cutoff] entered [stage].",
+        "pairs": [
+          [
+            "只有开盘前已知的价格进入预测。",
+            "Only prices known by the open entered the forecast."
+          ],
+          [
+            "只有截止日已知的修订值进入档案。",
+            "Only revisions known by the cutoff date entered the archive."
+          ],
+          [
+            "只有收盘前已知的公告进入当日摘要。",
+            "Only announcements known by the close entered the daily summary."
+          ]
+        ]
+      },
+      {
+        "frame": "[Procedure] left [gap] unresolved because [cause].",
+        "pairs": [
+          [
+            "向前填充未能补上开头的缺口，因为没有更早的报价。",
+            "Forward filling left the initial gap unresolved because no earlier quote existed."
+          ],
+          [
+            "合并后周五的数据仍然缺失，因为日期不一致。",
+            "The merge left the Friday gap unresolved because the dates differed."
+          ],
+          [
+            "插值未能补上末尾缺口，因为缺少右端点。",
+            "Interpolation left the final gap unresolved because the right endpoint was missing."
+          ]
+        ]
+      },
+      {
+        "frame": "Had we [action], [information] would have leaked into [stage].",
+        "pairs": [
+          [
+            "若跨时间随机划分训练集与测试集，未来价格就会泄漏到训练中。",
+            "Had we split the rows randomly across time, future prices would have leaked into training."
+          ],
+          [
+            "若用全表做标准化，测试集统计量就会泄漏到预处理中。",
+            "Had we standardized the entire table, statistics from the test set would have leaked into preprocessing."
+          ],
+          [
+            "若保留重叠窗口，后续结果就会泄漏到调参中。",
+            "Had we kept overlapping windows, later outcomes would have leaked into tuning."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "用周一预测为例画出文字时间线，说明周四修订的可用性。",
+        "截止周一 16 时，目标为周二收盘，周四修订即使标记周一也不可用。"
+      ],
+      [
+        "量化两条流程在三个时期的误差差距，指出变化最快的阶段。",
+        "差距依次为 0.2、0.5、1.1 点，中期到后期增加 0.6 点。"
+      ],
+      [
+        "比较早晚两期缺失率，分析其与模型误差同时变化的意义。",
+        "每期 100 天，缺失率从 6% 升至 28%，供应商也变了。"
+      ],
+      [
+        "解释为什么把下一条有效观测补到空行会让历史预测失真。",
+        "下一次观测可能晚于当日 16 时，整库流程晚期误差仅 1.5 点。"
+      ],
+      [
+        "论证只改填充方向仍可能保留哪种未来信息。",
+        "全档案缩放参数仍吸收未来分布，须在每次训练区间内估计。"
+      ],
+      [
+        "在同一评价样本上设计拆分两项预处理影响的对照。",
+        "固定每期 100 天，交叉比较两种填充与两种缩放，标注不可部署组合。"
+      ],
+      [
+        "综合 Lace 与 Dunn，区分记录时间问题和旧值失效。",
+        "周四修订提示信息穿越，前值延用则可能在长中断时失准。"
+      ],
+      [
+        "为各期同权的总误差写一个可核算的摘要。",
+        "整库平均约 1.33 点，过去数据组约 1.93 点，差 0.6 点。"
+      ],
+      [
+        "说明训练集末行的标签何时需要从本次拟合中移除。",
+        "预测目标晚一天，拟合时尚未收盘的目标不能进入训练标签。"
+      ],
+      [
+        "提出一次能检验供应商变更解释的回放，并说明历史资料缺口。",
+        "按供应商及缺失持续时间分层，缺完整发布时间使当时可见值难以还原。"
+      ]
+    ]
+  },
+  {
+    "unit": 6,
+    "title": "线性回归与近邻的局部误差",
+    "brief": "A lab predicts the next day's change in a synthetic freight index. It fits an ordinary least squares model and a uniform five-nearest-neighbor regressor to the same 600 observations. The two predictors are capacity utilization and booking volume. Both models scale them using training data alone. The chart groups fresh queries by distance to their fifth neighbor. There are 120 dense, 60 intermediate, and 20 isolated queries. In a fictional notebook, Lena Frost (2023) describes a bend in the response near full capacity. Arlo Reed (2024) reports that many isolated queries lie beyond the observed capacity range. For one such query the five training responses are 2, 3, 3, 4, and 8 points. The recorded change is 7 points. An operator suspects the capacity sensor drifts at high loads.",
+    "chart": {
+      "caption": "Mean absolute prediction error in index points",
+      "columns": [
+        "Query group",
+        "Linear fit",
+        "Five neighbors"
+      ],
+      "rows": [
+        [
+          "Dense",
+          2.4,
+          1.5
+        ],
+        [
+          "Intermediate",
+          2.2,
+          2.6
+        ],
+        [
+          "Isolated",
+          3,
+          6
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "For every [increment] increase in [input], the fitted value [change].",
+        "pairs": [
+          [
+            "温度每升高一度，拟合值上升两单位。",
+            "For every one-degree increase in temperature, the fitted value rises by two units."
+          ],
+          [
+            "距离每增加一英里，拟合值下降三分。",
+            "For every one-mile increase in distance, the fitted value drops by three points."
+          ],
+          [
+            "延迟每增加一秒，拟合值增加半分。",
+            "For every one-second increase in delay, the fitted value increases by half a point."
+          ]
+        ]
+      },
+      {
+        "frame": "[Query] lies closer to [neighbor] than to [alternative].",
+        "pairs": [
+          [
+            "新样本距低价组更近，距峰值更远。",
+            "The new observation lies closer to the low-price cluster than to the peak."
+          ],
+          [
+            "查询点距中心比距边缘近。",
+            "The query point lies closer to the center than to the edge."
+          ],
+          [
+            "周五的记录与周三的记录比与周四的更接近。",
+            "Friday's record lies closer to Wednesday's than to Thursday's."
+          ]
+        ]
+      },
+      {
+        "frame": "We predicted [target] by averaging [values] over [neighbors].",
+        "pairs": [
+          [
+            "我们对三个近邻的时长取平均来预测延误。",
+            "We predicted the delay by averaging durations over three neighbors."
+          ],
+          [
+            "我们对邻近商店的件数取平均来预测需求。",
+            "We predicted demand by averaging unit counts over nearby stores."
+          ],
+          [
+            "我们对相似日期的读数取平均来预测负载。",
+            "We predicted load by averaging readings over similar days."
+          ]
+        ]
+      },
+      {
+        "frame": "Increasing [parameter] made [estimate] less sensitive to [factor].",
+        "pairs": [
+          [
+            "增加近邻数后，预测对离群点不再那么敏感。",
+            "Increasing the neighbor count made the prediction less sensitive to outliers."
+          ],
+          [
+            "增大样本后，斜率对单行数据不再那么敏感。",
+            "Increasing the sample size made the slope less sensitive to a single row."
+          ],
+          [
+            "增大惩罚项后，拟合对噪声不再那么敏感。",
+            "Increasing the penalty made the fit less sensitive to noise."
+          ]
+        ]
+      },
+      {
+        "frame": "When [condition], we broke ties by [method].",
+        "pairs": [
+          [
+            "距离相等时，我们按时间先后打破平局。",
+            "When distances were equal, we broke ties by choosing the earlier record."
+          ],
+          [
+            "得分相同时，我们按索引打破平局。",
+            "When scores matched, we broke ties by using the index."
+          ],
+          [
+            "多个点共享相同坐标时，我们随机打破平局。",
+            "When points shared coordinates, we broke ties by drawing lots."
+          ]
+        ]
+      },
+      {
+        "frame": "[Pattern] in the residuals suggests that [explanation].",
+        "pairs": [
+          [
+            "残差中的曲线形态表明拟合遗漏了非线性关系。",
+            "A curve in the residuals suggests that the fit misses a nonlinear relationship."
+          ],
+          [
+            "残差中的扇形表明误差方差随水平变化。",
+            "A fan shape in the residuals suggests that error variance varies with the level."
+          ],
+          [
+            "高负载时残差连续为正，表明模型低估了峰值。",
+            "A run of positive values at high loads in the residuals suggests that the model underestimates peaks."
+          ]
+        ]
+      },
+      {
+        "frame": "The estimate puts more weight on [observations] because [reason].",
+        "pairs": [
+          [
+            "估计更看重近邻，因为权重随距离递减。",
+            "The estimate puts more weight on nearby points because weights decrease with distance."
+          ],
+          [
+            "估计更看重新记录，因为旧读数不太可靠。",
+            "The estimate puts more weight on new records because older readings are less reliable."
+          ],
+          [
+            "估计更看重大样本批次，因为其均值更精确。",
+            "The estimate puts more weight on large batches because their means are more precise."
+          ]
+        ]
+      },
+      {
+        "frame": "Beyond [boundary], [method] continues to [behavior].",
+        "pairs": [
+          [
+            "超出训练范围后，直线模型仍沿原斜率延伸。",
+            "Beyond the training range, the linear model continues to follow the same slope."
+          ],
+          [
+            "越过最后一个样本点后，局部模型仍使用附近的响应。",
+            "Beyond the last sample point, the local model continues to use nearby responses."
+          ],
+          [
+            "超过峰值后，平滑器仍低估降幅。",
+            "Beyond the peak, the smoother continues to understate the decline."
+          ]
+        ]
+      },
+      {
+        "frame": "Rescaling [input] changed which [records] were [relationship].",
+        "pairs": [
+          [
+            "调整成交量尺度后，最近的日期变了。",
+            "Rescaling volume changed which days were closest."
+          ],
+          [
+            "调整价格尺度后，被选中的行变了。",
+            "Rescaling price changed which rows were selected."
+          ],
+          [
+            "调整时长尺度后，并列的样本变了。",
+            "Rescaling duration changed which samples were tied."
+          ]
+        ]
+      },
+      {
+        "frame": "The line fits [region] well but misses [feature] near [location].",
+        "pairs": [
+          [
+            "直线在中段拟合良好，却漏掉了末端的弯曲。",
+            "The line fits the middle well but misses the bend near the end."
+          ],
+          [
+            "直线在低负载区拟合良好，却漏掉了容量附近的平台。",
+            "The line fits the low-load region well but misses the plateau near capacity."
+          ],
+          [
+            "直线在早期拟合良好，却漏掉了午间的峰值。",
+            "The line fits the early data well but misses the spike near noon."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "根据五个近邻的响应复原等权预测，给出该样本的绝对误差。",
+        "五值和为 20，均值 4，对实际 7 少估 3 点。"
+      ],
+      [
+        "比较该样本与整个稀疏组，提醒读者不要用个例代替平均表现。",
+        "个例绝对误差 3 点，20 个孤立查询的近邻平均为 6 点。"
+      ],
+      [
+        "按真实查询构成计算总体平均绝对误差，解释两者差距。",
+        "线性总绝对误差 480，近邻 456，除以 200 得 2.4 与 2.28。"
+      ],
+      [
+        "把三组改成同权，讨论排名为何改变。",
+        "线性约 2.53，近邻约 3.37，孤立组权重从 10% 升至三分之一。"
+      ],
+      [
+        "用 Frost 记录的弯折解释稠密区域可能出现的近邻优势。",
+        "稠密组近邻少错 0.9 点，局部平均可适应弯折，未提供弯折位置分组。"
+      ],
+      [
+        "解释 Reed 的范围观察怎样限制近邻外推。",
+        "等权预测受所选响应范围约束，孤立组误差为线性的两倍。"
+      ],
+      [
+        "为两种量纲不同的预测变量写一段距离预处理说明。",
+        "两项均由 600 条训练数据估计缩放参数，量纲会改变第五近邻距离。"
+      ],
+      [
+        "提出一个能判断传感器漂移是否主导孤立误差的对照。",
+        "复核高负荷读数，在同一批 20 条孤立查询上对比校准前后误差。"
+      ],
+      [
+        "设计选择邻居数的验证流程，并预测极小邻域的代价。",
+        "现值为 5，可在训练期内按时间验证，少数邻居容易受响应 8 这样的值影响。"
+      ],
+      [
+        "向预期孤立查询占比上升的读者写一段模型选择条件。",
+        "稠密组近邻领先 0.9，孤立组落后 3，应按新构成重算误差。"
+      ]
+    ]
+  },
+  {
+    "unit": 7,
+    "title": "回归树的叶节点与过拟合迹象",
+    "brief": "A student team fits regression trees to 900 simulated warehouse shifts. Each leaf predicts the mean delay of its training shifts. The team varies the minimum number of records per leaf and scores the next 180 shifts. The chart reports root mean squared error in minutes. A separate final block remains sealed. In a fictional lab journal, Nora Finch (2024) describes a one-record leaf that reproduces an unusual conveyor stoppage. Timo Lane (2025) notes that a second conveyor opened just before validation. The middle tree uses 54 leaves and the smallest-leaf tree uses 712. The team did not tag stoppages consistently. Shift supervisors want a forecast that still works on busy nights.",
+    "chart": {
+      "caption": "Root mean squared delay error in minutes",
+      "columns": [
+        "Minimum leaf size",
+        "Training",
+        "Validation"
+      ],
+      "rows": [
+        [
+          "1",
+          0.6,
+          5.4
+        ],
+        [
+          "10",
+          2,
+          3.1
+        ],
+        [
+          "60",
+          3.8,
+          4.2
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "At [node], the tree splits on [variable] at [threshold].",
+        "pairs": [
+          [
+            "在根节点，树以十度为温度切分点。",
+            "At the root, the tree splits on temperature at ten degrees."
+          ],
+          [
+            "在下一节点，树以中午为时间切分点。",
+            "At the next node, the tree splits on time at noon."
+          ],
+          [
+            "在左侧子节点，树以五秒为延迟切分点。",
+            "At the left child, the tree splits on delay at five seconds."
+          ]
+        ]
+      },
+      {
+        "frame": "[Observations] follow the same branch until [event].",
+        "pairs": [
+          [
+            "两个样本沿同一分支前进，直到树检查成交量。",
+            "Both samples follow the same branch until the tree checks volume."
+          ],
+          [
+            "早班记录沿同一分支前进，直到深度达到三层。",
+            "Morning records follow the same branch until the depth reaches three."
+          ],
+          [
+            "相同价格的样本沿同一分支前进，直到按日期切分。",
+            "Observations with matching prices follow the same branch until a split separates them by date."
+          ]
+        ]
+      },
+      {
+        "frame": "A leaf containing [data] returns [estimate] for [queries].",
+        "pairs": [
+          [
+            "只含一个样本的叶节点对所有到达该节点的查询返回该样本的响应值。",
+            "A leaf containing one sample returns that sample's response for all queries that reach it."
+          ],
+          [
+            "只含零的叶节点对所有到达的查询返回零。",
+            "A leaf containing only zeros returns zero for all incoming queries."
+          ],
+          [
+            "包含多个时长的叶节点对新任务返回平均时长。",
+            "A leaf containing several durations returns their mean for new jobs."
+          ]
+        ]
+      },
+      {
+        "frame": "In our study, the deeper the tree, the [change] the [object] became.",
+        "pairs": [
+          [
+            "在我们的研究中，树越深，典型区域就越小。",
+            "In our study, the deeper the tree, the smaller the typical region became."
+          ],
+          [
+            "在我们的研究中，树越深，平均路径就越长。",
+            "In our study, the deeper the tree, the longer the average path became."
+          ],
+          [
+            "在我们的研究中，树越深，尾部估计就越不稳定。",
+            "In our study, the deeper the tree, the less stable the tail estimate became."
+          ]
+        ]
+      },
+      {
+        "frame": "Training error kept [trend] long after [event].",
+        "pairs": [
+          [
+            "验证误差反弹后，训练误差仍下降了很久。",
+            "Training error kept falling long after validation error rebounded."
+          ],
+          [
+            "测试表现趋稳后，训练误差仍波动了很久。",
+            "Training error kept fluctuating long after test performance stabilized."
+          ],
+          [
+            "首次出现过拟合迹象后，训练误差在很长时间内仍接近零。",
+            "Training error kept hovering near zero long after the first signs of overfitting appeared."
+          ]
+        ]
+      },
+      {
+        "frame": "Pruning [part] removed [detail] while preserving [pattern].",
+        "pairs": [
+          [
+            "剪掉右侧子树消除了尖峰，保留了整体趋势。",
+            "Pruning the right subtree removed a spike while preserving the overall trend."
+          ],
+          [
+            "剪掉末级分支消除了小幅波动，保留了季节性。",
+            "Pruning the final branches removed small fluctuations while preserving seasonality."
+          ],
+          [
+            "剪掉稀疏分支消除了孤立跳变，保留了主要分界。",
+            "Pruning the sparse branch removed an isolated jump while preserving the main boundary."
+          ]
+        ]
+      },
+      {
+        "frame": "We stopped splitting once [criterion] because [reason].",
+        "pairs": [
+          [
+            "样本响应一致后就停止分裂，因为方差已为零。",
+            "We stopped splitting once responses matched because the variance was zero."
+          ],
+          [
+            "达到深度限制后就停止分裂，因为内存有限。",
+            "We stopped splitting once we reached the depth limit because memory was limited."
+          ],
+          [
+            "只剩两行时就停止分裂，因为继续切分会产生单例。",
+            "We stopped splitting once only two rows remained because another split would create singletons."
+          ]
+        ]
+      },
+      {
+        "frame": "[Split] reduced [measure] in training but increased [measure] on validation data.",
+        "pairs": [
+          [
+            "按罕见事件切分降低了训练方差，却提高了验证误差。",
+            "A split on a rare event reduced variance in training but increased error on validation data."
+          ],
+          [
+            "最后一次切分降低了训练损失，却提高了验证偏差。",
+            "The last split reduced loss in training but increased bias on validation data."
+          ],
+          [
+            "按日期切分降低了训练残差平方和，却提高了验证平均绝对误差。",
+            "A date split reduced the sum of squared residuals in training but increased mean absolute error on validation data."
+          ]
+        ]
+      },
+      {
+        "frame": "The first sign of [problem] appeared when [event].",
+        "pairs": [
+          [
+            "叶节点变小后首次出现过拟合迹象。",
+            "The first sign of overfitting appeared when the leaves became smaller."
+          ],
+          [
+            "去掉根分裂时首次出现欠拟合迹象。",
+            "The first sign of underfitting appeared when we removed the root split."
+          ],
+          [
+            "重新抽样后首次出现不稳定迹象。",
+            "The first sign of instability appeared when we resampled the data."
+          ]
+        ]
+      },
+      {
+        "frame": "We preferred [tree] on the grounds that [evidence].",
+        "pairs": [
+          [
+            "我们更倾向于浅树，因为两棵树的验证误差相同。",
+            "We preferred the shallow tree on the grounds that both trees had equal validation errors."
+          ],
+          [
+            "我们更倾向于剪枝后的树，因为它用的内存更少。",
+            "We preferred the pruned tree on the grounds that it used less memory."
+          ],
+          [
+            "我们更倾向于第二棵树，因为它保留了峰值。",
+            "We preferred the second tree on the grounds that it preserved the peak."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "用树叶的预测方式解释单条记录为何容易产生很小的训练误差。",
+        "叶内取均值，单例可重现停机延迟，最小叶为 1 时训练误差 0.6 分钟。"
+      ],
+      [
+        "计算三个训练与验证误差差值，解释为何不能只挑差距最小者。",
+        "差距依次为 4.8、1.1、0.4 分钟，最小差距对应验证误差 4.2。"
+      ],
+      [
+        "描述从最小叶 1 调至 10 时训练代价与验证收益。",
+        "训练误差增加 1.4 分钟，验证误差下降 2.3 分钟。"
+      ],
+      [
+        "结合最小叶 60 的表现写出欠拟合假说和一项可观察征兆。",
+        "两列升为 3.8 和 4.2，检查繁忙时段是否被相同叶均值掩盖。"
+      ],
+      [
+        "核查叶数能否由最小叶大小直接算出。",
+        "900 条至少每叶 10 条只给出 90 叶上限，实有 54 叶。"
+      ],
+      [
+        "评估 Finch 的停机个案能否解释整体误差。",
+        "712 个叶中仅描述一个单例，需按停机标记比较残差。"
+      ],
+      [
+        "用 Lane 的记录给过拟合解释提出竞争假说。",
+        "验证前增加第二条输送线，时间切分同时改变了运营条件。"
+      ],
+      [
+        "设计能检验夜班适用性的分组报告。",
+        "180 个验证班次按忙闲和昼夜拆分，需列各组记录数及误差。"
+      ],
+      [
+        "给出只利用当前验证区间的暂定选择，并交代最终数据的用途。",
+        "最小叶 10 的验证误差 3.1 最低，冻结选择后再开封最后区间。"
+      ],
+      [
+        "解释为何不能直接对停机与正常班次的均方根误差做算术平均。",
+        "先按班次数加权平方误差再开根号，180 条中的停机数目前未知。"
+      ]
+    ]
+  },
+  {
+    "unit": 8,
+    "title": "装袋集成的方差与共同误差",
+    "brief": "A lab grows trees on bootstrap samples of 500 training records. The lab draws 500 records with replacement for each bag. For a fixed harbor traffic query the team repeats the entire fit with 50 seed sets. The chart gives the standard deviation of the ensemble prediction across those fits. Independent draws use separate bootstrap indices for every tree. Shared draws give every tree in a fit the same indices. Both versions also randomize split choices. In a fictional memo, Mira Shaw (2024) credits diversity for smoother predictions. Noel Ferris (2025) observes that all fits underpredict a festival surge by at least 12 vehicles on a separate date. The training records cover no festivals. The lab saved no individual tree predictions.",
+    "chart": {
+      "caption": "Standard deviation of predicted vehicle counts across fits in vehicles",
+      "columns": [
+        "Trees",
+        "Independent draws",
+        "Shared draws"
+      ],
+      "rows": [
+        [
+          "1",
+          10,
+          10
+        ],
+        [
+          "9",
+          4,
+          8
+        ],
+        [
+          "36",
+          3,
+          7.5
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Each [member] was trained on a separate [sample] drawn from [source].",
+        "pairs": [
+          [
+            "每棵树都用从同一数据表单独抽取的样本训练。",
+            "Each tree was trained on a separate sample drawn from the same table."
+          ],
+          [
+            "每个模型都用从存档单独抽取的批次训练。",
+            "Each model was trained on a separate batch drawn from the archive."
+          ],
+          [
+            "每个预测器都用从训练池单独抽取的子集训练。",
+            "Each predictor was trained on a separate subset drawn from the training pool."
+          ]
+        ]
+      },
+      {
+        "frame": "Some [records] appeared [frequency], whereas others [outcome].",
+        "pairs": [
+          [
+            "有些行出现多次，另一些则从未入样。",
+            "Some rows appeared several times, whereas others were never selected."
+          ],
+          [
+            "有些日期只出现一次，另一些却占了半个批次。",
+            "Some dates appeared only once, whereas others accounted for half the batch."
+          ],
+          [
+            "有些客户出现在每次重采样中，另一些只出现了一次。",
+            "Some customers appeared in every resample, whereas others appeared just once."
+          ]
+        ]
+      },
+      {
+        "frame": "We averaged [outputs] across [members] before [step].",
+        "pairs": [
+          [
+            "评分前我们对各树的预测取平均。",
+            "We averaged predictions across trees before scoring."
+          ],
+          [
+            "绘图前我们对各次拟合的残差取平均。",
+            "We averaged residuals across fits before plotting."
+          ],
+          [
+            "排序前我们对各分类器的概率取平均。",
+            "We averaged probabilities across classifiers before ranking the cases."
+          ]
+        ]
+      },
+      {
+        "frame": "Adding [members] cut [measure] by less than [amount].",
+        "pairs": [
+          [
+            "再加十棵树，误差降幅不足一个百分点。",
+            "Adding ten more trees cut the error rate by less than one percentage point."
+          ],
+          [
+            "再加一批模型，方差降幅不足一成。",
+            "Adding another batch of models cut variance by less than ten percent."
+          ],
+          [
+            "加入较深的树，平均延误估计下降不足一秒。",
+            "Adding deeper trees cut the estimated mean delay by less than one second."
+          ]
+        ]
+      },
+      {
+        "frame": "The benefit of [method] depends partly on how [property].",
+        "pairs": [
+          [
+            "平均法的收益部分取决于误差的相关程度。",
+            "The benefit of averaging depends partly on how strongly the errors are correlated."
+          ],
+          [
+            "多数投票的收益部分取决于各棵树的分歧频率。",
+            "The benefit of majority voting depends partly on how often the trees disagree."
+          ],
+          [
+            "重采样的收益部分取决于样本间差异的大小。",
+            "The benefit of resampling depends partly on how much the samples differ."
+          ]
+        ]
+      },
+      {
+        "frame": "[Error] persisted across the ensemble because [common cause].",
+        "pairs": [
+          [
+            "整个集成都持续低估需求，因为每个成员都漏掉了节假日。",
+            "Demand underestimation persisted across the ensemble because every member missed holidays."
+          ],
+          [
+            "整个集成都存在偏差，因为所有标签都延迟了。",
+            "Bias persisted across the ensemble because all labels were delayed."
+          ],
+          [
+            "整个集成都出现峰值误差，因为训练数据不含峰值。",
+            "Peak errors persisted across the ensemble because the training data contained no peaks."
+          ]
+        ]
+      },
+      {
+        "frame": "For [observation], only [members] contributed to [estimate].",
+        "pairs": [
+          [
+            "对于第一行，只有未抽到它的树参与了袋外估计。",
+            "For the first row, only trees that omitted it contributed to the out-of-bag estimate."
+          ],
+          [
+            "对于周一，只有五个模型参与了均值计算。",
+            "For Monday, only five models contributed to the mean."
+          ],
+          [
+            "对于稀有类别，只有符合条件的成员参与了投票。",
+            "For the rare class, only eligible members contributed to the vote."
+          ]
+        ]
+      },
+      {
+        "frame": "Doubling [quantity] barely changed [outcome] once [condition].",
+        "pairs": [
+          [
+            "误差趋稳后，树数翻倍几乎没改变准确率。",
+            "Doubling the tree count barely changed accuracy once error stabilized."
+          ],
+          [
+            "样本高度重叠后，批次翻倍几乎没改变方差。",
+            "Doubling the batch count barely changed variance once samples overlapped heavily."
+          ],
+          [
+            "各成员意见一致后，投票数翻倍几乎没改变排序。",
+            "Doubling the number of votes barely changed the ranking once members agreed."
+          ]
+        ]
+      },
+      {
+        "frame": "Across repeated fits, [estimate] fluctuated less than [alternative].",
+        "pairs": [
+          [
+            "重复拟合时，集成均值比单树预测波动小。",
+            "Across repeated fits, the ensemble mean fluctuated less than a single tree's prediction."
+          ],
+          [
+            "重复拟合时，中位数比最大值波动小。",
+            "Across repeated fits, the median fluctuated less than the maximum."
+          ],
+          [
+            "重复拟合时，袋外得分比小样本得分波动小。",
+            "Across repeated fits, the out-of-bag score fluctuated less than the small-sample score."
+          ]
+        ]
+      },
+      {
+        "frame": "We isolated the effect of [factor] by keeping [control] fixed.",
+        "pairs": [
+          [
+            "我们固定树深以单独考察重采样的影响。",
+            "We isolated the effect of resampling by keeping tree depth fixed."
+          ],
+          [
+            "我们固定样本以单独考察投票规则的影响。",
+            "We isolated the effect of the voting rule by keeping the samples fixed."
+          ],
+          [
+            "我们固定测试日期以单独考察集成规模的影响。",
+            "We isolated the effect of ensemble size by keeping the test dates fixed."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "说明图中一次重跑的抽样单位和最终统计对象。",
+        "每棵树从 500 条中有放回抽 500 次，图中统计同一查询在 50 次拟合间的波动。"
+      ],
+      [
+        "解释为什么共享抽样组增加树数后仍能略微降低波动。",
+        "同组树共享记录索引，但切分选择仍随机，标准差从 10 降至 7.5 辆。"
+      ],
+      [
+        "以独立且同方差的树为参照，比较 9 棵树的预期和实测标准差。",
+        "理想参照为 10 除以 3 约 3.33 辆，独立抽样组实测 4 辆。"
+      ],
+      [
+        "将独立抽样组首末两行换成方差，计算降幅。",
+        "标准差 10 与 3 对应方差 100 与 9，下降 91%。"
+      ],
+      [
+        "比较从 9 棵增加到 36 棵在两组中的边际效果。",
+        "树数增至四倍，独立组少 1 辆，共享组少 0.5 辆。"
+      ],
+      [
+        "解释为何独立抽样的树在不同日期上也可能犯相似的错误。",
+        "两组都依赖同一批 500 条训练记录，独立抽样也可能遗漏相同节日规律。"
+      ],
+      [
+        "把 Shaw 的多样性判断改写成可检验的树间相关假说。",
+        "36 棵时两组相差 4.5 辆，下次须保留各树在共同查询上的预测和误差。"
+      ],
+      [
+        "结合 Ferris 的节日记录解释稳定性与准确度的区别。",
+        "波动图来自固定查询，另一天所有拟合至少低估 12 辆。"
+      ],
+      [
+        "为节日泛化提出一种不会混用训练和检验日期的设计。",
+        "原训练未覆盖其他节日，补录多次活动并按整次活动留出。"
+      ],
+      [
+        "讨论只有 50 组随机种子时应如何报告末两行的细小差异。",
+        "共享组 8 与 7.5 的差仅 0.5 辆，需报告重跑不确定性及种子配对方式。"
+      ]
+    ]
+  },
+  {
+    "unit": 9,
+    "title": "误差指标与训练查询耗时",
+    "brief": "A dispatch lab compares a tree with a nearest-neighbor model on 300 unseen delivery times. The chart reports median elapsed seconds over seven warm runs on one laptop. Each job fits the model once. Each query batch contains 300 requests. The last row times a complete job with ten batches and includes file handling. On the unseen set the tree has a mean absolute error of 2.2 minutes and a root mean squared error of 4.8. The neighbor model scores 2.5 and 3.6 minutes respectively. In a fictional report, Bea Linden (2023) favors the tree for routine dispatch. Ken Orlo (2024) worries about extreme delays during storms. The records contain no weather labels, and the timing log omits cold starts.",
+    "chart": {
+      "caption": "Median elapsed time in seconds for each operation",
+      "columns": [
+        "Operation",
+        "Tree",
+        "Neighbors"
+      ],
+      "rows": [
+        [
+          "Fit",
+          1.8,
+          0.2
+        ],
+        [
+          "One batch",
+          0.04,
+          0.32
+        ],
+        [
+          "Full job",
+          2.4,
+          3.6
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Model] took [duration] longer to [operation] than [alternative].",
+        "pairs": [
+          [
+            "树模型训练比线性模型多用两秒。",
+            "The tree took two seconds longer to train than the linear model."
+          ],
+          [
+            "近邻模型回答查询比树多用三毫秒。",
+            "The neighbor model took three milliseconds longer to answer a query than the tree."
+          ],
+          [
+            "集成模型加载比基线多用一分钟。",
+            "The ensemble took a minute longer to load than the baseline."
+          ]
+        ]
+      },
+      {
+        "frame": "[Model] ranked first on [metric] but last on [other metric].",
+        "pairs": [
+          [
+            "浅树按速度排第一，按准确率排最后。",
+            "The shallow tree ranked first on speed but last on accuracy."
+          ],
+          [
+            "集成模型按精度排第一，按内存效率排最后。",
+            "The ensemble ranked first on precision but last on memory efficiency."
+          ],
+          [
+            "局部模型按相关性排第一，按吞吐量排最后。",
+            "The local model ranked first on correlation but last on throughput."
+          ]
+        ]
+      },
+      {
+        "frame": "Our timing included [operation] but excluded [operation].",
+        "pairs": [
+          [
+            "计时包括模型拟合，未包括文件读取。",
+            "Our timing included model fitting but excluded file access."
+          ],
+          [
+            "计时包括批量预测，未包括绘图。",
+            "Our timing included batch prediction but excluded plotting."
+          ],
+          [
+            "计时包括索引构建，未包括下载。",
+            "Our timing included index construction but excluded downloads."
+          ]
+        ]
+      },
+      {
+        "frame": "[Metric] gives greater weight to [observations] than [alternative] does.",
+        "pairs": [
+          [
+            "均方误差比平均绝对误差更看重大偏差。",
+            "Mean squared error gives greater weight to large deviations than mean absolute error does."
+          ],
+          [
+            "加权损失比普通损失更看重近期观测。",
+            "The weighted loss gives greater weight to recent observations than the ordinary loss does."
+          ],
+          [
+            "均值比中位数更受极端耗时影响。",
+            "The mean gives greater weight to extreme runtimes than the median does."
+          ]
+        ]
+      },
+      {
+        "frame": "On the same [test condition], [model] produced [result] in [time].",
+        "pairs": [
+          [
+            "在同一批数据上，树在两秒内给出了全部预测。",
+            "On the same batch, the tree produced all predictions in two seconds."
+          ],
+          [
+            "在同一折上，集成模型在一分钟内生成了排名。",
+            "On the same fold, the ensemble produced a ranking in one minute."
+          ],
+          [
+            "在同一设备上，基线在十毫秒内给出了得分。",
+            "On the same device, the baseline produced a score in ten milliseconds."
+          ]
+        ]
+      },
+      {
+        "frame": "[Difference] amounted to [amount] per [unit].",
+        "pairs": [
+          [
+            "时间差为每次查询两毫秒。",
+            "The time difference amounted to two milliseconds per query."
+          ],
+          [
+            "内存差为每棵树一兆字节。",
+            "The memory gap amounted to one megabyte per tree."
+          ],
+          [
+            "额外工作量相当于每批再拟合三次。",
+            "The extra work amounted to three more fits per batch."
+          ]
+        ]
+      },
+      {
+        "frame": "We reported [summary] alongside [summary] to show [property].",
+        "pairs": [
+          [
+            "我们同时报告中位数和极差，以展示耗时波动。",
+            "We reported the median alongside the range to show runtime variation."
+          ],
+          [
+            "我们同时报告偏差和绝对误差，以展示方向。",
+            "We reported bias alongside absolute error to show direction."
+          ],
+          [
+            "我们同时报告吞吐量和延迟，以展示批处理效应。",
+            "We reported throughput alongside latency to show batching effects."
+          ]
+        ]
+      },
+      {
+        "frame": "[Model] saved [resource] at the expense of [quality].",
+        "pairs": [
+          [
+            "浅树节省了内存，却牺牲了准确率。",
+            "The shallow tree saved memory at the expense of accuracy."
+          ],
+          [
+            "批处理模型节省了处理器时间，却牺牲了响应速度。",
+            "The batch model saved CPU time at the expense of responsiveness."
+          ],
+          [
+            "紧凑模型节省了磁盘空间，却牺牲了数值精度。",
+            "The compact model saved disk space at the expense of numerical precision."
+          ]
+        ]
+      },
+      {
+        "frame": "The apparent advantage in [metric] vanished after we [control].",
+        "pairs": [
+          [
+            "去掉预热运行后，速度上的表面优势消失了。",
+            "The apparent advantage in speed vanished after we removed warm-up runs."
+          ],
+          [
+            "统一测试日期后，精度上的表面优势消失了。",
+            "The apparent advantage in precision vanished after we matched the test dates."
+          ],
+          [
+            "计入预处理后，训练耗时上的表面优势消失了。",
+            "The apparent advantage in training time vanished after we included preprocessing."
+          ]
+        ]
+      },
+      {
+        "frame": "Whether [model] meets [requirement] depends on [condition].",
+        "pairs": [
+          [
+            "树能否满足时限取决于批量大小。",
+            "Whether the tree meets the deadline depends on batch size."
+          ],
+          [
+            "集成模型能否满足内存限制取决于深度。",
+            "Whether the ensemble meets the memory limit depends on depth."
+          ],
+          [
+            "基线能否满足精度要求取决于误差指标。",
+            "Whether the baseline meets the accuracy requirement depends on the error metric."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "依据两种误差指标写一段排名说明，标出各自领先幅度。",
+        "树的平均绝对误差小 0.3 分钟，近邻的均方根误差小 1.2 分钟。"
+      ],
+      [
+        "用误差平方的性质解释 Orlo 为什么在意大偏差。",
+        "树的均方根误差为 4.8 分钟，大残差在平方和中占比更高。"
+      ],
+      [
+        "若每次只执行一批查询，估算两种方案的纯计算耗时。",
+        "忽略文件操作并用中位数近似，树为 1.84 秒，近邻为 0.52 秒。"
+      ],
+      [
+        "建立按查询批数变化的计时表达式，推导树何时开始占优。",
+        "拟合多用 1.6 秒，每批省 0.28 秒，至少 6 批才抵消。"
+      ],
+      [
+        "复核十批任务与分项时间之和的差异，列出解释限制。",
+        "按分项估算为 2.2 和 3.4 秒，均少 0.2 秒，中位数不可严格相加。"
+      ],
+      [
+        "比较 300 个不同样本和十批查询分别能支持什么证据。",
+        "前者用来评估误差，十批用于负载计时，未说明有 3,000 个独立标签。"
+      ],
+      [
+        "将 Linden 的日常调度主张限定到具体业务条件。",
+        "树的平均绝对误差为 2.2 分钟且十批总耗时 2.4 秒，低批量时另有取舍。"
+      ],
+      [
+        "针对风暴期假说提出能验证极端延迟表现的数据补充。",
+        "当前 300 条缺天气标签，应补记天气与高分位绝对误差。"
+      ],
+      [
+        "说明单台机器七次热运行无法覆盖的启动风险。",
+        "缺冷启动与机器间差异，需单独记录载入数据及首次查询时间。"
+      ],
+      [
+        "为限制总耗时 3 秒且只处理十批的实验写出条件化结论。",
+        "树中位数 2.4 秒在限内，近邻 3.6 秒超限，不能据中位数保证每次达标。"
+      ]
+    ]
+  },
+  {
+    "unit": 10,
+    "title": "数据形状与学习器的归纳偏置",
+    "brief": "A fictional calibration fair asks two models to predict the output of an optical meter. One fits a single plane to two inputs. The other partitions each input at axis-aligned thresholds and predicts a constant in each leaf. The chart compares mean absolute error on 150 held-out readings per panel. Each panel has 450 training readings. On glass the output changes smoothly with light and angle. On foil a shutter opens abruptly at a fixed angle. A third panel mixes both materials without a material label. Dana Vale (2023) attributes the ranking change to the shutter. Sol Ives (2025) reports that the foil readings also cluster near the switch. Neither fictional observer measured the sensor noise separately.",
+    "chart": {
+      "caption": "Mean absolute meter error in output units",
+      "columns": [
+        "Panel",
+        "Plane",
+        "Tree"
+      ],
+      "rows": [
+        [
+          "Glass",
+          0.8,
+          2.1
+        ],
+        [
+          "Foil",
+          3.6,
+          1.2
+        ],
+        [
+          "Mixed",
+          2.7,
+          2.4
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "By construction, [model] assumes that [assumption].",
+        "pairs": [
+          [
+            "按设计，该模型假设效应可加。",
+            "By construction, the model assumes that effects are additive."
+          ],
+          [
+            "按设计，平滑器假设相邻点的响应相似。",
+            "By construction, the smoother assumes that nearby points have similar responses."
+          ],
+          [
+            "按设计，基线假设均值不变。",
+            "By construction, the baseline assumes that the mean stays constant."
+          ]
+        ]
+      },
+      {
+        "frame": "[Relationship] is easier to represent with [structure] than with [alternative].",
+        "pairs": [
+          [
+            "突变用阶跃比用直线更容易表示。",
+            "A sudden jump is easier to represent with a step than with a straight line."
+          ],
+          [
+            "稳定斜率用直线比用短平台更容易表示。",
+            "A steady slope is easier to represent with a line than with short plateaus."
+          ],
+          [
+            "重复周期用正弦曲线比用单个阈值更容易表示。",
+            "A repeating cycle is easier to represent with a sine wave than with a single threshold."
+          ]
+        ]
+      },
+      {
+        "frame": "When the response depends on [factor], [model] tends to [behavior].",
+        "pairs": [
+          [
+            "响应取决于交互作用时，加性模型往往遗漏组合效应。",
+            "When the response depends on interactions, the additive model tends to miss joint effects."
+          ],
+          [
+            "响应取决于局部条件时，全局均值往往抹平差异。",
+            "When the response depends on local conditions, the global mean tends to mask differences."
+          ],
+          [
+            "响应取决于距离时，阶梯模型往往产生跳变。",
+            "When the response depends on distance, the step model tends to produce jumps."
+          ]
+        ]
+      },
+      {
+        "frame": "The assumption of [property] breaks down near [location].",
+        "pairs": [
+          [
+            "平滑性假设在阈值附近失效。",
+            "The assumption of smoothness breaks down near the threshold."
+          ],
+          [
+            "恒定方差假设在峰值附近失效。",
+            "The assumption of constant variance breaks down near the peak."
+          ],
+          [
+            "线性假设在饱和点附近失效。",
+            "The assumption of linearity breaks down near the saturation point."
+          ]
+        ]
+      },
+      {
+        "frame": "We introduced [change] while leaving [factor] unchanged.",
+        "pairs": [
+          [
+            "我们引入曲率，保持噪声分布不变。",
+            "We introduced curvature while leaving the noise distribution unchanged."
+          ],
+          [
+            "我们加入交互项，保持样本数量不变。",
+            "We introduced an interaction term while leaving the sample count unchanged."
+          ],
+          [
+            "我们加入无关列，保持响应不变。",
+            "We introduced an irrelevant column while leaving the responses unchanged."
+          ]
+        ]
+      },
+      {
+        "frame": "A learner biased toward [structure] may struggle with [case].",
+        "pairs": [
+          [
+            "偏好直线的学习器可能难以处理突变。",
+            "A learner biased toward straight lines may struggle with abrupt changes."
+          ],
+          [
+            "偏好局部平均的学习器可能难以处理样本稀少的边界区域。",
+            "A learner biased toward local averaging may struggle with poorly sampled boundary regions."
+          ],
+          [
+            "偏好短规则的学习器可能难以处理复杂交互。",
+            "A learner biased toward short rules may struggle with complex interactions."
+          ]
+        ]
+      },
+      {
+        "frame": "[Pattern] emerged only after we allowed [extension].",
+        "pairs": [
+          [
+            "允许斜率变化后才出现弯曲。",
+            "A bend emerged only after we allowed the slope to vary."
+          ],
+          [
+            "允许不同组使用不同均值后才出现分离。",
+            "A gap between groups emerged only after we allowed different groups to have different means."
+          ],
+          [
+            "允许两个输入交互后才出现鞍形。",
+            "A saddle shape emerged only after we allowed two inputs to interact."
+          ]
+        ]
+      },
+      {
+        "frame": "Under [condition], [model] systematically [error].",
+        "pairs": [
+          [
+            "高噪声下，复杂模型系统性地夸大了峰值。",
+            "Under high noise, the complex model systematically exaggerated peaks."
+          ],
+          [
+            "在加性约束下，拟合系统性地低估了联合效应。",
+            "Under an additive constraint, the fit systematically underestimated joint effects."
+          ],
+          [
+            "在稀疏抽样下，平滑器系统性地填平了低谷。",
+            "Under sparse sampling, the smoother systematically filled in valleys."
+          ]
+        ]
+      },
+      {
+        "frame": "A change in [factor] was enough to [effect].",
+        "pairs": [
+          [
+            "改变输入尺度就足以改变邻域。",
+            "A change in input scale was enough to change the neighborhood."
+          ],
+          [
+            "改变噪声水平就足以掩盖曲率。",
+            "A change in noise level was enough to obscure the curvature."
+          ],
+          [
+            "改变边界方向就足以颠倒排名。",
+            "A change in boundary orientation was enough to reverse the ranking."
+          ]
+        ]
+      },
+      {
+        "frame": "This example challenges the claim that [claim] whenever [condition].",
+        "pairs": [
+          [
+            "这个例子质疑了数据干净时简单模型总能胜出的说法。",
+            "This example challenges the claim that simple models win whenever the data are clean."
+          ],
+          [
+            "这个例子质疑了样本少时树总会失败的说法。",
+            "This example challenges the claim that trees fail whenever samples are small."
+          ],
+          [
+            "这个例子质疑了噪声低时增加输入一定有帮助的说法。",
+            "This example challenges the claim that extra inputs help whenever noise is low."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "从预测函数形状解释玻璃面板上两种模型的误差差异。",
+        "平面误差 0.8，树为 2.1，叶内常数对连续斜面会产生阶梯近似。"
+      ],
+      [
+        "根据快门机制说明为何单个角度阈值可能适合箔片。",
+        "开关随固定角度突变，轴对齐切分能将两侧分开，树少错 2.4。"
+      ],
+      [
+        "比较三组优势方向，指出最难凭差值作出结论的面板。",
+        "玻璃上平面领先 1.3，箔片上树领先 2.4，混合组仅差 0.3。"
+      ],
+      [
+        "为三个面板等量出现的场合写出总体误差比较。",
+        "每组 150 条，平面平均约 2.37，树为 1.9。"
+      ],
+      [
+        "讨论材料标签缺失如何限制两类模型在混合组的表现。",
+        "同样的光照和角度可能对应两种响应，混合组误差 2.7 与 2.4。"
+      ],
+      [
+        "用 Ives 的观察挑战“快门机制足以解释排名”的判断。",
+        "箔片样本也集中在切换点附近，训练与测试密度可能改变平均误差。"
+      ],
+      [
+        "提出能在相同角度分布下检验 Vale 假说的对照。",
+        "按距开关的角度匹配两种面板并保持每组训练 450、评价 150 的规模。"
+      ],
+      [
+        "预测若开关角度随光照变化，树的切分难度会有何变化。",
+        "现有开关为固定角度，倾斜边界可能需要多次轴对齐切分。"
+      ],
+      [
+        "写一段说明为何训练样本数量相同仍不足以排除噪声差异。",
+        "每组 450 条，未测传感器噪声，可在相同输入下做重复测量。"
+      ],
+      [
+        "给展览说明牌拟一段可被新证据推翻的结论。",
+        "限定为三种面板上的平均绝对误差，列明匹配密度后排序消失将削弱机制解释。"
+      ]
+    ]
+  },
+  {
+    "unit": 11,
+    "title": "模拟账本与逐笔佣金",
+    "brief": "A classroom simulator starts with 10,000 credits and no inventory. On Monday it buys 40 units at 50. On Tuesday it sells 15 at 54. On Wednesday it sells the remaining 25 at 52. Every order fills once, with a fixed commission of 6 credits in the fee run. Closing marks equal that day's fill price. The chart values cash plus inventory after each close. No interest or price impact applies. In a fictional ledger review, Tia Bloom (2024) says the first purchase barely changes account value. Uri North (2025) objects that available cash falls sharply. A clerk recalls two Tuesday order tickets, but the execution file shows one fill and one commission.",
+    "chart": {
+      "caption": "Closing account value in credits",
+      "columns": [
+        "Day",
+        "No fees",
+        "Fee of 6"
+      ],
+      "rows": [
+        [
+          "Monday",
+          10000,
+          9994
+        ],
+        [
+          "Tuesday",
+          10160,
+          10148
+        ],
+        [
+          "Wednesday",
+          10110,
+          10092
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "The simulator debited [amount] from [account] when [event].",
+        "pairs": [
+          [
+            "买单成交时，模拟器从现金账户扣了五十美元。",
+            "The simulator debited fifty dollars from the cash account when the buy order filled."
+          ],
+          [
+            "交易结算时，模拟器从余额中扣除了手续费。",
+            "The simulator debited the fee from the balance when the trade settled."
+          ],
+          [
+            "订单执行时，模拟器从储备中扣除了全款。",
+            "The simulator debited the full amount from the reserve when the order was executed."
+          ]
+        ]
+      },
+      {
+        "frame": "Each [event] incurred [fee] regardless of [factor].",
+        "pairs": [
+          [
+            "每次成交收取一美元，无论数量多少。",
+            "Each fill incurred a dollar in fees regardless of size."
+          ],
+          [
+            "每笔订单收取固定费用，无论方向如何。",
+            "Each order incurred a fixed charge regardless of direction."
+          ],
+          [
+            "每次转账都有最低收费，无论金额大小。",
+            "Each transfer incurred a minimum fee regardless of the amount."
+          ]
+        ]
+      },
+      {
+        "frame": "After deducting [cost], we credited [amount] to [account].",
+        "pairs": [
+          [
+            "扣除佣金后，我们把九十美元记入现金流水。",
+            "After deducting the commission, we credited ninety dollars to the cash ledger."
+          ],
+          [
+            "扣除两笔费用后，我们把一小笔盈余记入模拟账户。",
+            "After deducting both fees, we credited a small surplus to the simulated account."
+          ],
+          [
+            "扣除结算费用后，我们把八个单位的净收入记入储备账户。",
+            "After deducting settlement charges, we credited eight units of net proceeds to the reserve account."
+          ]
+        ]
+      },
+      {
+        "frame": "Only [quantity] of the [order] was filled before [event].",
+        "pairs": [
+          [
+            "收盘前这笔订单只有一半成交。",
+            "Only half of the order was filled before the close."
+          ],
+          [
+            "撤单前请求数量只有四分之一成交。",
+            "Only a quarter of the requested quantity was filled before cancellation."
+          ],
+          [
+            "暂停前卖单只有一小部分成交。",
+            "Only a small fraction of the sell order was filled before the halt."
+          ]
+        ]
+      },
+      {
+        "frame": "We carried [balance] forward to [date] because [reason].",
+        "pairs": [
+          [
+            "我们把持仓结转到周一，因为周末没有交易。",
+            "We carried the position forward to Monday because no trades occurred over the weekend."
+          ],
+          [
+            "我们把现金余额结转到下一天，因为订单过期了。",
+            "We carried the cash balance forward to the next day because the order expired."
+          ],
+          [
+            "我们把未平余额结转到月末，因为结算推迟了。",
+            "We carried the outstanding balance forward to month end because settlement was delayed."
+          ]
+        ]
+      },
+      {
+        "frame": "Before fees, a [type] order [effect] by [amount].",
+        "pairs": [
+          [
+            "计费前，买单使现金减少二十美元。",
+            "Before fees, a buy order reduced the cash balance by twenty dollars."
+          ],
+          [
+            "计费前，卖单使余额增加四十美元。",
+            "Before fees, a sell order increased the balance by forty dollars."
+          ],
+          [
+            "计费前，部分成交的订单使现金储备减少三美元。",
+            "Before fees, a partially filled order reduced the cash reserve by three dollars."
+          ]
+        ]
+      },
+      {
+        "frame": "The ledger showed [discrepancy] even though [evidence].",
+        "pairs": [
+          [
+            "尽管持股数量一致，账本却显示现金短缺。",
+            "The ledger showed a cash shortfall even though the share counts matched."
+          ],
+          [
+            "尽管只成交一次，账本却显示两笔费用。",
+            "The ledger showed two charges even though only one trade went through."
+          ],
+          [
+            "尽管收盘前已撤单，账本却显示有买入。",
+            "The ledger showed a purchase even though the order was canceled before the close."
+          ]
+        ]
+      },
+      {
+        "frame": "We traced [problem] to [cause] in [record].",
+        "pairs": [
+          [
+            "我们把短款追溯到现金流水里的重复扣款。",
+            "We traced the shortfall to a duplicate debit in the cash ledger."
+          ],
+          [
+            "我们把多余的股票追溯到订单文件里的重复行。",
+            "We traced the extra shares to a repeated row in the order file."
+          ],
+          [
+            "我们把差额追溯到成交回执里的舍入操作。",
+            "We traced the difference to rounding in the execution report."
+          ]
+        ]
+      },
+      {
+        "frame": "At the close, [account] held [quantity] worth [value].",
+        "pairs": [
+          [
+            "收盘时模拟账户持有价值六十美元的三股股票。",
+            "At the close, the simulated account held three shares worth sixty dollars."
+          ],
+          [
+            "收盘时基金持有价值两百美元的债券。",
+            "At the close, the fund held bonds worth two hundred dollars."
+          ],
+          [
+            "收盘时储备账户持有价值十美元的代币。",
+            "At the close, the reserve account held tokens worth ten dollars."
+          ]
+        ]
+      },
+      {
+        "frame": "Reconciling [record] with [source] revealed [finding].",
+        "pairs": [
+          [
+            "用回执核对订单日志后发现漏记了一笔成交。",
+            "Reconciling the order log with the receipts revealed a missing fill."
+          ],
+          [
+            "用对账单核对现金流水后发现记账延迟。",
+            "Reconciling the cash ledger with the statement revealed a posting delay."
+          ],
+          [
+            "用交易记录核对持仓后发现符号错误。",
+            "Reconciling holdings with trade records revealed a sign error."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "按含费规则重建周一收盘现金、持仓市值与账户总值。",
+        "现金 7,994，40 个单位按 50 计值 2,000，总额 9,994。"
+      ],
+      [
+        "解释 Bloom 和 North 为何能同时正确描述周一的变化。",
+        "现金少 2,006，总值只少 6，买入款转成持仓。"
+      ],
+      [
+        "跟踪周二卖出 15 个单位后的现金与剩余头寸。",
+        "卖出收入 810，扣费后现金为 8,798，剩余 25 个单位。"
+      ],
+      [
+        "验证图中周二的含费估值，解释为何剩余头寸也要重估。",
+        "剩余市值按 54 计算为 1,350，加现金得到 10,148。"
+      ],
+      [
+        "把周二到周三总值下降分解为价格变化和费用。",
+        "25 个单位各跌 2，持仓少 50，再付 6，共少 56。"
+      ],
+      [
+        "比较交易结束时的毛收益率和净收益率，注明本金。",
+        "本金 10,000，毛增 110 即 1.10%，净增 92 即 0.92%。"
+      ],
+      [
+        "用两列累计差额检查佣金是否在卖出时也扣除。",
+        "差额依次为 6、12、18，每笔买卖都记一次费用。"
+      ],
+      [
+        "讨论票据数量与执行文件冲突时如何核对收费次数。",
+        "周二回忆有两张票，文件只见一次成交和一笔费用，应对齐订单编号与收费规则。"
+      ],
+      [
+        "若周二改成两个独立且同价成交的收费订单，推算终值。",
+        "额外一笔费用 6，无价格冲击，周三含费终值降到 10,086。"
+      ],
+      [
+        "为账本写一段收盘检查规则，指出哪天最适合检验现金和总值相等。",
+        "周三剩余 25 个单位全部卖完，零持仓时现金与总值均为 10,092。"
+      ]
+    ]
+  },
+  {
+    "unit": 12,
+    "title": "移动均线偏离与动量分歧",
+    "brief": "A paper market posts six consecutive closing prices of 100, 104, 108, 110, 106, and 105 credits. A research club compares two percentage indicators. The first divides the current close by the mean of the latest three closes, including today, then subtracts one. The second divides today's close by the close three sessions earlier and subtracts one. The chart reports both as percentages rounded to two decimals. In a fictional commentary, Neil Penn (2024) interprets a negative moving average gap as evidence of a recent pullback. Dora Wells (2025) still sees positive momentum on day five. Members only receive closing prices after the market shuts. They have no record of prices within each session.",
+    "chart": {
+      "caption": "Gap above moving average and trailing momentum in percent",
+      "columns": [
+        "Session",
+        "Mean gap",
+        "Momentum"
+      ],
+      "rows": [
+        [
+          "Day 4",
+          2.48,
+          10
+        ],
+        [
+          "Day 5",
+          -1.85,
+          1.92
+        ],
+        [
+          "Day 6",
+          -1.87,
+          -2.78
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Indicator] turned positive [delay] after [event].",
+        "pairs": [
+          [
+            "价格触底两天后动量转正。",
+            "Momentum turned positive two days after prices bottomed out."
+          ],
+          [
+            "开盘一小时后变化率转正。",
+            "The rate of change turned positive an hour after the open."
+          ],
+          [
+            "反弹一周后两线之差转正。",
+            "The difference between the lines turned positive a week after the rebound."
+          ]
+        ]
+      },
+      {
+        "frame": "A shorter window makes [indicator] respond more quickly to [event].",
+        "pairs": [
+          [
+            "较短窗口使均线更快响应价格跳涨。",
+            "A shorter window makes the moving average respond more quickly to a price jump."
+          ],
+          [
+            "较短窗口使振荡器更快响应反转。",
+            "A shorter window makes the oscillator respond more quickly to a reversal."
+          ],
+          [
+            "较短窗口使趋势估计更快响应近期亏损。",
+            "A shorter window makes the trend estimate respond more quickly to recent losses."
+          ]
+        ]
+      },
+      {
+        "frame": "[Series] continued to climb while [indicator] [change].",
+        "pairs": [
+          [
+            "价格继续攀升，动量却减弱。",
+            "Prices continued to climb while momentum weakened."
+          ],
+          [
+            "指数继续攀升，快线却趋平。",
+            "The index continued to climb while the fast line flattened."
+          ],
+          [
+            "成交量继续攀升，振荡器却下行。",
+            "Volume continued to climb while the oscillator fell."
+          ]
+        ]
+      },
+      {
+        "frame": "We measured [quantity] relative to [reference].",
+        "pairs": [
+          [
+            "我们相对于五天前的水平衡量价格。",
+            "We measured price relative to its level five days earlier."
+          ],
+          [
+            "我们用上月日均成交量作参照衡量当天成交量。",
+            "We measured daily volume relative to last month's daily average."
+          ],
+          [
+            "我们用本周开盘点位作参照衡量指数。",
+            "We measured the index relative to its opening level for the week."
+          ]
+        ]
+      },
+      {
+        "frame": "The fast line stayed [position] for [duration] following [event].",
+        "pairs": [
+          [
+            "反转后快线连续三天位于慢线上方。",
+            "The fast line stayed above the slow line for three days following the reversal."
+          ],
+          [
+            "跳空后快线连续两小时低于零。",
+            "The fast line stayed below zero for two hours following the gap."
+          ],
+          [
+            "峰值过后快线连续一周接近基线。",
+            "The fast line stayed near the baseline for a week following the peak."
+          ]
+        ]
+      },
+      {
+        "frame": "Because [observation] dropped out of the window, [indicator] [effect].",
+        "pairs": [
+          [
+            "由于一个低点移出窗口，平均值上升。",
+            "Because a low value dropped out of the window, the average rose."
+          ],
+          [
+            "由于峰值移出窗口，动量变为正值。",
+            "Because the peak dropped out of the window, momentum turned positive."
+          ],
+          [
+            "由于早期的一次大跌移出窗口，振荡器反弹。",
+            "Because an early plunge dropped out of the window, the oscillator rebounded."
+          ]
+        ]
+      },
+      {
+        "frame": "[Indicator] peaked [interval] before [reference] did.",
+        "pairs": [
+          [
+            "动量比价格早三天见顶。",
+            "Momentum peaked three days before the price did."
+          ],
+          [
+            "快线比慢线早一个周期见顶。",
+            "The fast line peaked one period before the slow line did."
+          ],
+          [
+            "变化率比指数早一周见顶。",
+            "The rate of change peaked a week before the index did."
+          ]
+        ]
+      },
+      {
+        "frame": "We used [indicator] to distinguish [pattern] from [alternative].",
+        "pairs": [
+          [
+            "我们用斜率区分平稳趋势与平台。",
+            "We used the slope to distinguish a steady trend from a plateau."
+          ],
+          [
+            "我们用变化率区分加速和匀速增长。",
+            "We used the rate of change to distinguish acceleration from constant growth."
+          ],
+          [
+            "我们用动量区分短暂反弹与持续回升。",
+            "We used momentum to distinguish a brief bounce from a sustained recovery."
+          ]
+        ]
+      },
+      {
+        "frame": "The longer [state] persisted, the [effect].",
+        "pairs": [
+          [
+            "上涨持续越久，两条线相距越远。",
+            "The longer the rally persisted, the farther apart the lines moved."
+          ],
+          [
+            "横盘持续越久，信号越弱。",
+            "The longer sideways trading persisted, the weaker the signal became."
+          ],
+          [
+            "跌势持续越久，振荡器越接近下限。",
+            "The longer the decline persisted, the closer the oscillator came to its lower limit."
+          ]
+        ]
+      },
+      {
+        "frame": "[Event] coincided with [observation] on [date].",
+        "pairs": [
+          [
+            "周五均线交叉时成交量激增。",
+            "A crossover coincided with a surge in volume on Friday."
+          ],
+          [
+            "首日斜率变号时价格出现跳空。",
+            "A sign change in the slope coincided with a price gap on the first day."
+          ],
+          [
+            "周一动量背离与局部高点同时出现。",
+            "A momentum divergence coincided with a local high on Monday."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "解释为何两项指标第一次能同时出现是在第 4 天。",
+        "三项均值第 3 天已有，回看三个交易间隔还需第 1 天作第 4 天的基数。"
+      ],
+      [
+        "复算第 4 天两项指标并标出不同分母。",
+        "均值为 322 除以 3，110 对均值约高 2.48%，对 100 高 10%。"
+      ],
+      [
+        "用第 5 天的三个收盘价解释 Penn 所说的回落。",
+        "108、110、106 的均值为 108，106 比它低约 1.85%。"
+      ],
+      [
+        "替 Wells 说明第 5 天动量仍为正的证据。",
+        "三期前是第 2 天的 104，106 仍高出约 1.92%。"
+      ],
+      [
+        "比较两项指标首度转负的先后，并限定推断范围。",
+        "在图示三天，均线偏离先于动量一天转负，不能推出固定领先期。"
+      ],
+      [
+        "把第 6 天动量变负拆成当前价与回看基数的变化。",
+        "收盘从 106 降至 105，比较基数从 104 升至 108，动量约为负 2.78%。"
+      ],
+      [
+        "解释第 5 天到第 6 天均线偏离看似不变的原因。",
+        "均值从 108 降至 107，两天收盘都低 2 个单位，比例略有变化。"
+      ],
+      [
+        "评价把两项同向信号当作两份独立证据的做法。",
+        "两项均使用当日收盘价，第 4 天同时为正，第 6 天同时为负。"
+      ],
+      [
+        "给模拟执行者说明使用当日收盘信号时应选择什么时间戳。",
+        "完整收盘价在闭市后才收到，不能假设在已结束的同次收盘成交。"
+      ],
+      [
+        "说明还需要什么资料才能把一次指标分歧写成预测检验。",
+        "六个价格只产生三对信号，需另取后续价格、预设期限和可执行时点。"
+      ]
+    ]
+  },
+  {
+    "unit": 13,
+    "title": "波动带突破与误报分母",
+    "brief": "A mock exchange flags a close above the previous 20 sessions' mean plus either one or two standard deviations. Analysts score a flag as a continuation only if the close three sessions later exceeds the flagged close. The chart counts failed flags in three blocks of 100 eligible days each. The narrow rule issues 30, 40, and 50 flags. The wide rule issues 10, 16, and 20. Every wide flag also qualifies under the narrow rule. In fictional field notes, Ida Finn (2023) praises the wider band for reducing false alarms. Hal Dune (2025) worries about missed continuations. A technician saw several consecutive flags during one surge. No one counted continuations on unflagged days.",
+    "chart": {
+      "caption": "Failed continuation flags per 100 eligible days",
+      "columns": [
+        "Block",
+        "One deviation",
+        "Two deviations"
+      ],
+      "rows": [
+        [
+          "Quiet",
+          12,
+          5
+        ],
+        [
+          "Mixed",
+          18,
+          6
+        ],
+        [
+          "Turbulent",
+          25,
+          12
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "[Price] briefly moved outside [boundary] before [reversal].",
+        "pairs": [
+          [
+            "价格短暂突破上轨后回到中轨。",
+            "The price briefly moved outside the upper band before returning to the center line."
+          ],
+          [
+            "指数短暂越出通道后回落。",
+            "The index briefly moved outside the channel before falling back."
+          ],
+          [
+            "报价短暂越出区间后在区间内收盘。",
+            "The quote briefly moved outside the range before closing inside it."
+          ]
+        ]
+      },
+      {
+        "frame": "We classified [event] as a false alarm if [condition].",
+        "pairs": [
+          [
+            "若次日涨幅消失，我们就把突破归为误报。",
+            "We classified a breakout as a false alarm if the gain vanished the next day."
+          ],
+          [
+            "若没有后续下跌，我们就把警告归为误报。",
+            "We classified a warning as a false alarm if no decline followed."
+          ],
+          [
+            "若价格立即反转，我们就把越界归为误报。",
+            "We classified a crossing as a false alarm if prices reversed immediately."
+          ]
+        ]
+      },
+      {
+        "frame": "Wider bands led to fewer [events] during [period].",
+        "pairs": [
+          [
+            "通道加宽后，平静期的警报减少了。",
+            "Wider bands led to fewer alerts during quiet periods."
+          ],
+          [
+            "通道加宽后，反弹期间的越界减少了。",
+            "Wider bands led to fewer crossings during the rally."
+          ],
+          [
+            "通道加宽后，午间的误报减少了。",
+            "Wider bands led to fewer false alarms during the lunch hour."
+          ]
+        ]
+      },
+      {
+        "frame": "[Count] of the [events] were followed by [outcome].",
+        "pairs": [
+          [
+            "八次突破中有三次随后发生反转。",
+            "Three of the eight breakouts were followed by reversals."
+          ],
+          [
+            "一半警报后出现了价格跳空。",
+            "Half of the alerts were followed by price gaps."
+          ],
+          [
+            "所有触及下轨的事件之后都出现了反弹。",
+            "All of the touches of the lower band were followed by rebounds."
+          ]
+        ]
+      },
+      {
+        "frame": "The bands contracted as [measure] fell below [threshold].",
+        "pairs": [
+          [
+            "当滚动标准差降至两点以下时，通道收窄了。",
+            "The bands contracted as the rolling standard deviation fell below two points."
+          ],
+          [
+            "当局部波动率低于月均值时，通道收窄了。",
+            "The bands contracted as local volatility fell below its monthly average."
+          ],
+          [
+            "当价格离散程度降至历史中位数以下时，通道收窄了。",
+            "The bands contracted as price dispersion fell below its historical median."
+          ]
+        ]
+      },
+      {
+        "frame": "Requiring [confirmation] filtered out [noise] but delayed [response].",
+        "pairs": [
+          [
+            "要求两次收盘确认过滤掉了尖峰，却推迟了警报。",
+            "Requiring two closing observations filtered out isolated spikes but delayed the alert."
+          ],
+          [
+            "要求成交量确认过滤掉了弱信号，却推迟了识别。",
+            "Requiring volume confirmation filtered out weak signals but delayed detection."
+          ],
+          [
+            "要求再次突破过滤掉了短暂跳动，却推迟了响应。",
+            "Requiring a second breakout filtered out brief jumps but delayed the response."
+          ]
+        ]
+      },
+      {
+        "frame": "A touch of [boundary] need not imply [outcome].",
+        "pairs": [
+          [
+            "触及上轨不一定意味着即将下跌。",
+            "A touch of the upper band need not imply an imminent decline."
+          ],
+          [
+            "触及下轨不一定意味着会反弹。",
+            "A touch of the lower band need not imply a rebound."
+          ],
+          [
+            "触及中轨不一定意味着趋势已结束。",
+            "A touch of the center line need not imply the end of a trend."
+          ]
+        ]
+      },
+      {
+        "frame": "We counted [events] separately whenever [condition].",
+        "pairs": [
+          [
+            "每次价格回到带内后，我们就把后续突破单独计数。",
+            "We counted successive breakouts separately whenever prices returned inside the bands."
+          ],
+          [
+            "每当方向改变，我们就把警报单独计数。",
+            "We counted alerts separately whenever the direction changed."
+          ],
+          [
+            "每当进入新的交易时段，我们就把触轨事件单独计数。",
+            "We counted band touches separately whenever a new session began."
+          ]
+        ]
+      },
+      {
+        "frame": "The false alarm rate rose from [initial] to [final] as [change].",
+        "pairs": [
+          [
+            "随着阈值降低，误报率从一成升至两成。",
+            "The false alarm rate rose from ten percent to twenty percent as the threshold fell."
+          ],
+          [
+            "随着窗口缩短，误报率从四分之一升至三分之一。",
+            "The false alarm rate rose from one quarter to one third as the window shortened."
+          ],
+          [
+            "随着噪声增加，误报率从零升至百分之五。",
+            "The false alarm rate rose from zero to five percent as noise increased."
+          ]
+        ]
+      },
+      {
+        "frame": "Even with [filter], [event] still triggered [response].",
+        "pairs": [
+          [
+            "即使有成交量过滤，短暂反弹仍触发了警报。",
+            "Even with a volume filter, a brief bounce still triggered an alert."
+          ],
+          [
+            "即使通道较宽，跳空仍触发了警告。",
+            "Even with wide bands, a gap still triggered a warning."
+          ],
+          [
+            "即使有确认规则，持续尖峰仍触发了误报。",
+            "Even with a confirmation rule, a prolonged spike still triggered a false alarm."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "明确何种事件被标为误报，并区分两种时间窗口。",
+        "用前 20 个交易日估计上界，三日后收盘未高于触发价即为失败。"
+      ],
+      [
+        "解释平静期误报数与已触发信号中的失败比例为何给出不同排序。",
+        "窄带 12 除以 30 为 40%，宽带 5 除以 10 为 50%，宽带总数更少。"
+      ],
+      [
+        "计算混合期两条规则中成功延续的次数和比例。",
+        "窄带 22 次即 55%，宽带 10 次即 62.5%。"
+      ],
+      [
+        "比较剧烈波动期按日与按信号的误报指标。",
+        "每百日为 25 和 12，按信号为 50% 与 60%。"
+      ],
+      [
+        "汇总三个区间，核对 Finn 关于误报减少的说法适用哪个口径。",
+        "总误报 55 对 23，按信号却约为 45.83% 与 50%。"
+      ],
+      [
+        "利用宽带信号嵌套关系回应 Dune 对遗漏延续的担忧。",
+        "窄带有 65 次成功，宽带 23 次，收窄候选集合会排除 42 次成功。"
+      ],
+      [
+        "指出为何无法根据现有记录计算所有延续事件的召回率。",
+        "未触发日期未计延续，缺少全体实际延续数。"
+      ],
+      [
+        "结合连续触发记录解释三日评价期重叠的影响。",
+        "同一轮上涨可产生多个共享未来日期的标签，按日独立性不足。"
+      ],
+      [
+        "设计一次只保留每轮首次触发的敏感性检验。",
+        "先定义三日冷却期，分别重算两条规则的触发数、失败数和成功覆盖。"
+      ],
+      [
+        "为在意人工审核量的团队写出选择波动带宽度时应报告的代价。",
+        "宽带把 120 次候选降到 46 次，节省 74 次审核，同时少覆盖 42 次成功。"
+      ]
+    ]
+  },
+  {
+    "unit": 14,
+    "title": "事后最优界与可执行比较",
+    "brief": "A teaching archive contains exactly twelve permitted schedules for each of three independent price tapes. Every schedule starts with 1,000 credits, ends with no position, and obeys the same inventory cap. A reviewer reads the entire tape and picks the schedule with the largest final balance. A second reviewer locks one schedule before seeing each tape. The chart shows net gains under the same fee schedule. On tape Elm the best schedule before fees earns 98 credits but pays 24. Another earns 90 and pays 10. In a fictional essay, Alba Rowe (2024) calls the retrospective score a ceiling. Kit Lowe (2025) questions its relevance to a live decision. An intern mentions an unlisted schedule with extra inventory, but its record is incomplete.",
+    "chart": {
+      "caption": "Net gain in credits relative to a 1,000 credit start",
+      "columns": [
+        "Tape",
+        "Best in hindsight",
+        "Locked in advance"
+      ],
+      "rows": [
+        [
+          "Ash",
+          60,
+          34
+        ],
+        [
+          "Birch",
+          30,
+          -8
+        ],
+        [
+          "Elm",
+          80,
+          50
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "The hindsight bound assumes access to [information] before [decision].",
+        "pairs": [
+          [
+            "事后上界假定下单前就知道了未来价格。",
+            "The hindsight bound assumes access to future prices before order submission."
+          ],
+          [
+            "事后上界假定选择路径前就知道了全部成本。",
+            "The hindsight bound assumes access to all costs before route selection."
+          ],
+          [
+            "事后上界假定开盘前就知道了收盘价。",
+            "The hindsight bound assumes access to closing prices before the open."
+          ]
+        ]
+      },
+      {
+        "frame": "No feasible [object] in [scenario] exceeded [bound].",
+        "pairs": [
+          [
+            "模拟中没有可行路径超过事后上界。",
+            "No feasible path in the simulation exceeded the hindsight bound."
+          ],
+          [
+            "受限试验中没有可行配置超过这个上限。",
+            "No feasible allocation in the constrained trial exceeded this ceiling."
+          ],
+          [
+            "样本中没有可行的交易序列超过全知参照。",
+            "No feasible trade sequence in the sample exceeded the oracle benchmark."
+          ]
+        ]
+      },
+      {
+        "frame": "To make [comparison] meaningful, both [objects] must share [constraint].",
+        "pairs": [
+          [
+            "为了直接比较期末余额，两种策略的起始资金必须一致。",
+            "To make a direct comparison of ending balances meaningful, both strategies must share the same starting capital."
+          ],
+          [
+            "为使差距有意义，两条路径的持仓上限必须一致。",
+            "To make the gap meaningful, both paths must share the same position limit."
+          ],
+          [
+            "为使排名有意义，两次模拟必须采用同一结算规则。",
+            "To make the ranking meaningful, both simulations must share the same settlement rule."
+          ]
+        ]
+      },
+      {
+        "frame": "[Result] would be attainable only with [assumption].",
+        "pairs": [
+          [
+            "只有提前获知价格路径才可能达到这一终值。",
+            "This terminal value would be attainable only with advance knowledge of the price path."
+          ],
+          [
+            "只有允许无限次调整才可能达到该上限。",
+            "The ceiling would be attainable only with unlimited adjustments."
+          ],
+          [
+            "只有零费用时才可能实现报告中的收益。",
+            "The reported return would be attainable only with zero fees."
+          ]
+        ]
+      },
+      {
+        "frame": "The distance to [reference] measures [quantity] under [conditions].",
+        "pairs": [
+          [
+            "与全知参照的距离衡量固定成本下的收益缺口。",
+            "The distance to the oracle measures the return shortfall under fixed costs."
+          ],
+          [
+            "与上界的距离衡量当前限制下的改进空间。",
+            "The distance to the bound measures room for improvement under current limits."
+          ],
+          [
+            "与最优值的距离衡量给定规则下的价值损失。",
+            "The distance to the optimum measures value lost under the stated rules."
+          ]
+        ]
+      },
+      {
+        "frame": "Allowing [action] expanded [set] without guaranteeing [benefit].",
+        "pairs": [
+          [
+            "允许卖空扩大了操作集合，却无法保证利润增加。",
+            "Allowing short sales expanded the action set without guaranteeing higher profits."
+          ],
+          [
+            "允许结转扩大了可行路径集合，却无法保证上界提高。",
+            "Allowing carryover expanded the set of feasible paths without guaranteeing a higher bound."
+          ],
+          [
+            "允许借款扩大了选择范围，却无法保证损失减少。",
+            "Allowing borrowing expanded the range of choices without guaranteeing smaller losses."
+          ]
+        ]
+      },
+      {
+        "frame": "We valued [position] at [price] without assuming [event].",
+        "pairs": [
+          [
+            "我们用最后报价给剩余持仓估值，没有假设再次成交。",
+            "We valued the remaining holdings at the last quote without assuming another fill."
+          ],
+          [
+            "我们用收盘价给未平头寸估值，没有假设免费平仓。",
+            "We valued the open position at the closing price without assuming free liquidation."
+          ],
+          [
+            "我们用挂牌价给库存估值，没有假设立即售出。",
+            "We valued inventory at the listed price without assuming an immediate sale."
+          ]
+        ]
+      },
+      {
+        "frame": "The comparison becomes invalid if [reference] can [action] while [other] cannot.",
+        "pairs": [
+          [
+            "若参照可以借款而基线不能，比较就失效。",
+            "The comparison becomes invalid if the reference can borrow while the baseline cannot."
+          ],
+          [
+            "若全知模型可以跳过费用而学习器不能，比较就失效。",
+            "The comparison becomes invalid if the oracle can skip fees while the learner cannot."
+          ],
+          [
+            "若一条路径可以结转持仓而另一条不能，比较就失效。",
+            "The comparison becomes invalid if one path can carry holdings forward while the other cannot."
+          ]
+        ]
+      },
+      {
+        "frame": "Knowing [information] in advance removes [uncertainty] but leaves [constraint] in place.",
+        "pairs": [
+          [
+            "提前知道价格消除了方向不确定性，持仓上限仍在。",
+            "Knowing prices in advance removes directional uncertainty but leaves the position cap in place."
+          ],
+          [
+            "提前知道费用消除了成本不确定性，预算仍在。",
+            "Knowing fees in advance removes cost uncertainty but leaves the budget in place."
+          ],
+          [
+            "提前知道需求消除了预测误差，容量限制仍在。",
+            "Knowing demand in advance removes forecast error but leaves the capacity limit in place."
+          ]
+        ]
+      },
+      {
+        "frame": "We interpret [result] as a ceiling on [metric] for [scope].",
+        "pairs": [
+          [
+            "我们把最高终值理解为这条路径上财富的上限。",
+            "We interpret the highest terminal value as a ceiling on wealth for this path."
+          ],
+          [
+            "我们把全知得分理解为该样本中奖励的上限。",
+            "We interpret the oracle score as a ceiling on reward for this sample."
+          ],
+          [
+            "我们把无费用结果理解为这套规则下净收益的上限。",
+            "We interpret the fee-free result as a ceiling on net returns for these rules."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "给事后最优值写一个带范围限定的定义。",
+        "只在每条价格路径的 12 个许可方案中按扣费终值取最大，持仓上限相同。"
+      ],
+      [
+        "计算三条路径的事后差额，并指出差额最大处。",
+        "分别为 26、38 和 30 个单位，Birch 的差额最大。"
+      ],
+      [
+        "解释为何最高事后收益和最大事后差额不出现在同一条路径。",
+        "Elm 事后最高为 80，Birch 预先锁定方案亏 8，使差额达到 38。"
+      ],
+      [
+        "根据 Elm 的两份费用记录判断按毛收益排序的风险。",
+        "98 扣 24 剩 74，90 扣 10 剩 80，净排序与毛排序相反。"
+      ],
+      [
+        "将 Birch 的两项结果换算为账户终值和相对本金的收益。",
+        "终值为 1,030 与 992，对应 3% 和负 0.8%。"
+      ],
+      [
+        "讨论实习生所说的遗漏方案能否直接推翻 Rowe 的上界。",
+        "未列方案增加持仓，需先核对许可集合及上限，记录也不完整。"
+      ],
+      [
+        "为 Lowe 解释为何提前锁定与看完整条路径后选择构成信息差。",
+        "两者同用 12 个候选和同一费用，只有回看者掌握后续价格。"
+      ],
+      [
+        "若报告要给三条路径等权平均差额，说明如何处理独立起始资金。",
+        "差额合计 94，平均约 31.33 个单位，每次独立从 1,000 开始，不能连乘。"
+      ],
+      [
+        "给发现预先方案超过图中上界的审核者列出排查顺序。",
+        "核查是否属于同一 12 项、费用一致、末仓为零及比较同一条路径。"
+      ],
+      [
+        "写一段说明怎样在未来保留一个真正可实施的对照。",
+        "先封存方案编号和锁定时间，路径结束才计算事后上界与差额。"
+      ]
+    ]
+  },
+  {
+    "unit": 15,
+    "title": "强化学习中的探索与冻结评估",
+    "brief": "A warehouse robot chooses among four actions in each state. During training it draws uniformly from all four with probability epsilon and otherwise selects the unique highest-valued action. One learner holds epsilon at 0.20. The other starts at 0.60 and reaches 0.04 by episode 300. The chart shows mean reward on 40 common evaluation routes at each checkpoint. Evaluation freezes the value table and disables exploration. During the last 50 training episodes the constant learner averages 35 points and the decaying learner 49. In fictional logs, Ora Glen (2024) credits early exploration for discovering a shortcut. Niko Reed (2025) reports that only three evaluation routes pass its entrance. No route-level rewards or repeat seeds were saved.",
+    "chart": {
+      "caption": "Mean reward per frozen evaluation route in points",
+      "columns": [
+        "Training episodes",
+        "Constant epsilon",
+        "Decaying epsilon"
+      ],
+      "rows": [
+        [
+          "50",
+          28,
+          20
+        ],
+        [
+          "150",
+          42,
+          46
+        ],
+        [
+          "300",
+          51,
+          54
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "In state [state], the agent chose [action] with probability [probability].",
+        "pairs": [
+          [
+            "在状态零，智能体以一半的概率选择等待。",
+            "In state zero, the agent chose to wait with probability one half."
+          ],
+          [
+            "在状态三，智能体以四分之一的概率选择左转。",
+            "In state three, the agent chose to turn left with probability one quarter."
+          ],
+          [
+            "在状态五，智能体以一成的概率选择尝试未经探索的路径。",
+            "In state five, the agent chose to try an unexplored route with probability ten percent."
+          ]
+        ]
+      },
+      {
+        "frame": "The agent received [reward] for [action] and [reward] for [action].",
+        "pairs": [
+          [
+            "智能体到达出口得五分，碰墙扣一分。",
+            "The agent received five points for reaching the exit and a one-point penalty for hitting a wall."
+          ],
+          [
+            "智能体等待得零分，送达包裹得两分。",
+            "The agent received zero points for waiting and two points for delivering a parcel."
+          ],
+          [
+            "智能体绕路受罚，提前完成得奖励。",
+            "The agent received a penalty for taking a detour and a bonus for finishing early."
+          ]
+        ]
+      },
+      {
+        "frame": "As [factor] declined, the agent spent more time [behavior].",
+        "pairs": [
+          [
+            "探索减少后，智能体花更多时间沿熟悉路线行进。",
+            "As exploration declined, the agent spent more time following familiar routes."
+          ],
+          [
+            "剩余电量降低后，智能体花更多时间停留在出口附近。",
+            "As the battery level declined, the agent spent more time staying near the exit."
+          ],
+          [
+            "奖励的不确定性降低后，智能体花更多时间重复回报高的动作。",
+            "As reward uncertainty declined, the agent spent more time repeating rewarding actions."
+          ]
+        ]
+      },
+      {
+        "frame": "[Action] yielded a smaller immediate reward but a larger [return].",
+        "pairs": [
+          [
+            "绕路的即时奖励较低，折扣回报却更高。",
+            "Taking the detour yielded a smaller immediate reward but a larger discounted return."
+          ],
+          [
+            "等待的即时奖励较低，最终奖金却更多。",
+            "Waiting yielded a smaller immediate reward but a larger final bonus."
+          ],
+          [
+            "充电的即时奖励较低，长期收益却更高。",
+            "Recharging yielded a smaller immediate reward but a larger long-term payoff."
+          ]
+        ]
+      },
+      {
+        "frame": "The estimated value of [action] rose after [experience].",
+        "pairs": [
+          [
+            "成功送达后，右转的估计价值上升了。",
+            "The estimated value of turning right rose after a successful delivery."
+          ],
+          [
+            "发现捷径后，探索的估计价值上升了。",
+            "The estimated value of exploring rose after the discovery of a shortcut."
+          ],
+          [
+            "延迟奖励到账后，等待的估计价值上升了。",
+            "The estimated value of waiting rose after the delayed reward arrived."
+          ]
+        ]
+      },
+      {
+        "frame": "We disabled [mechanism] during evaluation to measure [property].",
+        "pairs": [
+          [
+            "评估时我们关闭探索以测量贪心策略的表现。",
+            "We disabled exploration during evaluation to measure greedy policy performance."
+          ],
+          [
+            "评估时我们关闭学习以测量已学策略的稳定性。",
+            "We disabled learning during evaluation to measure the stability of the learned policy."
+          ],
+          [
+            "评估时我们关闭奖励加成以测量原始回报。",
+            "We disabled reward bonuses during evaluation to measure raw returns."
+          ]
+        ]
+      },
+      {
+        "frame": "A high [parameter] places more emphasis on [information].",
+        "pairs": [
+          [
+            "较高的学习率使新证据占更大权重。",
+            "A high learning rate places more emphasis on new evidence."
+          ],
+          [
+            "较高的折扣因子使未来奖励占更大权重。",
+            "A high discount factor places more emphasis on future rewards."
+          ],
+          [
+            "较高的探索奖励使陌生状态更受重视。",
+            "A high exploration bonus places more emphasis on unfamiliar states."
+          ]
+        ]
+      },
+      {
+        "frame": "The [episode] terminated as soon as [condition].",
+        "pairs": [
+          [
+            "智能体一到出口，测试回合就结束了。",
+            "The test episode terminated as soon as the agent reached the exit."
+          ],
+          [
+            "电量一耗尽，模拟就结束了。",
+            "The simulation terminated as soon as the battery ran out."
+          ],
+          [
+            "最后一个包裹一送达，配送回合就结束了。",
+            "The delivery episode terminated as soon as the last parcel arrived."
+          ]
+        ]
+      },
+      {
+        "frame": "[State] remained unvisited despite [effort], leaving [quantity] uncertain.",
+        "pairs": [
+          [
+            "尽管反复试验，角落仍未被访问，其价值仍不确定。",
+            "The corner remained unvisited despite repeated trials, leaving its value uncertain."
+          ],
+          [
+            "尽管增加了探索，远端房间仍未被访问，路线成本仍不确定。",
+            "The far room remained unvisited despite extra exploration, leaving the route cost uncertain."
+          ],
+          [
+            "尽管延长了训练，故障状态仍未被访问，惩罚值仍不确定。",
+            "The failure state remained unvisited despite longer training, leaving the penalty uncertain."
+          ]
+        ]
+      },
+      {
+        "frame": "We separated [effect] from [effect] by replaying [experience].",
+        "pairs": [
+          [
+            "我们回放相同轨迹，区分了学习效应和运气。",
+            "We separated learning from luck by replaying the same trajectories."
+          ],
+          [
+            "我们回放固定转移，区分了更新噪声和环境变化。",
+            "We separated update noise from environmental changes by replaying fixed transitions."
+          ],
+          [
+            "我们回放早期回合，区分了奖励延迟和动作延迟。",
+            "We separated reward delay from action delay by replaying early episodes."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "说明固定探索率为何不等于实际选到非贪心动作的概率。",
+        "随机分支也有四分之一选到最优动作，0.20 乘四分之三为 0.15。"
+      ],
+      [
+        "比较衰减组起始与末期选择最高估值动作的概率。",
+        "起始为 0.55，末期为 0.97，前提是最优动作唯一。"
+      ],
+      [
+        "根据三次冻结评估描述领先者如何变化。",
+        "固定组先领先 8 分，衰减组随后领先 4 分和 3 分。"
+      ],
+      [
+        "用末期两种奖励口径解释为何训练差距不能照搬到评估期。",
+        "最后 50 回合训练相差 14 分，冻结评估仅差 3 分，动作规则和路线可能不同。"
+      ],
+      [
+        "比较两个训练阶段内各组的分数增量，避免把阶段长度忽略掉。",
+        "前一段分别增 14、26，后一段增 9、8，间隔为 100 与 150 回合。"
+      ],
+      [
+        "解释冻结价值表和关闭探索分别消除了什么变化。",
+        "40 条共同评估路线中既不更新价值也不进入随机动作分支。"
+      ],
+      [
+        "把 Glen 的发现捷径说法改写成可以由路线日志验证的预测。",
+        "若捷径主导优势，经过入口的三条路线应贡献较大的配对奖励差。"
+      ],
+      [
+        "用 Reed 提供的路线比例检验捷径单独解释末期差距需要多大收益。",
+        "平均差 3 分乘 40 得 120 分，若其余相同，三条路线平均需多 40 分。"
+      ],
+      [
+        "评估没有复跑种子对早期探索因果解释的影响。",
+        "不能核实独立复跑次数和种子配对。固定环境后，使用多组种子配对重跑，评估结果的稳定性。"
+      ],
+      [
+        "提出一个能区分初始探索率和末期探索率作用的实验。",
+        "将 0.60 与 0.20 的起点、0.04 与 0.20 的终点交叉，统一评估规模。"
+      ]
+    ]
+  },
+  {
+    "unit": 16,
+    "title": "手工规则的基准与持仓时间",
+    "brief": "A paper trading club freezes a rule before a 60-session replay. It holds one basket when both a trend flag and a volume flag are positive. Otherwise it holds cash. Flags arrive after closing and orders fill at the next open. A passive benchmark buys the same basket at the first open and holds it. Both accounts start with 10,000 credits, pay identical fees per order, and receive no cash interest. The chart shows account values after fees at three closes, scaled to 100 at inception. The rule holds the basket for 12, 5, and 16 sessions in successive 20-session blocks. In fictional columns, Nell Snow (2024) credits the rule with avoiding a slide. Jon Wren (2025) attributes the difference to time in cash. Daily positions are missing.",
+    "chart": {
+      "caption": "Net account levels in index points with initial value 100",
+      "columns": [
+        "Close",
+        "Manual rule",
+        "Passive basket"
+      ],
+      "rows": [
+        [
+          "Session 20",
+          103,
+          106
+        ],
+        [
+          "Session 40",
+          102,
+          96
+        ],
+        [
+          "Session 60",
+          108,
+          110
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "The manual rule triggered [action] only after [event].",
+        "pairs": [
+          [
+            "手工规则只在连续两次确认后才触发入场。",
+            "The manual rule triggered entry only after two consecutive confirmations."
+          ],
+          [
+            "手工规则只在冷却期结束后才触发换向。",
+            "The manual rule triggered a reversal only after the cooldown expired."
+          ],
+          [
+            "手工规则只在风险警告后才触发离场。",
+            "The manual rule triggered an exit only after a risk warning."
+          ]
+        ]
+      },
+      {
+        "frame": "When [signals] disagreed, [rule] took precedence over [rule].",
+        "pairs": [
+          [
+            "两条信号冲突时，离场规则优先于入场规则。",
+            "When the two signals disagreed, the exit rule took precedence over the entry rule."
+          ],
+          [
+            "指标不一致时，风险上限优先于趋势规则。",
+            "When indicators disagreed, the risk limit took precedence over the trend rule."
+          ],
+          [
+            "不同窗口结果冲突时，长期规则优先于短期规则。",
+            "When signals from different windows disagreed, the long-term rule took precedence over the short-term rule."
+          ]
+        ]
+      },
+      {
+        "frame": "A neutral signal left [account] [state] until [event].",
+        "pairs": [
+          [
+            "中性信号使账户保持空仓，直到出现突破。",
+            "A neutral signal left the account flat until a breakout occurred."
+          ],
+          [
+            "中性信号使组合保持原状，直到次日。",
+            "A neutral signal left the portfolio unchanged until the next day."
+          ],
+          [
+            "中性信号使模拟账户继续持有多头，直到收盘。",
+            "A neutral signal left the simulated account long until the close."
+          ]
+        ]
+      },
+      {
+        "frame": "We translated [signal] into [order] based on [state].",
+        "pairs": [
+          [
+            "我们根据当前持仓把离场信号转成卖单。",
+            "We translated the exit signal into a sell order based on current holdings."
+          ],
+          [
+            "我们根据剩余现金把入场信号转成小额订单。",
+            "We translated the entry signal into a small order based on remaining cash."
+          ],
+          [
+            "我们根据未平头寸把反转信号转成两笔订单。",
+            "We translated the reversal signal into two orders based on the open position."
+          ]
+        ]
+      },
+      {
+        "frame": "[Strategy] spent [duration] in cash compared with [duration] for [reference].",
+        "pairs": [
+          [
+            "规则策略空仓六天，基准空仓一天。",
+            "The rule-based strategy spent six days in cash compared with one day for the benchmark."
+          ],
+          [
+            "保守模型空仓两周，对照账户空仓三天。",
+            "The conservative model spent two weeks in cash compared with three days for the control account."
+          ],
+          [
+            "模拟组合空仓半个月，被动组合没有空仓。",
+            "The simulated portfolio spent half the month in cash compared with no time for the passive portfolio."
+          ]
+        ]
+      },
+      {
+        "frame": "The benchmark held [asset] continuously through [event].",
+        "pairs": [
+          [
+            "基准在下跌期间一直持有该股票。",
+            "The benchmark held the stock continuously through the decline."
+          ],
+          [
+            "基准在反弹期间一直持有同一篮子资产。",
+            "The benchmark held the same basket continuously through the rebound."
+          ],
+          [
+            "基准在暂停交易期间一直持有原有份额。",
+            "The benchmark held its original shares continuously through the trading halt."
+          ]
+        ]
+      },
+      {
+        "frame": "[Action] prevented [problem] on days when [condition].",
+        "pairs": [
+          [
+            "信号持续时，检查持仓避免了重复下单。",
+            "Checking holdings prevented duplicate orders on days when the signal persisted."
+          ],
+          [
+            "价格来回波动时，等待避免了频繁换向。",
+            "Waiting prevented frequent reversals on days when prices oscillated."
+          ],
+          [
+            "两个指标都触发时，设置优先级避免了冲突。",
+            "Assigning priorities prevented conflicts on days when both indicators fired."
+          ]
+        ]
+      },
+      {
+        "frame": "We marked [events] on [chart] to show when [change].",
+        "pairs": [
+          [
+            "我们在价格图上标记入场点，说明敞口何时开始。",
+            "We marked entries on the price chart to show when exposure began."
+          ],
+          [
+            "我们在净值图上标记离场点，说明账户何时转为现金。",
+            "We marked exits on the equity chart to show when the account moved to cash."
+          ],
+          [
+            "我们在时间轴上标记换向点，说明方向何时变化。",
+            "We marked reversals on the timeline to show when direction changed."
+          ]
+        ]
+      },
+      {
+        "frame": "[Strategy] missed [move] because it was still [state].",
+        "pairs": [
+          [
+            "手工策略错过了反弹，因为它还在等待确认。",
+            "The manual strategy missed the rebound because it was still waiting for confirmation."
+          ],
+          [
+            "规则策略错过了涨势，因为它仍在冷却期。",
+            "The rule-based strategy missed the rally because it was still in its cooldown period."
+          ],
+          [
+            "基线错过了早盘上涨，因为它仍为空仓。",
+            "The baseline missed the early gain because it was still in cash."
+          ]
+        ]
+      },
+      {
+        "frame": "The difference in [metric] partly reflects how long [position] was [state].",
+        "pairs": [
+          [
+            "收益差异部分反映了账户持有现金的时长。",
+            "The difference in returns partly reflects how long the account was in cash."
+          ],
+          [
+            "成本差异部分反映了空头头寸的持有时长。",
+            "The difference in cost partly reflects how long the short position was open."
+          ],
+          [
+            "风险差异部分反映了组合满仓的时长。",
+            "The difference in risk partly reflects how long the portfolio was fully invested."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "把手工规则写成包含两个条件和执行时点的可复述描述。",
+        "趋势和成交量标记均为正才持有，闭市后信号在下一开盘执行。"
+      ],
+      [
+        "说明被动基准的建仓和费用口径，指出哪些条件仍不同。",
+        "首个开盘买入同一篮子，每单费率相同，交易次数和持仓时间可能不同。"
+      ],
+      [
+        "给出第一段和最后一段结束时双方的累计表现差距。",
+        "第 20 期手工落后 3 点，最终落后 2 点，对应终值差 200。"
+      ],
+      [
+        "按各自期初值计算中间区间收益，评价回避跌势的说法。",
+        "手工约跌 0.97%，基准约跌 9.43%，均以第 20 期为基数。"
+      ],
+      [
+        "解释为何第 40 期领先六点仍会以落后收尾。",
+        "末段手工从 102 到 108 加 6 点，基准从 96 到 110 加 14 点。"
+      ],
+      [
+        "核算全期持仓率和第二段的持仓率，联系 Wren 的解释。",
+        "三段共 33 期持仓，占 55%，中段仅 5 期即 25%。"
+      ],
+      [
+        "设计保持每段持仓期数相同的随机对照来检验择时。",
+        "分段固定 12、5、16 期，按相同成交延迟与费用重放，并考虑换手差异。"
+      ],
+      [
+        "回应 Snow 对跌势的解读，说明三次收盘观测无法证明什么。",
+        "中段总跌幅较小，但缺每日仓位与净值，无法判断是否避开最差单日。"
+      ],
+      [
+        "解释为什么仅凭同一费率和终值不能推算规则的毛收益。",
+        "两账户每单费用一致，缺具体成交单数和费用金额。"
+      ],
+      [
+        "为想知道何时规则有用的读者提出下一轮比较指标。",
+        "区分中段下跌与末段反弹，记录每日暴露、换手和相对表现。"
+      ]
+    ]
+  },
+  {
+    "unit": 17,
+    "title": "特征消融与调参的选择偏差",
+    "brief": "A student lab predicts five-session direction in a synthetic market. Its base learner uses trailing momentum and volatility. The extended learner adds a volume surprise measured against the prior month. The chart gives balanced accuracy on three consecutive validation blocks after tuning tree depth. The metric weights recall on rises and declines equally. In the last block the extended model detects 72 of 90 rises and 12 of 30 declines. In a fictional notebook, Evie Crane (2024) praises the extra feature. Leo Brook (2025) counts four depth settings for the base model and twenty depth and window combinations for the extension. The team chose settings using all three blocks. A final period remains unseen. The log omits any gap between training labels and validation dates.",
+    "chart": {
+      "caption": "Balanced accuracy on validation blocks in percent",
+      "columns": [
+        "Block",
+        "Base signals",
+        "With volume"
+      ],
+      "rows": [
+        [
+          "First",
+          56,
+          62
+        ],
+        [
+          "Second",
+          58,
+          59
+        ],
+        [
+          "Third",
+          57,
+          60
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We encoded [observation] as [class] whenever [condition].",
+        "pairs": [
+          [
+            "只要变动的绝对值低于阈值，我们就把该样本编码为中性。",
+            "We encoded the observation as neutral whenever the absolute change fell below the threshold."
+          ],
+          [
+            "只要需求超过容量，我们就把当天编码为高负载。",
+            "We encoded the day as a high-load day whenever demand exceeded capacity."
+          ],
+          [
+            "只要价格不变，我们就把该区间编码为持平。",
+            "We encoded the interval as flat whenever prices stayed constant."
+          ]
+        ]
+      },
+      {
+        "frame": "[Feature] was computed from [data] ending at [cutoff].",
+        "pairs": [
+          [
+            "波动率用截至昨日收盘的收益计算。",
+            "Volatility was computed from returns ending at yesterday's close."
+          ],
+          [
+            "斜率用截至午间的报价计算。",
+            "The slope was computed from quotes ending at noon."
+          ],
+          [
+            "平均成交量用截至周五的数据计算。",
+            "Average volume was computed from data ending at the Friday close."
+          ]
+        ]
+      },
+      {
+        "frame": "We excluded [feature] on the basis of [evidence].",
+        "pairs": [
+          [
+            "根据发布时间，我们排除了修订值。",
+            "We excluded the revision on the basis of its release time."
+          ],
+          [
+            "根据与成交量的高度相关性，我们排除了成交笔数。",
+            "We excluded trade count on the basis of its high correlation with volume."
+          ],
+          [
+            "根据历史记录不全的证据，我们排除了新指标。",
+            "We excluded the new indicator on the basis of its incomplete history."
+          ]
+        ]
+      },
+      {
+        "frame": "Raising [threshold] shifted more [observations] into [class].",
+        "pairs": [
+          [
+            "提高阈值使更多天被归入中性类。",
+            "Raising the cutoff shifted more days into the neutral class."
+          ],
+          [
+            "提高最低成交量要求使更多样本被归入低活跃组。",
+            "Raising the volume floor shifted more samples into the low-activity group."
+          ],
+          [
+            "提高置信度要求使更多预测被归入未决组。",
+            "Raising the confidence requirement shifted more predictions into the undecided group."
+          ]
+        ]
+      },
+      {
+        "frame": "For each [candidate], we recorded [metric] across [splits].",
+        "pairs": [
+          [
+            "对于每个特征子集，我们记录了各折的准确率。",
+            "For each feature subset, we recorded accuracy across folds."
+          ],
+          [
+            "对于每种树深，我们记录了各验证窗口的损失。",
+            "For each tree depth, we recorded loss across validation windows."
+          ],
+          [
+            "对于每个阈值，我们记录了各月的类别比例。",
+            "For each threshold, we recorded class proportions across months."
+          ]
+        ]
+      },
+      {
+        "frame": "The search covered [range] for [parameter] and [range] for [parameter].",
+        "pairs": [
+          [
+            "搜索覆盖三种深度和五种叶节点大小。",
+            "The search covered three values for depth and five for leaf size."
+          ],
+          [
+            "搜索覆盖两种窗口长度和四个阈值。",
+            "The search covered two settings for window length and four for the threshold."
+          ],
+          [
+            "搜索覆盖六种集成规模和三种抽样比例。",
+            "The search covered six values for ensemble size and three for the sampling fraction."
+          ]
+        ]
+      },
+      {
+        "frame": "[Candidate] survived the first round of tuning because [evidence].",
+        "pairs": [
+          [
+            "小模型通过了首轮调参筛选，因为各折表现稳定。",
+            "The small model survived the first round of tuning because it was stable across folds."
+          ],
+          [
+            "短窗口通过了首轮调参筛选，因为能保留更多样本。",
+            "The short window survived the first round of tuning because it retained more observations."
+          ],
+          [
+            "精简特征集通过了首轮调参筛选，因为损失最低。",
+            "The reduced feature set survived the first round of tuning because it had the lowest loss."
+          ]
+        ]
+      },
+      {
+        "frame": "Leaving out [feature] caused [metric] to [change].",
+        "pairs": [
+          [
+            "去掉动量使准确率下降。",
+            "Leaving out momentum caused accuracy to fall."
+          ],
+          [
+            "去掉成交量使训练时间缩短。",
+            "Leaving out volume caused training time to decrease."
+          ],
+          [
+            "去掉价格比使各折得分趋于一致。",
+            "Leaving out the price ratio caused fold scores to converge."
+          ]
+        ]
+      },
+      {
+        "frame": "We broke [tie] in favor of [choice] to [reason].",
+        "pairs": [
+          [
+            "验证得分相同时，我们选择浅树以减少内存使用。",
+            "We broke a tie in validation scores in favor of the shallower tree to reduce memory use."
+          ],
+          [
+            "准确率相同时，我们选择更少的输入以简化解释。",
+            "We broke an accuracy tie in favor of fewer inputs to simplify interpretation."
+          ],
+          [
+            "成本相同时，我们选择长窗口以减少噪声。",
+            "We broke a tie on cost in favor of the longer window to reduce noise."
+          ]
+        ]
+      },
+      {
+        "frame": "Once [selection] was complete, we applied [object] unchanged to [data].",
+        "pairs": [
+          [
+            "调参完成后，我们把同一转换直接应用于新数据。",
+            "Once tuning was complete, we applied the transformation unchanged to new data."
+          ],
+          [
+            "特征选择完成后，我们把同一列清单直接应用于测试表。",
+            "Once feature selection was complete, we applied the column list unchanged to the test table."
+          ],
+          [
+            "校准完成后，我们把同一阈值直接应用于后续样本。",
+            "Once calibration was complete, we applied the threshold unchanged to later samples."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "根据末段分类计数核对新增特征模型的平衡准确率。",
+        "上涨召回率 72 除以 90 为 80%，下跌为 12 除以 30 即 40%，均值 60%。"
+      ],
+      [
+        "计算末段普通准确率，并解释它高于图中数值的原因。",
+        "84 除以 120 为 70%，上涨样本占四分之三且召回率更高。"
+      ],
+      [
+        "比较新增特征在三段验证期中的优势，判断是否稳步扩大。",
+        "差距为 6、1、3 个百分点，并非持续扩大。"
+      ],
+      [
+        "按三个区间同权汇总平衡准确率，标明加权对象。",
+        "基线为 57%，扩展约 60.33%，差约 3.33 个百分点，每段同权。"
+      ],
+      [
+        "结合 Brook 的记录解释为何现有差距不能直接归功于成交量。",
+        "扩展尝试 20 种组合，基线仅 4 种，选优机会不等。"
+      ],
+      [
+        "提出能单独评估成交量特征的配对消融设计。",
+        "冻结相同树深、窗口规则、日期与种子，只切换成交量特征，另报等预算调参结果。"
+      ],
+      [
+        "以五期方向标签为例说明切分边界需要查哪些时间戳。",
+        "训练末行标签可能延伸到验证段，需核对每行目标终点和拟合时刻。"
+      ],
+      [
+        "解释如何构造成交量异常指标以避免引入未来月份。",
+        "以此前一个月作参照，记录当期成交量的实际可见时刻，不能用完整未来月份。"
+      ],
+      [
+        "把 Crane 的评价改写为适用于验证阶段的有限结论。",
+        "三段扩展组均较高，但已用于选择参数，末段下跌召回仅 40%。"
+      ],
+      [
+        "为最后未见期间写一份开封前的记录要求。",
+        "锁定特征、窗口、树深、标签边界与平衡准确率定义，再一次性评价。"
+      ]
+    ]
+  },
+  {
+    "unit": 18,
+    "title": "样本内优势与样本外漂移",
+    "brief": "A lab trains a trading rule on 240 simulated sessions and selects its threshold on the next 80. It then freezes the rule for an untouched block of 80 sessions. The chart compares net returns with a passive index. Each period begins with fresh capital and the same fee schedule. Sessions with wide spreads account for 10% of the fitting period and 35% of the untouched period. In a fictional review, Kim Roan (2024) suspects the rule learned noise. Matt Saye (2025) points to a change in trading conditions. After seeing the final result, an assistant tries six new thresholds on that block and reports a 5% return. The team has no independent fourth block or daily trade log.",
+    "chart": {
+      "caption": "Net return over each separate period in percent",
+      "columns": [
+        "Period",
+        "Learned rule",
+        "Passive index"
+      ],
+      "rows": [
+        [
+          "Fit",
+          18,
+          10
+        ],
+        [
+          "Selection",
+          6,
+          4
+        ],
+        [
+          "Untouched replay",
+          1,
+          3
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "We trained [model] through [cutoff] and evaluated it on [period].",
+        "pairs": [
+          [
+            "我们用截至三月的数据训练树，在四月评估它。",
+            "We trained the tree through March and evaluated it on April data."
+          ],
+          [
+            "我们用截至周五的数据训练分类器，在下一周评估它。",
+            "We trained the classifier through Friday and evaluated it on data from the following week."
+          ],
+          [
+            "我们用截至年末的数据训练模型，在次年首季评估它。",
+            "We trained the model through year end and evaluated it on data from the first quarter of the next year."
+          ]
+        ]
+      },
+      {
+        "frame": "The lead that [model] held in [period] disappeared in [period].",
+        "pairs": [
+          [
+            "学习器在训练期的领先优势在测试期消失了。",
+            "The lead that the learner held in training disappeared in testing."
+          ],
+          [
+            "基线春季的领先优势在夏季消失了。",
+            "The lead that the baseline held in spring disappeared in summer."
+          ],
+          [
+            "树在平静月份的领先优势在动荡月份消失了。",
+            "The lead that the tree held in quiet months disappeared in volatile months."
+          ]
+        ]
+      },
+      {
+        "frame": "Out of sample, [metric] fell by [amount] relative to [reference].",
+        "pairs": [
+          [
+            "样本外准确率比训练期下降五个百分点。",
+            "Out of sample, accuracy fell by five percentage points relative to the training period."
+          ],
+          [
+            "样本外收益比验证期下降一半。",
+            "Out of sample, returns fell by half relative to the validation period."
+          ],
+          [
+            "样本外交易次数比原估计减少十次。",
+            "Out of sample, the trade count fell by ten relative to the original estimate."
+          ]
+        ]
+      },
+      {
+        "frame": "The two periods differ in both [factor] and [factor].",
+        "pairs": [
+          [
+            "两个时期的波动率和方向均不同。",
+            "The two periods differ in both volatility and direction."
+          ],
+          [
+            "两个时期的长度和缺失率均不同。",
+            "The two periods differ in both length and the rate of missing observations."
+          ],
+          [
+            "两个时期的行业构成和交易成本均不同。",
+            "The two periods differ in both sector composition and trading costs."
+          ]
+        ]
+      },
+      {
+        "frame": "[Observation] is consistent with [cause], although [alternative] could also explain it.",
+        "pairs": [
+          [
+            "样本外损失增加符合过拟合的表现，噪声增多也可能解释这一现象。",
+            "Higher test loss is consistent with overfitting, although greater noise could also explain it."
+          ],
+          [
+            "准确率下滑符合漂移的表现，类别失衡也可能解释这一现象。",
+            "The drop in accuracy is consistent with drift, although class imbalance could also explain it."
+          ],
+          [
+            "排名变化符合环境切换的表现，抽样波动也可能解释这一现象。",
+            "The change in rank is consistent with a regime shift, although sampling variation could also explain it."
+          ]
+        ]
+      },
+      {
+        "frame": "At each [step], we moved [boundary] forward by [interval].",
+        "pairs": [
+          [
+            "每一折我们都把训练终点向前推一个月。",
+            "At each fold, we moved the training endpoint forward by one month."
+          ],
+          [
+            "每轮我们都把测试窗口向前推一周。",
+            "At each round, we moved the test window forward by a week."
+          ],
+          [
+            "每次更新我们都把样本起点向前推一天。",
+            "At each update, we moved the sample start forward by one day."
+          ]
+        ]
+      },
+      {
+        "frame": "[Result] held in [subset] of the [windows] we examined.",
+        "pairs": [
+          [
+            "在所考察的六个窗口中，有四个窗口仍保持优势。",
+            "The advantage held in four of the six windows we examined."
+          ],
+          [
+            "在所考察的年份中，一半依然呈现这种季节性规律。",
+            "The seasonal pattern held in half of the years we examined."
+          ],
+          [
+            "在所考察的子时期中，除一个以外排名都保持不变。",
+            "The ranking held in all but one of the subperiods we examined."
+          ]
+        ]
+      },
+      {
+        "frame": "We kept [data] out of [process] until [event].",
+        "pairs": [
+          [
+            "我们把最后一个月排除在分析之外，直到规则确定。",
+            "We kept the last month out of the analysis until the rules were set."
+          ],
+          [
+            "我们把五月数据排除在评估之外，直到拟合完成。",
+            "We kept May data out of evaluation until fitting ended."
+          ],
+          [
+            "我们把新报价排除在比较之外，直到清洗完成。",
+            "We kept new quotes out of the comparison until cleaning was complete."
+          ]
+        ]
+      },
+      {
+        "frame": "A single [window] provides little evidence about [property].",
+        "pairs": [
+          [
+            "单个测试季度几乎无法说明长期稳定性。",
+            "A single test quarter provides little evidence about long-term stability."
+          ],
+          [
+            "一个上涨月份几乎无法说明下跌时的表现。",
+            "A single month of gains provides little evidence about performance during declines."
+          ],
+          [
+            "一段平静期几乎无法说明极端风险。",
+            "A single quiet period provides little evidence about extreme risk."
+          ]
+        ]
+      },
+      {
+        "frame": "We would need [evidence] to distinguish [cause] from [alternative].",
+        "pairs": [
+          [
+            "我们需要更多独立窗口才能区分漂移与偶然波动。",
+            "We would need more independent windows to distinguish drift from chance variation."
+          ],
+          [
+            "我们需要分组误差才能区分类别变化与模型失效。",
+            "We would need errors by group to distinguish changes in class composition from model failure."
+          ],
+          [
+            "我们需要费用记录才能区分成本上涨与预测变差。",
+            "We would need fee records to distinguish higher costs from weaker forecasts."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "按时间顺序定义三个区间分别能回答的问题。",
+        "240 期拟合、80 期选阈值、最后 80 期作冻结规则的首次评价。"
+      ],
+      [
+        "计算各段相对被动指数的收益差，区分正收益与跑赢。",
+        "依次为正 8、正 2、负 2 个百分点，末段规则仍有正 1% 收益。"
+      ],
+      [
+        "只比较长度相同的两段，描述规则与基准各自变化。",
+        "选择期到末段，规则少 5 个百分点，基准少 1 个百分点，相对差缩小 4 个百分点。"
+      ],
+      [
+        "解释为何不能用拟合期 18% 和末期 1% 的差额直接量化年化退化。",
+        "前者覆盖 240 期，后者 80 期，且每段重置本金，需统一期限。"
+      ],
+      [
+        "将宽价差占比换成交易期数，说明为什么只看数量会掩盖环境变化。",
+        "拟合期 24 次，末期 28 次，比例则由 10% 升至 35%。"
+      ],
+      [
+        "对照 Roan 和 Saye，写出能区分过拟合与环境变化的一种观察。",
+        "固定模型后按价差分层比较跨期差异，需补齐每日交易日志。"
+      ],
+      [
+        "评价助理后来报告的 5% 能否替代原始末期结果。",
+        "看到 1% 后又试六个阈值，5% 属再次选择，原冻结结果应保留。"
+      ],
+      [
+        "说明后续试验是否会改变首次封存记录的证据身份。",
+        "若首轮参数和时间戳可核验，首次 1% 仍可报告，后续 5% 需另设验证段。"
+      ],
+      [
+        "设计保持时间方向的滚动验证，避免把新观察用于过去的选择。",
+        "每轮只用较早样本拟合和选阈值，在更晚的 80 期评价，记录各轮版本。"
+      ],
+      [
+        "给读者写一段为何不能从一个末段推断永久失效的说明。",
+        "末段仅 80 期，宽价差期占 35%，缺少其他独立时期复现。"
+      ]
+    ]
+  },
+  {
+    "unit": 19,
+    "title": "市场冲击成本与策略适应",
+    "brief": "A simulator charges an adverse price adjustment on every buy and sell. One basis point costs 0.0001 times the absolute value traded at reference prices. A fixed replay uses identical orders worth 600,000 credits in total at each rate. A second learner retrains for each rate. Its corresponding traded amounts are 600,000, 350,000, and 150,000 credits. The chart gives final gains after commissions and impact on the same price path. In a fictional memo, Nia Burke (2024) attributes the learner's resilience to less trading. Tom Pike (2025) notes that retraining also changes entry dates. All positions close by the last session. The simulator applies the same rate regardless of order size, and the team recorded one training seed.",
+    "chart": {
+      "caption": "Final gain after costs in credits",
+      "columns": [
+        "Impact per side",
+        "Fixed replay",
+        "Retrained"
+      ],
+      "rows": [
+        [
+          "0 bp",
+          1800,
+          1800
+        ],
+        [
+          "10 bp",
+          1200,
+          1350
+        ],
+        [
+          "30 bp",
+          0,
+          450
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "For each additional [increment] of impact, [metric] [change].",
+        "pairs": [
+          [
+            "冲击每增加一个基点，净收益就下降两个基点。",
+            "For each additional basis point of impact, net return fell by two basis points."
+          ],
+          [
+            "冲击每增加一个百分点，模拟成本就增加五美元。",
+            "For each additional percentage point of impact, simulated costs rose by five dollars."
+          ],
+          [
+            "冲击每增加半个百分点，换手率就下降一成。",
+            "For each additional half percentage point of impact, turnover dropped by ten percent."
+          ]
+        ]
+      },
+      {
+        "frame": "We varied [parameter] from [low] to [high] in steps of [step] to [purpose].",
+        "pairs": [
+          [
+            "为定位盈亏平衡点，我们以一个基点为步长，把冲击从零调到五个基点。",
+            "We varied impact from zero to five basis points in steps of one basis point to locate the break-even point."
+          ],
+          [
+            "为检验小额交易的敏感性，我们以两美元为步长，把费用从一美元调到九美元。",
+            "We varied the fee from one dollar to nine dollars in steps of two dollars to test the sensitivity of small trades."
+          ],
+          [
+            "为找出冲击成本何时开始加速上升，我们以十股为步长，把订单量从十股调到五十股。",
+            "We varied order size from ten shares to fifty shares in steps of ten shares to identify when impact costs began to accelerate."
+          ]
+        ]
+      },
+      {
+        "frame": "Holding [control] fixed lets us isolate [effect] on [metric].",
+        "pairs": [
+          [
+            "固定订单使我们能单独考察冲击对净值的影响。",
+            "Holding orders fixed lets us isolate the effect of impact on account value."
+          ],
+          [
+            "固定种子使我们能单独考察调参对换手的影响。",
+            "Holding the seed fixed lets us isolate the effect of tuning on turnover."
+          ],
+          [
+            "固定费用使我们能单独考察频率对成本的影响。",
+            "Holding fees fixed lets us isolate the effect of frequency on costs."
+          ]
+        ]
+      },
+      {
+        "frame": "[Strategy] broke even at [cost] and lost money above [level].",
+        "pairs": [
+          [
+            "高换手策略在四个基点时盈亏平衡，超过该水平就亏损。",
+            "The high-turnover strategy broke even at four basis points and lost money above that level."
+          ],
+          [
+            "模拟账户在每笔两美元时盈亏平衡，超过两美元就亏损。",
+            "The simulated account broke even at two dollars per trade and lost money above two dollars."
+          ],
+          [
+            "固定策略在零冲击时盈亏平衡，冲击高于零就亏损。",
+            "The fixed policy broke even at zero impact and lost money above zero."
+          ]
+        ]
+      },
+      {
+        "frame": "The response was steepest between [settings], where [change].",
+        "pairs": [
+          [
+            "前两档之间的响应最陡，净值在那里下降了五美元。",
+            "The response was steepest between the first two settings, where net value fell by five dollars."
+          ],
+          [
+            "两到三基点之间的响应最陡，交易次数在那里减半。",
+            "The response was steepest between two and three basis points, where the trade count halved."
+          ],
+          [
+            "最后两档之间的响应最陡，排名在那里反转。",
+            "The response was steepest between the last two settings, where the ranking reversed."
+          ]
+        ]
+      },
+      {
+        "frame": "Retraining at [setting] changed [behavior] as well as [result].",
+        "pairs": [
+          [
+            "在高冲击下重新训练改变了下单时点和净收益。",
+            "Retraining at high impact changed order timing as well as net returns."
+          ],
+          [
+            "在零费用下重新训练改变了交易频率和风险。",
+            "Retraining at zero cost changed trading frequency as well as risk."
+          ],
+          [
+            "在中间档重新训练改变了持仓期限和亏损。",
+            "Retraining at the middle setting changed holding periods as well as losses."
+          ]
+        ]
+      },
+      {
+        "frame": "[Metric] declined initially, then [change] once [event].",
+        "pairs": [
+          [
+            "换手率先下降，订单规模调整后又回升。",
+            "Turnover declined initially, then rebounded once order sizes changed."
+          ],
+          [
+            "收益先下降，策略停止交易后趋稳。",
+            "Returns declined initially, then stabilized once the strategy stopped trading."
+          ],
+          [
+            "交易次数先下降，模型重新训练后翻倍。",
+            "The trade count declined initially, then doubled once the model was retrained."
+          ]
+        ]
+      },
+      {
+        "frame": "The same [cost] had a larger effect on [strategy] because [cause].",
+        "pairs": [
+          [
+            "相同冲击对快策略的影响更大，因为它的成交额更高。",
+            "The same impact had a larger effect on the fast strategy because its total traded value was higher."
+          ],
+          [
+            "相同佣金对小账户的影响更大，因为其本金较少。",
+            "The same commission had a larger effect on the small account because it had less capital."
+          ],
+          [
+            "相同价差对主动规则的影响更大，因为它换向更频繁。",
+            "The same spread had a larger effect on the active rule because it reversed direction more often."
+          ]
+        ]
+      },
+      {
+        "frame": "We expressed [change] in [units] per [increment].",
+        "pairs": [
+          [
+            "我们用冲击每提高一个基点时损失的美元数来表示利润降幅。",
+            "We expressed the decline in profit in dollars per basis point of impact."
+          ],
+          [
+            "我们用每笔订单的股数来表示成交量变化。",
+            "We expressed the volume change in shares per order."
+          ],
+          [
+            "我们用费用每增加一美元时变化的百分点数来表示换手率降幅。",
+            "We expressed the turnover decline in percentage points per dollar of extra fees."
+          ]
+        ]
+      },
+      {
+        "frame": "Without [control], we cannot tell how much of [change] came from [cause].",
+        "pairs": [
+          [
+            "没有固定订单对照，我们无法判断亏损有多少来自直接成本。",
+            "Without a fixed-order control, we cannot tell how much of the loss came from direct costs."
+          ],
+          [
+            "没有配对运行，我们无法判断差距有多少来自随机性。",
+            "Without paired runs, we cannot tell how much of the gap came from randomness."
+          ],
+          [
+            "没有成交记录，我们无法判断降幅有多少来自订单减少。",
+            "Without execution records, we cannot tell how much of the decline came from fewer orders."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "用本实验的定义解释 10 个基点如何换算为交易冲击金额。",
+        "10 个基点为 0.001，固定方案总交易额 600,000，冲击为 600。"
+      ],
+      [
+        "说明为何买卖都要计费但不能把给定总交易额再乘二。",
+        "总额已合并每次买入和卖出的绝对金额，重复加倍会把 10 个基点成本误算为 1,200。"
+      ],
+      [
+        "从固定订单的三行结果推导每增加一个基点的净收益变化。",
+        "每基点少 60，0 到 10 少 600，10 到 30 再少 1,200。"
+      ],
+      [
+        "求固定方案的冲击盈亏平衡点并交代适用条件。",
+        "佣金后冲击前增益 1,800，除以每基点 60 得 30 个基点，须订单不变。"
+      ],
+      [
+        "还原重训组在 10 和 30 个基点下扣冲击前的收益。",
+        "冲击分别为 350 和 450，加回后得 1,700 与 900，仍含佣金影响。"
+      ],
+      [
+        "把 10 个基点下重训组多出的净收益拆为两部分。",
+        "少付冲击 250，扣冲击前少赚 100，净多 150。"
+      ],
+      [
+        "核对 30 个基点下交易额下降比例和最终收益差。",
+        "交易额少 450,000 即 75%，重训组终值增益多 450。"
+      ],
+      [
+        "综合 Burke 和 Pike 的解释，指出把差距全算作节省费用的漏洞。",
+        "30 个基点下冲击少 1,350，但净优势只有 450，入场日期和佣金都可能变化。"
+      ],
+      [
+        "设计一种分离模型重训与报价冲击的交叉回放。",
+        "冻结三套重训订单，分别用 0、10、30 个基点重算，每套都保存成交日期与总额。"
+      ],
+      [
+        "写一段说明单一种子和线性冲击模型如何限制解释。",
+        "只有一条价格路径与一个训练种子，费率不随订单大小改变，不能据此预测其他成交环境。"
+      ]
+    ]
+  },
+  {
+    "unit": 20,
+    "title": "因子暴露归因与分析师简报",
+    "brief": "A fictional research desk reviews a simulated portfolio against a benchmark over three separate months. The chart pairs active return, defined as portfolio return minus benchmark return, with the contribution predicted by a two-factor model. The analyst multiplies beginning-of-month active exposures by each factor return and adds the products. In March the portfolio gains 2.6% and the benchmark gains 1.4%. The active market exposure is 0.30 and the active value exposure is -0.20. The factors return 4% and 1% respectively. Rae Lind (2024) credits March's excess return to selection. In a second fictional reading, Finn Cole (2025) notes that holdings changed halfway through March. No daily exposures, trading costs, or uncertainty estimates accompany the monthly file.",
+    "chart": {
+      "caption": "Monthly active return and modeled contribution in percentage points",
+      "columns": [
+        "Month",
+        "Active return",
+        "Factor contribution"
+      ],
+      "rows": [
+        [
+          "January",
+          0.8,
+          1.1
+        ],
+        [
+          "February",
+          -0.4,
+          -0.7
+        ],
+        [
+          "March",
+          1.2,
+          1
+        ]
+      ]
+    },
+    "patterns": [
+      {
+        "frame": "Of the [amount] in active return, [share] came from [source].",
+        "pairs": [
+          [
+            "主动收益为三个百分点，其中两个百分点来自行业配置。",
+            "Of the three percentage points in active return, two came from sector allocation."
+          ],
+          [
+            "主动收益为十个基点，其中一半来自汇率变化。",
+            "Of the ten basis points in active return, half came from currency movements."
+          ],
+          [
+            "主动收益为一个百分点，其中四分之一来自选股。",
+            "Of the one percentage point in active return, a quarter came from stock selection."
+          ]
+        ]
+      },
+      {
+        "frame": "[Sector] contributed [amount] to [metric] through [mechanism].",
+        "pairs": [
+          [
+            "能源板块通过超配为主动收益贡献了两个基点。",
+            "Energy contributed two basis points to active return through an overweight position."
+          ],
+          [
+            "科技板块通过选股为相对收益贡献了零点五个百分点。",
+            "Technology contributed half a percentage point to relative performance through stock selection."
+          ],
+          [
+            "银行板块通过派息为收入贡献了十美元。",
+            "Banking contributed ten dollars to income through dividends."
+          ]
+        ]
+      },
+      {
+        "frame": "After we accounted for [factor], [amount] of [quantity] remained unexplained.",
+        "pairs": [
+          [
+            "计入市场敞口后，仍有四个基点的收益无法解释。",
+            "After we accounted for market exposure, four basis points of the return remained unexplained."
+          ],
+          [
+            "计入费用后，仍有一半差距无法解释。",
+            "After we accounted for fees, half of the gap remained unexplained."
+          ],
+          [
+            "计入汇率影响后，仍有两美元亏损无法解释。",
+            "After we accounted for currency effects, two dollars of the loss remained unexplained."
+          ]
+        ]
+      },
+      {
+        "frame": "[Exposure] increased even as [measure] declined, owing to [reason].",
+        "pairs": [
+          [
+            "由于权重变化，即使总资产下降，净敞口仍增加了。",
+            "Net exposure increased even as total assets declined, owing to a shift in weights."
+          ],
+          [
+            "由于对冲缩减，即使成交量下降，市场敞口仍增加了。",
+            "Market exposure increased even as volume declined, owing to a smaller hedge."
+          ],
+          [
+            "由于汇率变化，即使股数下降，外币敞口仍增加了。",
+            "Currency exposure increased even as the share count declined, owing to exchange rate changes."
+          ]
+        ]
+      },
+      {
+        "frame": "We attributed [amount] to [source] under [assumption].",
+        "pairs": [
+          [
+            "在权重固定的假设下，我们把半数收益归于配置。",
+            "We attributed half the gain to allocation under the assumption of fixed weights."
+          ],
+          [
+            "按本币口径，我们把三美元损失归于选股。",
+            "We attributed a three-dollar loss to selection under the local currency convention."
+          ],
+          [
+            "按新模型，我们把两个基点归于动量。",
+            "We attributed two basis points to momentum under the revised model."
+          ]
+        ]
+      },
+      {
+        "frame": "The contributions add up to [total] after [adjustment].",
+        "pairs": [
+          [
+            "计入舍入差额后，各项贡献合计为六个基点。",
+            "The contributions add up to six basis points after allowing for rounding."
+          ],
+          [
+            "扣除费用后，各项贡献合计为零。",
+            "The contributions add up to zero after deducting fees."
+          ],
+          [
+            "计入残差后，各项贡献合计为报告中的收益。",
+            "The contributions add up to the reported return after including the residual."
+          ]
+        ]
+      },
+      {
+        "frame": "[Estimate] describes exposure to [factor] and cannot establish [interpretation].",
+        "pairs": [
+          [
+            "该系数描述的是市场波动敞口，不能解读为经理能力。",
+            "The coefficient describes exposure to market movements and cannot establish manager skill."
+          ],
+          [
+            "该载荷描述的是规模因子敞口，不能解读为未来收益。",
+            "The loading describes exposure to the size factor and cannot establish what future returns will be."
+          ],
+          [
+            "该权重描述的是单一行业敞口，不能解读为整体风险。",
+            "The weight describes exposure to one sector and cannot establish the overall level of risk."
+          ]
+        ]
+      },
+      {
+        "frame": "For readers unfamiliar with [concept], we expressed [metric] as [description].",
+        "pairs": [
+          [
+            "为方便不熟悉基点的读者，我们把一百个基点的差距写成一个百分点。",
+            "For readers unfamiliar with basis points, we expressed a gap of one hundred basis points as one percentage point."
+          ],
+          [
+            "为方便不熟悉归因的读者，我们把贡献写成总收益中的份额。",
+            "For readers unfamiliar with attribution, we expressed contributions as shares of the total gain."
+          ],
+          [
+            "为方便不熟悉波动率的读者，我们把风险写成典型日波动幅度。",
+            "For readers unfamiliar with volatility, we expressed risk as the size of a typical daily move."
+          ]
+        ]
+      },
+      {
+        "frame": "The brief cites [evidence] in support of [claim] but acknowledges [limit].",
+        "pairs": [
+          [
+            "简报引用持仓记录支持行业轮动的判断，也承认日期缺失。",
+            "The brief cites holdings records in support of a shift across sectors but acknowledges missing dates."
+          ],
+          [
+            "简报引用回归结果支持市场敏感性的判断，也承认样本较短。",
+            "The brief cites regression results in support of market sensitivity but acknowledges the short sample."
+          ],
+          [
+            "简报引用发票支持成本上升的判断，也承认覆盖不全。",
+            "The brief cites invoices in support of rising costs but acknowledges incomplete coverage."
+          ]
+        ]
+      },
+      {
+        "frame": "Our conclusion applies to [scope] and may change if [condition].",
+        "pairs": [
+          [
+            "结论适用于本季度，若基准改变则可能变化。",
+            "Our conclusion applies to this quarter and may change if the benchmark changes."
+          ],
+          [
+            "结论适用于这些持仓，若权重调整则可能变化。",
+            "Our conclusion applies to these holdings and may change if the weights shift."
+          ],
+          [
+            "结论适用于本币收益，若计入汇率影响则可能变化。",
+            "Our conclusion applies to local currency returns and may change if currency effects are included."
+          ]
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "为非技术读者定义主动收益，并用三月原始数字核对图中数值。",
+        "组合 2.6% 减基准 1.4% 得 1.2 个百分点，区别于组合自身收益。"
+      ],
+      [
+        "分别计算三月市场和价值因子的贡献，解释负暴露的符号。",
+        "0.30 乘 4% 得正 1.2 个百分点，负 0.20 乘 1% 得负 0.2 个百分点。"
+      ],
+      [
+        "重建三月从因子贡献到实际主动收益的核对关系。",
+        "两因子合计 1.0，实际 1.2，残差正 0.2 个百分点。"
+      ],
+      [
+        "计算三个月残差并说明哪个月出现模型高估。",
+        "主动收益减模型值依次为负 0.3、正 0.3、正 0.2，一月高估。"
+      ],
+      [
+        "用二月结果向读者解释正残差为何可与负主动收益并存。",
+        "实际落后 0.4 个百分点，模型预示落后 0.7，实际比预测好 0.3。"
+      ],
+      [
+        "量化三月因子贡献相当于当月主动收益的多少，并说明该比例的含义。",
+        "1.0 除以 1.2 约为 83.3%，这是单月贡献比，不能解释为回归拟合优度。"
+      ],
+      [
+        "评价 Lind 对选股能力的表述是否超出数据支持。",
+        "三月仅剩正 0.2 个百分点未解释，遗漏因子、成本或暴露变化都可能进入残差。"
+      ],
+      [
+        "根据 Cole 的持仓记录设计更细粒度的三月归因。",
+        "月中换仓使月初暴露可能失真，应取换仓前后权重与分段因子收益并统一链接口径。"
+      ],
+      [
+        "解释为何不能直接把三项主动收益之和称为季度复合超额收益。",
+        "三项相加为 1.6 个百分点，缺一二月组合与基准各自的收益序列。"
+      ],
+      [
+        "给主管写一个能引导下一步核查的结尾段。",
+        "先说明三月主动收益 1.2 与模型贡献 1.0，再提出补齐持仓、费用和不确定性记录。"
+      ]
+    ]
+  }
+]
