@@ -1,3 +1,4 @@
+import { Page, PageHeader } from "@deeplistener/design-system";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -50,49 +51,54 @@ export default async function LibraryPage({
     .map(([provider]) => provider as ProviderId);
 
   return (
-    <div className="container mx-auto py-8 px-4">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
+    <Page>
+      <PageHeader
+        title={
+          <>
             {showArchived ? t("pageArchivedTitle") : t("pageActiveTitle")}
-            {showArchived && <span className="text-xs md:text-sm font-normal text-muted-foreground bg-muted px-2 py-1 rounded">{t("archiveBadge")}</span>}
-          </h1>
-          <p className="text-sm md:text-base text-muted-foreground mt-1">
-            {showArchived ? t("pageArchivedSubtitle") : t("pageActiveSubtitle")}
-          </p>
-        </div>
-        
-        <div className="flex gap-2 w-full md:w-auto">
-          <Link href={showArchived ? "/library" : "/library?archived=true"} className="flex-1 md:flex-none">
-            <Button variant="outline" className="w-full">
-              <Archive className="mr-2 h-4 w-4" />
-              {showArchived ? t("viewActive") : t("archive")}
-            </Button>
-          </Link>
-          {!showArchived && (
-            <>
-              <Link
-                href={showBatchUpload ? "/library" : "/library?batch=true"}
-                className="flex-1 md:flex-none"
-              >
-                <Button variant="outline" className="w-full">
-                  {showBatchUpload ? t("singleMode") : t("batchMode")}
-                </Button>
+            {showArchived && (
+              <span className="text-xs md:text-sm font-normal text-muted-foreground bg-muted px-2 py-1 rounded">
+                {t("archiveBadge")}
+              </span>
+            )}
+          </>
+        }
+        description={showArchived ? t("pageArchivedSubtitle") : t("pageActiveSubtitle")}
+        actions={
+          <div className="flex flex-wrap gap-2 w-full min-w-0 md:w-auto">
+            <Button asChild variant="outline" className="flex-1 md:flex-none">
+              <Link href={showArchived ? "/library" : "/library?archived=true"}>
+                <Archive className="mr-2 h-4 w-4" />
+                {showArchived ? t("viewActive") : t("archive")}
               </Link>
-              <div className="flex-1 md:flex-none">
-                {showBatchUpload
-                  ? <BatchUploadButton configuredProviders={configuredProviders} />
-                  : <UploadButton initialWizardOpen={openImportWizard} configuredProviders={configuredProviders} />}
-              </div>
-            </>
-          )}
-        </div>
-      </div>
+            </Button>
+            {!showArchived && (
+              <>
+                <Button asChild variant="outline" className="flex-1 md:flex-none">
+                  <Link href={showBatchUpload ? "/library" : "/library?batch=true"}>
+                    {showBatchUpload ? t("singleMode") : t("batchMode")}
+                  </Link>
+                </Button>
+                <div className="min-w-0 basis-full md:basis-auto">
+                  {showBatchUpload ? (
+                    <BatchUploadButton configuredProviders={configuredProviders} />
+                  ) : (
+                    <UploadButton
+                      initialWizardOpen={openImportWizard}
+                      configuredProviders={configuredProviders}
+                    />
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        }
+      />
 
       <Suspense fallback={<LibrarySkeleton />}>
         <LibraryContent showArchived={showArchived} />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 
@@ -112,18 +118,18 @@ async function LibraryContent({ showArchived }: { showArchived: boolean }) {
       status: true,
       createdAt: true,
       _count: {
-        select: { sentences: true }
-      }
-    }
+        select: { sentences: true },
+      },
+    },
   });
 
   // Demo ownership is an implementation marker, not learner-facing copy.
   // Keep the stored title stable for data compatibility, but localize the
   // display value so a translated Library does not expose an English-only
   // bundled card alongside otherwise localized onboarding text.
-  const displayTracks = tracks.map((track) => (
-    track.trackType === "DEMO" ? { ...track, displayTitle: t("demoTrackTitle") } : track
-  ));
+  const displayTracks = tracks.map((track) =>
+    track.trackType === "DEMO" ? { ...track, displayTitle: t("demoTrackTitle") } : track,
+  );
 
   return <LibraryManager tracks={displayTracks} />;
 }

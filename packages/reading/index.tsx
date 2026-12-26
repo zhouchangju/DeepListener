@@ -136,8 +136,8 @@ function Reader({ lesson, progress, patch, lookup, capture, jump, done }: PanelP
               <ArrowLeft aria-hidden size={17} />上一段
             </button>
             {index + 1 < parts.length
-              ? <button type="button" className={styles.primary} onClick={() => move(index + 1)}>下一段<ArrowRight aria-hidden size={17} /></button>
-              : <button type="button" className={styles.primary} onClick={() => setTesting(true)}>合上正文自测<ArrowRight aria-hidden size={17} /></button>}
+              ? <button type="button" className="dl-button" data-variant="default" onClick={() => move(index + 1)}>下一段<ArrowRight aria-hidden size={17} /></button>
+              : <button type="button" className="dl-button" data-variant="default" onClick={() => setTesting(true)}>合上正文自测<ArrowRight aria-hidden size={17} /></button>}
           </footer>
         </>
       ) : (
@@ -152,7 +152,7 @@ function Reader({ lesson, progress, patch, lookup, capture, jump, done }: PanelP
           {!reviewed ? (
             <div className={styles.row}>
               <span className={styles.hint}>查看解析后保留初稿，可另写修改稿。</span>
-              <button type="button" className={styles.primary} disabled={!attempted}
+              <button type="button" className="dl-button" data-variant="default" disabled={!attempted}
                 onClick={() => update("read.reviewed", "yes")}>保留初稿并查看解析</button>
             </div>
           ) : (
@@ -164,7 +164,7 @@ function Reader({ lesson, progress, patch, lookup, capture, jump, done }: PanelP
               </label>
               <footer className={styles.footer}>
                 <button type="button" className={styles.action} onClick={() => setTesting(false)}>返回正文</button>
-                <button type="button" className={styles.primary} onClick={done}>完成阅读<Check aria-hidden size={17} /></button>
+                <button type="button" className="dl-button" data-variant="default" onClick={done}>完成阅读<Check aria-hidden size={17} /></button>
               </footer>
             </>
           )}

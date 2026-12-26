@@ -84,7 +84,7 @@ export default function ShadowingHeader({
         <Button
           variant="ghost"
           size="icon"
-          className={isBookmarked ? "text-amber-500 hover:text-amber-600" : "text-muted-foreground hover:text-primary"}
+          className={isBookmarked ? "text-warning-text hover:text-warning-text" : "text-muted-foreground hover:text-primary"}
           onClick={onCapture}
           title={isBookmarked ? t("removeBookmark") : t("bookmark")}
           aria-label={isBookmarked ? t("removeBookmark") : t("bookmark")}

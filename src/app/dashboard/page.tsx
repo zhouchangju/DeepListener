@@ -1,3 +1,4 @@
+import { Page } from "@deeplistener/design-system";
 import { prisma } from "@/lib/prisma";
 import { DashboardTabs } from "./DashboardTabs";
 import { Suspense } from "react";
@@ -19,7 +20,7 @@ export default async function DashboardPage() {
   const courses = !!process.env.DEEPLISTENER_COURSE_PACK;
   const library = <Suspense fallback={<StatsSkeleton />}><DashboardContent /></Suspense>;
   return (
-    <div className="container mx-auto py-8 px-4 space-y-8">
+    <Page className="space-y-8">
       {courses ? <>
         <CourseDashboard />
         <details className="border-t pt-5 space-y-5">
@@ -27,7 +28,7 @@ export default async function DashboardPage() {
           {library}
         </details>
       </> : library}
-    </div>
+    </Page>
   );
 }
 

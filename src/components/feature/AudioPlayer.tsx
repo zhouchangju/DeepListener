@@ -275,7 +275,7 @@ export default function AudioPlayer({
   };
 
   return (
-    <div className="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-xl shadow-slate-200/60 dark:shadow-black/30">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-card">
       {videoUrl && (
         <>
           <video

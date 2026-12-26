@@ -1,0 +1,11 @@
+ts	phase	decision	why	evidence	result
+2026-12-26T11:24:39Z	frame	Reuse Calm Slate, keep both hosts	Shared exercises run in Next and esbuild	apps/pocket/build.mjs	contract recorded
+2026-12-26T11:40:21Z	baseline	Run current course behavior tests before editing	Protect progress and exchange	src/app/courses/progress-queue.test.ts	71 baseline checks passed
+2026-12-26T11:40:21Z	migration	Use semantic tokens in both clients and keep reading typography	Feature palettes shadowed global text and surface colors	packages/design-system/index.css	design guard caught old palettes
+2026-12-26T11:40:21Z	test	Let the desktop runtime initialize a temporary profile	A db push schema has no migration history	scripts/design-visual.mjs	development smoke passed with localized demo label
+2026-12-26T11:40:21Z	verification	Update theme source paths and status fixtures	Existing assertions named the original color classes and file	src/components/theme/theme.test.ts	121 focused checks passed
+2026-12-26T11:46:37Z	production	Return 404 before the shared layout streams	The page fallback alone returned 200 in production	src/proxy.ts	standalone 404 and launch authorization checks passed
+2026-12-26T11:46:37Z	controls	Share the default button across portable features	Per-feature primary variants duplicated the theme	packages/design-system/components.css	desktop, planner and Pocket controls checked
+2026-12-26T11:46:37Z	review	Stop delegation after agent-mode reported mixed	T3 mode not recognized, hybrid routing cannot be verified	AGENTS.md	no independent model review
+2026-12-26T11:47:34Z	verification	Wait for the dialog trigger to receive focus	The close animation and focus restoration finish separately	scripts/design-visual.mjs	development and standalone visual checks passed
+2026-12-26T11:47:34Z	final	Run lint, tests, builds and browser checks on final files	Exercise both consumers of the shared styles	docs/agent-harness/sessions/2026-12-26-calm-slate/SPR-001-evaluator-report.md	598 tests passed, zero failures and skips

@@ -65,7 +65,7 @@ export function VaultPlayAllBar({
           >
             <SkipForward className="h-4 w-4" />
           </Button>
-          <Button size="icon" variant="ghost" className="h-8 w-8 text-muted-foreground hover:text-red-500" onClick={onStop} title={t("playAllStop")} aria-label={t("playAllStop")}>
+          <Button size="icon" variant="ghost" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={onStop} title={t("playAllStop")} aria-label={t("playAllStop")}>
             <X className="h-4 w-4" />
           </Button>
         </div>

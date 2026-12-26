@@ -1,3 +1,4 @@
+import { observeWaveTheme, waveTheme } from "./wave-theme";
 import { useEffect, useEffectEvent, useRef, useState, RefObject } from "react";
 import WaveSurfer from "wavesurfer.js";
 import RegionsPlugin from "wavesurfer.js/dist/plugins/regions.js";
@@ -79,23 +80,16 @@ export function useWaveSurfer({
     if (!container || !timeline) return;
     if (mediaRef && !peaks) return;
 
-    const cssVar = (name: string, fallback: string) =>
-      typeof window !== "undefined"
-        ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
-        : fallback;
-
-    const progressColor = cssVar("--primary", "#4f46e5");
-    const waveColor = cssVar("--border", "#cbd5e1");
-    const cursorColor = cssVar("--destructive", "#f43f5e");
-
+    const colors = () => ({
+      ...waveTheme(container),
+      cursorColor: getComputedStyle(container).getPropertyValue("--destructive").trim(),
+    });
     const ws = WaveSurfer.create({
       container,
       media: mediaRef?.current ?? undefined,
       peaks,
       duration: mediaDuration,
-      waveColor,
-      progressColor,
-      cursorColor,
+      ...colors(),
       cursorWidth: 2,
       barWidth: 2,
       barGap: 1,
@@ -104,14 +98,14 @@ export function useWaveSurfer({
       autoCenter: true,
       plugins: [
         TimelinePlugin.create({ container: timeline }),
-        Minimap.create({ height: 20, waveColor: "#cbd5e1", progressColor }),
+        Minimap.create({ height: 20, ...waveTheme(container) }),
       ],
     });
 
     const regions = ws.registerPlugin(RegionsPlugin.create());
     regionsRef.current = regions;
-    const regionColor = cssVar("--primary", "#4f46e5");
-    regions.enableDragSelection({ color: regionColor ? `${regionColor}26` : "rgba(79, 70, 229, 0.15)" });
+    const stopTheme = observeWaveTheme(() => ws.setOptions(colors()));
+    regions.enableDragSelection({ color: "color-mix(in srgb, var(--primary) 15%, transparent)" });
 
     // Region Events
     regions.on("region-created", (region) => {
@@ -146,6 +140,7 @@ export function useWaveSurfer({
       setIsPlaying(false);
       wavesurferRef.current = null;
       regionsRef.current = null;
+      stopTheme();
       ws.unAll();
       setTimeout(() => {
         try {

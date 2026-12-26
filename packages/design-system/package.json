@@ -1,0 +1,11 @@
+{
+  "name": "@deeplistener/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./patterns.tsx",
+    "./styles.css": "./index.css"
+  },
+  "peerDependencies": { "react": ">=19" }
+}

@@ -1,4 +1,5 @@
-import { Badge } from "@/components/ui/badge";
+import { Page, PageHeader } from "@deeplistener/design-system";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import VaultPageClient from "./VaultPageClient";
 import { Suspense } from "react";
@@ -24,25 +25,16 @@ export default async function VaultPage({
   const t = await getTranslations("vault");
 
   return (
-    <div className="container mx-auto py-8 px-4">
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-3xl font-bold">{t("pageTitle")}</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            {t("pageSubtitle")}
-          </p>
-        </div>
-        <Link href="/review">
-          <Badge className="px-4 py-2 cursor-pointer bg-primary hover:bg-primary">
-            {t("startReview")}
-          </Badge>
-        </Link>
-      </div>
-
+    <Page>
+      <PageHeader
+        title={t("pageTitle")}
+        description={t("pageSubtitle")}
+        actions={<Button asChild><Link href="/review">{t("startReview")}</Link></Button>}
+      />
       <Suspense fallback={<VaultListSkeleton />}>
         <VaultContent searchParams={resolvedSearchParams} />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 

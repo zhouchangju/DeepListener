@@ -1,13 +1,10 @@
 .planner,
 .context {
   font:
-    15px/1.6 system-ui,
-    "PingFang SC",
-    sans-serif;
-  color: var(--ink);
+    15px/1.6 var(--font-ui);
+  color: var(--foreground);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
-  --accent: #267466;
 }
 .planner {
   display: grid;
@@ -27,18 +24,18 @@
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  min-height: 38px;
+  min-height: var(--control-height);
   padding: 7px 13px;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--pine);
+  color: var(--primary);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--control-text);
   line-height: 1.4;
   transition:
-    background 0.18s,
-    transform 0.18s;
+    background var(--duration-fast),
+    transform var(--duration-fast);
 }
 .planner button:disabled {
   opacity: 0.48;
@@ -46,24 +43,24 @@
 }
 .planner button:not(:disabled):hover,
 .context:hover {
-  background: var(--tint);
+  background: var(--selected);
 }
 .planner :is(button, select, input):focus-visible,
 .context:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 .planner :is(input, select) {
   font: inherit;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--foreground);
+  background: var(--card);
   padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   min-width: 0;
   width: 100%;
   max-width: 100%;
-  min-height: 44px;
+  min-height: var(--control-height);
 }
 .planner input[type="checkbox"] {
   padding: 0;
@@ -72,7 +69,7 @@
   height: 19px;
   min-height: 0;
   flex: none;
-  accent-color: var(--pine);
+  accent-color: var(--primary);
   margin: 0;
 }
 .planner h2,
@@ -81,36 +78,23 @@
   margin: 0;
 }
 .planner h3 {
-  font-size: 18px;
+  font-size: var(--section-title);
   letter-spacing: -0.02em;
 }
 .planner h2 {
   font:
-    600 clamp(24px, 4vw, 34px) / 1.28 Georgia,
-    "Songti SC",
-    serif;
+    600 var(--section-title)/1.4 var(--font-ui);
   letter-spacing: -0.025em;
 }
 .planner small,
 .planner p {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .planner p[role="alert"],
 .dialog p[role="alert"] {
-  color: #b23e20;
-}
-.planner .primary,
-.planner .primary:not(:disabled):hover {
-  background: var(--pine);
-  color: var(--paper);
-  font-weight: 600;
-  box-shadow: 0 4px 12px #0c4e3c12;
-  padding: 11px 17px;
-}
-.planner .primary:not(:disabled):hover {
-  transform: translateY(-1px);
+  color: var(--destructive);
 }
 .row,
 .pills,
@@ -133,24 +117,24 @@
 .pills {
   display: inline-flex;
   gap: 2px;
-  background: var(--paper);
+  background: var(--card);
   padding: 4px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
 }
 .pills button {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-weight: 540;
 }
 .pills button[aria-pressed="true"],
 .keys button[aria-pressed="true"] {
-  color: var(--pine);
-  background: var(--tint);
+  color: var(--primary);
+  background: var(--selected);
   font-weight: 650;
 }
 .planner .select {
   font-size: clamp(20px, 3vw, 30px);
-  font-family: Georgia, "Songti SC", serif;
+  font-family: var(--font-ui);
   font-weight: 650;
   letter-spacing: -0.015em;
   flex: 1;
@@ -162,14 +146,14 @@
 }
 .select option {
   font-size: 16px;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--foreground);
+  background: var(--card);
 }
 .actions {
   gap: 2px;
 }
 .actions button {
-  color: var(--muted);
+  color: var(--muted-foreground);
   padding: 6px 10px;
   font-size: 13px;
 }
@@ -186,10 +170,10 @@
 .empty,
 .summary,
 .context {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 4px 16px #16382d06;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
 }
 .box,
 .chart,
@@ -208,7 +192,7 @@
 }
 .overview {
   justify-content: center;
-  background: linear-gradient(125deg, var(--paper) 55%, var(--tint));
+  background: var(--selected);
 }
 .overview .row {
   justify-content: flex-start;
@@ -216,7 +200,7 @@
 }
 .overview p {
   font-size: 15px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   padding-top: 17px;
 }
 .donut {
@@ -235,11 +219,10 @@
   width: 84%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--paper);
-  color: var(--pine);
+  background: var(--card);
+  color: var(--primary);
   font:
-    500 39px/1.5 Georgia,
-    serif;
+    500 39px/1.5 var(--font-ui);
   letter-spacing: -0.04em;
 }
 .donut strong small {
@@ -249,19 +232,19 @@
 .brief {
   display: grid;
   gap: 5px;
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--muted-foreground);
+  font-size: var(--control-text);
 }
 .brief b {
   font-size: 19px;
   line-height: 1.3;
-  color: var(--ink);
+  color: var(--foreground);
 }
 .chart {
   gap: 5px;
 }
 .legend {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 12px;
 }
 .legend span:before {
@@ -270,10 +253,10 @@
   display: inline-block;
   vertical-align: middle;
   margin-right: 5px;
-  border-top: 3px solid var(--pine);
+  border-top: 3px solid var(--primary);
 }
 .legend span + span:before {
-  border-top: 2px dashed var(--gold);
+  border-top: 2px dashed var(--warning-text);
 }
 .plot {
   position: relative;
@@ -294,20 +277,20 @@
   padding: 0;
 }
 .plot:focus-within {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 .chart button {
   font-size: 13px;
   padding: 3px 7px;
   min-height: 32px;
-  border-bottom: 1px dashed var(--pine);
+  border-bottom: 1px dashed var(--primary);
   border-radius: 0;
 }
 .next,
 .context {
-  background: var(--tint);
-  border-color: color-mix(in srgb, var(--pine) 20%, var(--tint));
+  background: var(--selected);
+  border-color: color-mix(in srgb, var(--primary) 20%, var(--selected));
 }
 .next {
   gap: 14px;
@@ -319,7 +302,7 @@
 }
 .next strong {
   display: block;
-  color: var(--pine);
+  color: var(--primary);
   font-size: 19px;
   margin-top: 4px;
   line-height: 1.4;
@@ -330,7 +313,7 @@
   margin-bottom: 14px;
   padding: 10px 17px;
   gap: 9px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   text-align: left;
   line-height: 1.5;
 }
@@ -342,12 +325,12 @@
 }
 .context b {
   font-size: 13px;
-  color: var(--pine);
+  color: var(--primary);
 }
 .feedback {
   font-weight: 570;
-  color: var(--pine);
-  animation: enter 0.35s ease-out;
+  color: var(--primary);
+  animation: enter var(--duration-normal) var(--ease-standard);
 }
 .week,
 .columns {
@@ -359,36 +342,36 @@
   display: grid;
   justify-items: stretch;
   min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--card);
   padding: 12px 8px;
   gap: 5px;
   text-align: center;
 }
 .week button[data-today="true"] {
-  border-color: var(--pine);
+  border-color: var(--primary);
 }
 .week button[aria-pressed="true"] {
-  background: var(--tint);
-  box-shadow: inset 0 0 0 1px var(--pine);
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
 .week b {
   font-weight: 580;
-  color: var(--ink);
+  color: var(--foreground);
 }
 .week i {
   display: block;
   height: 5px;
   overflow: hidden;
-  background: var(--line);
-  border-radius: 3px;
+  background: var(--border);
+  border-radius: var(--radius);
 }
 .week i span {
-  background: var(--pine);
+  background: var(--primary);
   height: 100%;
   display: block;
-  transition: width 0.35s;
+  transition: width var(--duration-fast);
 }
 .tasks {
   max-height: 520px;
@@ -401,7 +384,7 @@
   gap: 14px;
   align-items: center;
   padding: 14px 5px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 .task:first-child {
   border-top: none;
@@ -413,18 +396,17 @@
 }
 .task span {
   font:
-    17px/1.4 Georgia,
-    serif;
-  color: var(--ink);
+    17px/1.4 var(--font-ui);
+  color: var(--foreground);
 }
 .task b {
   font-weight: 600;
 }
 .task[data-done="true"] {
-  color: var(--pine);
+  color: var(--primary);
 }
 .task button {
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 .empty {
   gap: 36px;
@@ -440,19 +422,17 @@
 .example {
   display: grid;
   gap: 8px;
-  border-left: 3px solid var(--pine);
-  background: var(--tint);
-  padding: 23px;
-  border-radius: 0 12px 12px 0;
+  border-left: 3px solid var(--primary);
+  background: var(--selected);
+  padding: var(--card-padding);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
 }
 .example strong {
   font:
-    600 21px/1.4 Georgia,
-    "Songti SC",
-    serif;
+    600 21px/1.4 var(--font-ui);
 }
 .example span {
-  font-size: 14px;
+  font-size: var(--control-text);
 }
 .summary {
   display: grid;
@@ -463,20 +443,19 @@
   display: grid;
   padding: 0 26px;
   gap: 5px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--border);
 }
 .summary > div:first-child {
   border: 0;
 }
 .summary strong {
   font:
-    500 38px/1.3 Georgia,
-    serif;
-  color: var(--pine);
+    500 38px/1.3 var(--font-ui);
+  color: var(--primary);
 }
 .summary em {
-  font: 400 14px system-ui;
-  color: var(--muted);
+  font: 400 14px var(--font-ui);
+  color: var(--muted-foreground);
 }
 .keys {
   gap: 5px;
@@ -488,13 +467,13 @@
 .keys i {
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: var(--radius);
 }
 .columns {
   display: flex;
   align-items: end;
   gap: 3px;
-  background: linear-gradient(transparent 49.5%, var(--line) 50%, transparent 50.5%);
+  background: linear-gradient(transparent 49.5%, var(--border) 50%, transparent 50.5%);
 }
 .columns button {
   flex: 1;
@@ -505,10 +484,10 @@
   justify-items: center;
   padding: 0;
   gap: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
 .columns button[aria-pressed="true"] {
-  background: var(--tint);
+  background: var(--selected);
 }
 .columns span {
   height: 100%;
@@ -519,19 +498,19 @@
   gap: 1px;
   max-width: 48px;
   width: 78%;
-  border-bottom: 2px solid var(--line);
+  border-bottom: 2px solid var(--border);
   overflow: hidden;
 }
 .columns i {
   display: block;
   min-height: 0;
-  border-radius: 3px;
+  border-radius: var(--radius);
 }
 .columns b {
   font-size: 13px;
 }
 .links button {
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   font-size: 13px;
 }
 .cover > div + div {
@@ -541,50 +520,52 @@
   grid-template-columns: repeat(9, minmax(0, 1fr));
 }
 .cover button {
-  font: 500 13px/1 system-ui;
-  background: var(--line);
-  color: var(--muted);
+  font: 500 13px/1 var(--font-ui);
+  background: var(--border);
+  color: var(--muted-foreground);
   min-height: 35px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 .cover button[data-depth="1"] {
-  background: #b4dbd2;
-  color: #194839;
+  background: var(--selected);
+  color: var(--primary);
 }
 .cover button[data-depth="2"] {
-  background: #408979;
-  color: white;
+  background: var(--accent);
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 32%, var(--card));
+  color: var(--foreground);
 }
 .cover button[data-depth="3"] {
-  background: #135847;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .cover button[aria-pressed="true"] {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 .detail {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   padding-top: 14px;
 }
 .detail p {
   margin: 8px 0;
 }
 .dialog {
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--foreground);
+  background: var(--card);
   width: min(670px, 95vw);
   max-height: 91dvh;
   overflow: auto;
   margin: auto;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 30px 80px #001c2155;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
 }
 .dialog::backdrop {
-  background: #0d242d70;
+  background: var(--overlay);
   backdrop-filter: blur(4px);
 }
 .dialog form {
@@ -597,7 +578,7 @@
 .dialog label {
   display: grid;
   gap: 5px;
-  font-size: 14px;
+  font-size: var(--control-text);
   min-width: 0;
 }
 .dialog label.inline,
@@ -627,16 +608,16 @@
   height: auto;
   max-height: 173px;
   overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
 }
 .choices label,
 .retained > div {
   padding: 9px 12px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
 .choices label:has(input:checked) {
-  background: var(--tint);
+  background: var(--selected);
 }
 .retained > div {
   grid-template-columns: 1fr 155px 75px 28px;
@@ -651,9 +632,9 @@
 .formFoot {
   position: sticky;
   bottom: 0;
-  background: var(--paper);
+  background: var(--card);
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 @keyframes enter {
   from {
@@ -697,16 +678,13 @@
   .planner .pills svg {
     display: none;
   }
-  .planner .primary {
-    padding: 10px 12px;
-  }
   .box,
   .overview,
   .empty,
   .chart,
   .next {
     padding: 16px;
-    border-radius: 15px;
+    border-radius: var(--radius-card);
   }
   .donut {
     width: 92px;
@@ -729,7 +707,7 @@
   .week button {
     padding: 8px 1px;
     gap: 4px;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
   }
   .week b,
   .week small {
@@ -783,7 +761,7 @@
   }
   .dialog input,
   .dialog select {
-    font-size: 14px;
+    font-size: var(--control-text);
     padding: 7px;
   }
   .dialog .steps {
@@ -824,13 +802,13 @@
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
-  background: var(--tint);
-  color: var(--pine);
+  background: var(--selected);
+  color: var(--primary);
   padding: 10px 15px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
 }
 .paceNote small {
-  color: var(--pine);
+  color: var(--primary);
 }
 .rate {
   display: flex;
@@ -840,16 +818,16 @@
 }
 .rate b {
   font-size: 19px;
-  color: var(--pine);
+  color: var(--primary);
 }
 .rate > span {
   flex: 1;
   min-width: 94px;
   display: flex;
   height: 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   overflow: hidden;
-  background: var(--line);
+  background: var(--border);
 }
 .rate i {
   height: 100%;
@@ -867,13 +845,13 @@
   grid-template-columns: minmax(130px, 1fr) auto;
   width: min(265px, 84%);
   text-align: left;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--card);
+  border: 1px solid var(--border);
   padding: 12px;
 }
 .goalSnaps button[aria-pressed="true"] {
-  border-color: var(--pine);
-  background: var(--tint);
+  border-color: var(--primary);
+  background: var(--selected);
 }
 .goalSnaps strong {
   font-weight: 550;
@@ -886,17 +864,17 @@
   display: block;
   grid-column: 1/-1;
   height: 5px;
-  background: var(--line);
-  border-radius: 5px;
+  background: var(--border);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .goalSnaps i span {
   display: block;
   height: 100%;
-  background: var(--pine);
+  background: var(--primary);
 }
 .goalSnaps small {
-  color: var(--pine);
+  color: var(--primary);
 }
 @media (max-width: 580px) {
   .planner {
@@ -931,14 +909,11 @@
     font-size: 12px;
     padding: 6px;
   }
-  .planner .primary {
-    padding: 10px;
-  }
   .planner .week b {
     font-size: 10px;
   }
   .planner .brief b {
-    font-size: 14px;
+    font-size: var(--control-text);
   }
   .planner .brief {
     font-size: 11px;
@@ -965,10 +940,10 @@
 }
 .planner details summary {
   cursor: pointer;
-  color: var(--pine);
+  color: var(--primary);
 }
 .planner .cover button:not(:disabled):hover {
-  color: var(--ink);
-  outline: 2px solid var(--gold);
+  color: var(--foreground);
+  outline: 2px solid var(--ring);
   outline-offset: 1px;
 }

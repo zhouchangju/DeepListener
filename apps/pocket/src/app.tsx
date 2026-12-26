@@ -1,3 +1,4 @@
+import { SaveStatus } from "@deeplistener/design-system";
 import Launcher from "@deeplistener/coach/launcher";
 import Planner, { GoalLine } from "@deeplistener/course-kit/planner";
 import { emptyBook, combine, record, type Book } from "@deeplistener/course-kit/plan";
@@ -319,7 +320,7 @@ function App() {
     return (
       <div className="line">
         <button
-          className="primary"
+          className="dl-button" data-variant="default"
           disabled={busy}
           onClick={() => (android ? void exchange("load") : input.current?.click())}
         >
@@ -586,7 +587,7 @@ function App() {
             学习计划
           </button>
         )}
-        <small role="status">{busy ? "正在处理文件…" : status}</small>
+        <SaveStatus warning={status.includes("失败") || status.startsWith("无法")}>{busy ? "正在处理文件…" : status}</SaveStatus>
       </div>
       {message && (
         <div className="toast" role="alert">
@@ -599,4 +600,12 @@ function App() {
 }
 if (!android && "serviceWorker" in navigator)
   void navigator.serviceWorker.register("./sw.js").catch(() => {});
+const appearance = matchMedia("(prefers-color-scheme: dark)");
+function syncTheme() {
+  document.documentElement.classList.toggle("dark", appearance.matches);
+  const color = getComputedStyle(document.body).backgroundColor;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
+}
+appearance.addEventListener("change", syncTheme);
+syncTheme();
 createRoot(document.getElementById("root")!).render(<App />);

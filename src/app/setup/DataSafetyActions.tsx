@@ -234,7 +234,7 @@ export default function DataSafetyActions() {
   };
 
   return (
-    <Card className="mt-8 border-slate-200 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-900/40">
+    <Card className="mt-8 border-border bg-accent">
       <CardHeader className="gap-2 px-5">
         <CardTitle className="flex items-center gap-2 text-base">
           <Archive className="h-5 w-5 text-muted-foreground" /> {t("title")}
@@ -272,7 +272,7 @@ export default function DataSafetyActions() {
         <DiagnosticsSummary />
 
         {demoSeeded === true && (
-          <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-background px-3 py-3 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-lg border border-border bg-background px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-medium">{t("demoTitle")}</p>
               <p className="mt-1 text-xs text-muted-foreground">{t("demoBody")}</p>
@@ -286,7 +286,7 @@ export default function DataSafetyActions() {
         {notice && <p className="rounded-md border bg-background px-3 py-2" role="status" aria-live="polite">{notice}</p>}
 
         {pendingRestore && (
-          <div className="space-y-3 rounded-lg border border-amber-300 bg-amber-50 p-4 dark:border-amber-400/40 dark:bg-amber-500/10">
+          <div className="space-y-3 rounded-lg border border-warning/30 bg-warning/10 p-4">
             <p className="font-semibold">{t("restoreReady")}</p>
             <p className="text-muted-foreground">{t("restoreWarning")}</p>
             {pendingRestore.conflicts.length > 0 && (

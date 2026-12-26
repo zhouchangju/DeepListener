@@ -1,32 +1,12 @@
 .panel {
-  --ink: #192d32;
-  --pine: #106659;
-  --paper: #fffefa;
-  --wash: #e3f2ed;
-  --line: #d7e3de;
-  --muted: #536b69;
-  --brass: #9c6228;
   display: grid;
   gap: 12px;
   min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--card);
+  color: var(--foreground);
   font-size: 16px;
   line-height: 1.55;
   overflow-wrap: anywhere;
-}
-
-:global(.dark) .panel {
-  --ink: #e6f3ee;
-  --pine: #8fd9c6;
-  --paper: #162626;
-  --wash: #223e39;
-  --line: #36504d;
-  --muted: #acc4c0;
-  --brass: #e7b782;
 }
 
 .search,
@@ -38,7 +18,7 @@
 
 .search span,
 .panel h4 {
-  font-size: 14px;
+  font-size: var(--control-text);
   font-weight: 600;
   margin: 0;
 }
@@ -47,18 +27,18 @@
   width: 100%;
   min-width: 0;
   padding: 8px 10px;
-  color: var(--ink);
+  color: var(--foreground);
   font-size: 16px;
   background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
 }
 
 .search input::placeholder,
 .hint,
 .relative span {
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--muted-foreground);
+  font-size: var(--control-text);
 }
 
 .panel p,
@@ -68,21 +48,19 @@
 
 .head {
   font:
-    600 26px/1.25 Georgia,
-    serif;
+    600 26px/1.25 var(--font-ui);
 }
 
 .panel .source {
   margin: 4px 0;
   font-size: 13px;
-  color: var(--brass);
+  color: var(--warning-text);
 }
 
 .panel .phrase {
   margin-top: 6px;
   font:
-    italic 19px/1.45 Georgia,
-    serif;
+    italic 19px/1.45 var(--font-ui);
 }
 
 .chips,
@@ -97,10 +75,10 @@
   max-width: 100%;
   padding: 6px 9px;
   min-height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 14px;
-  color: var(--pine);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-size: var(--control-text);
+  color: var(--primary);
   cursor: pointer;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -108,26 +86,19 @@
 
 .panel button:hover,
 .panel button[aria-pressed="true"] {
-  background: var(--wash);
-  border-color: var(--pine);
+  background: var(--selected);
+  border-color: var(--primary);
 }
 
 .panel button:focus-visible,
 .search input:focus-visible {
-  outline: 2px solid var(--pine);
-  outline-offset: 2px;
-}
-
-.panel .save,
-.panel .save:hover {
-  color: var(--paper);
-  background: var(--pine);
-  border-color: var(--pine);
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .group {
   padding-top: 10px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 .panel .relative {
@@ -140,8 +111,7 @@
 
 .relative strong {
   font:
-    600 17px/1.3 Georgia,
-    serif;
+    600 17px/1.3 var(--font-ui);
 }
 
 @media (max-width: 600px) {
@@ -149,7 +119,7 @@
     padding: 12px;
   }
   .panel button {
-    min-height: 40px;
+    min-height: var(--control-height);
   }
 }
 
@@ -165,14 +135,14 @@
   gap: 8px;
   align-items: center;
   margin: 6px 0 10px;
-  color: var(--pine);
+  color: var(--primary);
   font:
     18px/1.4 "Arial Unicode MS",
-    system-ui;
+    var(--font-ui);
 }
 .sound span:first-child {
-  background: var(--wash);
-  border-radius: 5px;
+  background: var(--selected);
+  border-radius: var(--radius);
   padding: 1px 6px;
-  font: 12px/1.6 system-ui;
+  font: 12px/1.6 var(--font-ui);
 }

@@ -91,7 +91,7 @@ export function Pace({
               y1={Y(items.length * f)}
               x2={W - 18}
               y2={Y(items.length * f)}
-              stroke="var(--line)"
+              stroke="var(--border)"
             />
           ))}
           {[0, items.length].map((n) => (
@@ -102,7 +102,7 @@ export function Pace({
           <path
             d={line("scheduled")}
             fill="none"
-            stroke="var(--gold)"
+            stroke="var(--chart-3)"
             strokeWidth="2.6"
             strokeDasharray="6 5"
           />
@@ -110,23 +110,23 @@ export function Pace({
             <path
               d={line("actual")}
               fill="none"
-              stroke="var(--pine)"
+              stroke="var(--primary)"
               strokeWidth="3.6"
               strokeLinejoin="round"
             />
           )}
           {now >= goal.start && (
-            <circle cx={X(end)} cy={Y(data(end).actual)} r="4.5" fill="var(--pine)" />
+            <circle cx={X(end)} cy={Y(data(end).actual)} r="4.5" fill="var(--primary)" />
           )}
           <line x1={X(pos)} x2={X(pos)} y1="10" y2={H - 9} stroke="currentColor" opacity=".32" />
-          <circle cx={X(pos)} cy={Y(point.scheduled)} r="4" fill="var(--gold)" />
+          <circle cx={X(pos)} cy={Y(point.scheduled)} r="4" fill="var(--chart-3)" />
           {selected <= now && (
             <circle
               cx={X(pos)}
               cy={Y(point.actual)}
               r="6"
-              fill="var(--pine)"
-              stroke="var(--paper)"
+              fill="var(--primary)"
+              stroke="var(--card)"
               strokeWidth="2"
             />
           )}
@@ -166,7 +166,7 @@ const names = {
   rewrite: "改写",
   review: "卡片复习",
 };
-const colors = ["#9075c3", "#107968", "#416fb1", "#cb813b", "#79a549", "#ab627a"];
+const colors = ["var(--chart-4)", "var(--chart-2)", "var(--chart-1)", "var(--chart-3)", "var(--chart-6)", "var(--chart-7)"];
 
 export function Insights({
   rows,
@@ -222,8 +222,8 @@ export function Insights({
   const hasPrior = history.some((e) => e.date && e.date < dates[0]);
   const difference = counts.length - previous.length;
   const ratings = [
-    { name: "复习自评 · 能解释", part: good, total: good + again, color: "#147c68" },
-    { name: "精读自测 · 使用辅助", part: assisted, total: read, color: "#cb813b" },
+    { name: "复习自评 · 能解释", part: good, total: good + again, color: "var(--chart-2)" },
+    { name: "精读自测 · 使用辅助", part: assisted, total: read, color: "var(--chart-3)" },
   ];
 
   return (
@@ -462,7 +462,7 @@ export function Insights({
         </p>
         {due.length ? (
           <button
-            className={s.primary}
+            className="dl-button" data-variant="default"
             disabled={!find(due[0].lesson)}
             onClick={() => enter(due[0].lesson, "review")}
           >

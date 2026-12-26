@@ -52,7 +52,7 @@ export default function BatchAudioPlayer({
               ) : (
                 <>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                    <span className="inline-flex h-2 w-2 rounded-full bg-success animate-pulse" />
                     <p className="text-sm font-medium truncate">
                       {currentTrackTitle || t("trackFallback", { index: state.currentIndex + 1 })}
                     </p>

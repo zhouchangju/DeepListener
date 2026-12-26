@@ -1,35 +1,15 @@
+@import "@deeplistener/design-system/styles.css";
+
 :root {
-  --ink: #162f33;
-  --pine: #116655;
-  --muted: #5c6f70;
-  --line: #d5e4df;
-  --paper: #fffefa;
-  --tint: #e3f2ed;
-  --gold: #97582e;
-  background: #f5f8f6;
-  color: var(--ink);
-  font:
-    16px/1.6 system-ui,
-    sans-serif;
+  font: 1rem/1.5 var(--font-ui);
+  color: var(--foreground);
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 10% 0%, #cfede5, transparent 65%) no-repeat 0 0/100% 480px;
-}
-body:before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 410px;
-  background-image:
-    linear-gradient(#32615a0a 1px, transparent 1px),
-    linear-gradient(90deg, #32615a0a 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(#000, transparent);
-  pointer-events: none;
+  background: var(--background);
 }
 main {
   position: relative;
@@ -56,18 +36,15 @@ button {
   background: transparent;
   border: 0;
 }
-button:active {
-  transform: scale(0.97);
-}
 :focus-visible {
-  outline: 3px solid #a2682b;
+  outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
 input,
 textarea {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   padding: 12px;
   width: 100%;
 }
@@ -93,48 +70,44 @@ textarea {
 .lessons > button,
 .tabs,
 dialog {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 5px 18px #17544008;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
 }
 .bar {
   min-height: 54px;
   padding: 8px 14px;
-  color: var(--pine);
+  color: var(--primary);
 }
 .line > button,
 .bar button {
-  font-size: 14px;
-  color: var(--pine);
-  border: 1px solid var(--line);
-  background: var(--paper);
-  border-radius: 12px;
-  min-height: 42px;
+  font-size: var(--control-text);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius-control);
+  min-height: var(--control-height);
   padding: 8px 13px;
 }
-.line > button.primary,
 .line > button[aria-pressed="true"] {
-  background: var(--pine);
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .hero {
   padding: 28px 5px;
 }
 .badge {
   display: inline-block;
-  background: linear-gradient(158deg, #a4bcb5, #fff 24%, #bde0d7 47%, #fff4d6 75%, #afc6bf);
-  border-radius: 20px;
-  box-shadow: inset 0 0 0 1px #42645150;
+  background: var(--selected);
+  border-radius: var(--radius-card);
   padding: 2px 14px;
   font-size: 13px;
   font-weight: 630;
 }
 h1 {
   font:
-    600 clamp(28px, 7vw, 38px) / 1.16 Georgia,
-    "Songti SC",
-    serif;
+    700 var(--page-title)/1.25 var(--font-ui);
   letter-spacing: -0.03em;
   margin: 14px 0 20px;
   text-wrap: balance;
@@ -144,7 +117,7 @@ h2 {
 }
 small,
 .hero p {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .hero .line {
   justify-content: flex-start;
@@ -167,19 +140,18 @@ small,
 }
 .lessons > button strong {
   font:
-    600 23px/1.25 Georgia,
-    serif;
+    600 23px/1.25 var(--font-ui);
 }
 .lessons > button span {
-  font-size: 14px;
-  color: var(--pine);
+  font-size: var(--control-text);
+  color: var(--primary);
 }
 .title {
   margin-top: 22px;
 }
 .title small {
   font-weight: 650;
-  color: var(--pine);
+  color: var(--primary);
 }
 .tabs {
   position: sticky;
@@ -194,38 +166,28 @@ small,
   position: relative;
   flex: 1;
   justify-content: center;
-  min-height: 44px;
-  font-size: 14px;
+  min-height: var(--control-height);
+  font-size: var(--control-text);
   padding: 6px 2px;
   gap: 5px;
   white-space: nowrap;
-  color: var(--muted);
-  border-radius: 12px;
+  color: var(--muted-foreground);
+  border-radius: var(--radius-control);
 }
 .tabs button[aria-pressed="true"] {
-  background: var(--tint);
-  color: var(--pine);
+  background: var(--selected);
+  color: var(--primary);
   font-weight: 650;
-}
-.tabs button[aria-pressed="true"]:after {
-  content: "";
-  position: absolute;
-  bottom: 1px;
-  height: 2px;
-  width: 36%;
-  background: var(--pine);
-  animation: grow 0.25s both;
 }
 .paper {
   padding: 12px;
   margin-bottom: 16px;
   min-width: 0;
-  animation: rise 0.3s both;
 }
 .notes {
   padding: 14px;
   margin: 12px 0;
-  color: var(--pine);
+  color: var(--primary);
 }
 .notes textarea {
   margin-top: 12px;
@@ -244,8 +206,7 @@ small,
 .sentence,
 .article {
   font:
-    21px/1.65 Georgia,
-    serif;
+    21px/1.65 var(--font-reading);
   margin: 20px 0 8px;
 }
 .sentence {
@@ -260,7 +221,7 @@ button.word {
 }
 .word:active,
 .word:hover {
-  background: var(--tint);
+  background: var(--selected);
 }
 .transcript {
   display: grid;
@@ -273,20 +234,19 @@ button.word {
   grid-template-columns: 63px 1fr;
   text-align: left;
   font:
-    17px/1.5 Georgia,
-    serif;
+    17px/1.5 var(--font-reading);
   padding: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 .transcript button[aria-current] {
-  background: var(--tint);
-  color: var(--pine);
+  background: var(--selected);
+  color: var(--primary);
 }
 .transcript small {
   display: flex;
   align-items: baseline;
   gap: 2px;
-  font: 13px/1.65 system-ui;
+  font: 13px/1.65 var(--font-ui);
 }
 dialog {
   position: fixed;
@@ -297,14 +257,14 @@ dialog {
   width: 100%;
   max-height: 80dvh;
   overflow: auto;
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 dialog .line {
   margin-bottom: 12px;
 }
 dialog::backdrop {
-  background: #10292773;
+  background: var(--overlay);
   backdrop-filter: blur(3px);
 }
 .toast {
@@ -312,25 +272,14 @@ dialog::backdrop {
   inset: auto 5% 30px;
   max-width: 480px;
   margin: auto;
-  background: #134d43;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
   padding: 12px 16px;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--control-text);
   z-index: 12;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   pointer-events: none;
-}
-@keyframes rise {
-  from {
-    transform: translateY(4px);
-    opacity: 0;
-  }
-}
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
 }
 @media (max-width: 365px) {
   .tabs button svg {
@@ -347,13 +296,6 @@ dialog::backdrop {
     padding: 9px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-  }
-}
 .transcript {
   position: relative;
 }
@@ -362,12 +304,12 @@ dialog::backdrop {
 }
 .bar .planLink,
 .finishAudio {
-  background: var(--tint);
+  background: var(--selected);
   border: 0;
-  color: var(--pine);
+  color: var(--primary);
   font-weight: 600;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 .finishAudio {
   margin-top: 12px;

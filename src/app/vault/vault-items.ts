@@ -72,9 +72,9 @@ export function toggleFilterSelection(value: string, current: string[]): string[
 export function getDifficultyStyle(difficulty: string) {
   switch (difficulty) {
     case "HARD":
-      return "bg-orange-50 border-orange-200";
+      return "bg-warning/10 border-warning/30";
     case "VERY_HARD":
-      return "bg-red-50 border-red-200";
+      return "bg-destructive/10 border-destructive/30";
     default:
       return "hover:border-primary/25";
   }

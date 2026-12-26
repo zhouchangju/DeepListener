@@ -207,7 +207,7 @@ export default function ProviderConfigDialog({
                   aria-pressed={provider === p.id}
                   className={`px-3 py-1.5 text-xs rounded-full border transition-colors ${
                     provider === p.id
-                      ? "bg-primary text-white border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      ? "bg-primary text-primary-foreground border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                       : "bg-background text-muted-foreground border-border hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   }`}
                 >
@@ -299,7 +299,7 @@ export default function ProviderConfigDialog({
           </div>
 
           {isConfigured && (
-            <div className="space-y-2 rounded-lg border border-amber-300/50 bg-amber-50/60 p-3 dark:border-amber-400/20 dark:bg-amber-500/10" aria-labelledby="provider-test-title">
+            <div className="space-y-2 rounded-lg border border-warning/30 bg-warning/10 p-3" aria-labelledby="provider-test-title">
               <p id="provider-test-title" className="text-xs font-medium text-foreground">{t("testTitle")}</p>
               <p id="provider-test-disclosure" className="text-xs text-muted-foreground">{t("testDisclosure")}</p>
               <label className="flex items-start gap-2 text-xs text-muted-foreground">
@@ -368,7 +368,7 @@ export default function ProviderConfigDialog({
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="w-fit justify-start px-0 text-red-700 hover:bg-transparent hover:text-red-800 dark:text-red-300 dark:hover:text-red-200"
+                className="w-fit justify-start px-0 text-destructive hover:bg-transparent hover:text-destructive"
                 onClick={() => setRemoveConfirmOpen(true)}
                 disabled={loading || testing || removing}
               >

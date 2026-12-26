@@ -85,7 +85,7 @@ export default function RenameTrackModal({ isOpen, onClose, track, onRenamed }: 
                         onClick={() => setTrackType(cat.value)}
                         className={`px-3 py-1.5 text-xs rounded-full border transition-colors ${
                             trackType === cat.value
-                                ? "bg-primary text-white border-primary"
+                                ? "bg-primary text-primary-foreground border-primary"
                                 : "bg-background text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
                         }`}
                     >
@@ -104,8 +104,8 @@ export default function RenameTrackModal({ isOpen, onClose, track, onRenamed }: 
                         onClick={() => setTrackTopic(tp.value)}
                         className={`px-3 py-1.5 text-xs rounded-full border transition-colors ${
                             trackTopic === tp.value 
-                                ? "bg-emerald-600 text-white border-emerald-600" 
-                                : "bg-background text-muted-foreground border-border hover:border-emerald-300 hover:text-foreground"
+                                ? "bg-success text-success-foreground border-success"
+                                : "bg-background text-muted-foreground border-border hover:border-success/30 hover:text-foreground"
                         }`}
                     >
                         {topicT(tp.messageKey as Parameters<typeof topicT>[0])}

@@ -1,5 +1,6 @@
 "use client";
 
+import { observeWaveTheme, waveTheme } from "./audio-player/wave-theme";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import WaveSurfer from "wavesurfer.js";
@@ -25,8 +26,8 @@ type MiniWavePlayerSource = Blob | string;
 export default function MiniWavePlayer({
   audioBlob,
   height = 60,
-  waveColor = "#cbd5e1",
-  progressColor = "#4f46e5",
+  waveColor = "--wave-muted",
+  progressColor = "--primary",
   label,
   playbackRate = 1,
   RightAction,
@@ -77,16 +78,11 @@ export default function MiniWavePlayer({
 
     if (!containerRef.current) return;
 
-    const resolveColor = (explicit: string, token: string, fallback: string) =>
-      explicit || (typeof window !== "undefined" ? getComputedStyle(document.documentElement).getPropertyValue(token).trim() || fallback : fallback);
-
-    const resolvedWaveColor = resolveColor(waveColor, "--border", "#cbd5e1");
-    const resolvedProgressColor = resolveColor(progressColor, "--primary", "#4f46e5");
-
+    const container = containerRef.current;
+    const colors = () => waveTheme(container, waveColor, progressColor);
     const ws = WaveSurfer.create({
-      container: containerRef.current,
-      waveColor: resolvedWaveColor,
-      progressColor: resolvedProgressColor,
+      container,
+      ...colors(),
       cursorColor: "transparent", // 隐藏光标，保持简洁
       barWidth: 2,
       barGap: 1,
@@ -95,6 +91,7 @@ export default function MiniWavePlayer({
       normalize: true, // 归一化波形，让录音声音小的时候波形也明显
     });
 
+    const stopTheme = observeWaveTheme(() => ws.setOptions(colors()));
     if (enableRegions) {
       const regions = ws.registerPlugin(RegionsPlugin.create());
       regions.enableDragSelection({
@@ -171,6 +168,7 @@ export default function MiniWavePlayer({
     }
 
     return () => {
+      stopTheme();
       ws.destroy();
       wavesurferRef.current = null;
       regionsRef.current = null;

@@ -8,6 +8,12 @@ Design for at least five years of change. Keep one learning experience and one o
 - Preserve constraints. Enforce boundaries at package interfaces, runtime validation and behavior tests before retiring prose. A change must remain safe when an agent never reads these notes.
 - Reduce maintenance. Prefer stable, versioned data and reversible upgrades. Keep a check or experiment only when it prevents a recurring failure or supports a repeatable workflow.
 
+## UI design system
+
+For any page, component, chart or interaction, start with the [Calm Slate guide](docs/design-system.md). Both clients use [shared styles](packages/design-system/index.css) and [React patterns](packages/design-system/patterns.tsx). Use [desktop controls](src/components/ui/) in Next.js. Keep feature CSS focused on layout and content. Never redefine the shared palette in a feature.
+
+Check the development gallery at `/dev/design-system`. Run `npm run design:check` and `npm run design:visual` for UI changes, then `npm run verify`.
+
 ## Project Structure & Module Organization
 DeepListener is a Next.js App Router project. Route entry points live in `src/app` (`library`, `practice/[id]`, `review`, `vault`, `dashboard`) and API handlers live under `src/app/api`. Reusable UI is split between `src/components/ui` for primitives and `src/components/feature` for listening workflows such as `AudioPlayer` and `ShadowingConsole`. Shared logic lives in `src/lib`, with transcription providers in `src/lib/transcription`. Prisma schema lives in `prisma/`; with the default `DATABASE_URL="file:./dev.db"`, Prisma resolves the SQLite file as `prisma/dev.db`. Original audio and video-derived MP3 files live in `public/uploads/`; original local videos live in `public/videos/` and are intentionally excluded from remote sync. Project notes live in `docs/`.
 
@@ -18,7 +24,7 @@ For detailed architecture, environment config, and code organization, see [CLAUD
 - `npm run dev`: start the local Next.js dev server.
 - `npm run build`: create a production build; use this before major merges.
 - `npm run lint`: run ESLint across the repo.
-- `npm run verify`: the single loop arbiter — runs `lint` + `test:ci` + `build`. This is what CI runs after `prisma generate`, so it is the exact same gate locally and remotely. Treat a change as done only when this is green.
+- `npm run verify`: the single loop arbiter — runs `lint`, `test:ci` (including the design guard), `build` and `pocket:build`. CI runs each gate separately after `prisma generate`. Treat a change as done only when this is green.
 - `npm run verify:quick`: lint + tests only, for fast inner-loop iterations before committing to a full build.
 - `node --import tsx --test <paths>`: run targeted tests for touched routes, hooks, or components. Use this for scoped verification before the full `verify`.
 - `npx prisma generate`: regenerate the Prisma client. Required once after install or after any `schema.prisma` change before `test:ci`/`build` will pass.

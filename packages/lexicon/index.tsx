@@ -119,7 +119,7 @@ export default function Lexicon({ course, term, onTerm, onSave }: LexiconProps) 
       {query && (
         <div className={styles.actions}>
           {/[a-z]/.test(query) && query.length <= 120 && <Pronunciation key={query} text={query} />}
-          <button type="button" className={styles.save} onClick={() => onSave(term.trim())}>
+          <button type="button" className="dl-button" data-variant="default" onClick={() => onSave(term.trim())}>
             加入复习
           </button>
         </div>

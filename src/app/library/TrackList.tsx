@@ -173,7 +173,7 @@ export default function TrackList({
           const cardContent = (
             <Card
               className={`hover:-translate-y-0.5 hover:shadow-card-hover transition-[transform,box-shadow] duration-200 ease-out relative group ${
-              track.status === "LEARNT" ? "bg-green-50/30 dark:bg-green-500/10" : "hover:bg-slate-50 dark:hover:bg-accent/60"
+              track.status === "LEARNT" ? "bg-success/10" : "hover:bg-accent dark:hover:bg-accent/60"
             } ${selectionMode ? "cursor-default" : "cursor-pointer"} ${
               isSelected ? "ring-2 ring-primary" : ""
             }`}
@@ -211,7 +211,7 @@ export default function TrackList({
                       ? "bg-primary border-primary"
                       : "bg-background border-border hover:border-primary/70"
                   }`}>
-                    {isSelected && <CheckIcon className="w-4 h-4 text-white" aria-hidden="true" />}
+                    {isSelected && <CheckIcon className="w-4 h-4 text-primary-foreground" aria-hidden="true" />}
                   </span>
                 </button>
               )}
@@ -286,7 +286,7 @@ export default function TrackList({
                         </DropdownMenuItem>
                         <DropdownMenuItem 
                           onClick={(e) => handleAction(e, "delete", track)}
-                          className="text-red-600 focus:text-red-600 focus:bg-red-50"
+                          className="text-destructive focus:text-destructive focus:bg-destructive/10"
                         >
                           <Trash2 className="mr-2 h-4 w-4" /> {t("deletePermanently")}
                         </DropdownMenuItem>

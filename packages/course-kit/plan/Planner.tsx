@@ -183,7 +183,7 @@ export default function Planner({ rows, byId, book, save, enter, selected, selec
             学习数据
           </button>
         </div>
-        <button className={s.primary} onClick={() => setEditor("new")}>
+        <button className="dl-button" data-variant="default" onClick={() => setEditor("new")}>
           <Plus size={17} />
           新目标
         </button>
@@ -301,7 +301,7 @@ export default function Planner({ rows, byId, book, save, enter, selected, selec
               <div>
                 <h2>这周想学到哪一步？</h2>
                 <p>选几讲，定下截止日。软件会排好每天的精听、精读和写作，也可以只安排自己的待办。</p>
-                <button className={s.primary} onClick={() => setEditor("new")}>
+                <button className="dl-button" data-variant="default" onClick={() => setEditor("new")}>
                   制定第一份计划 <ArrowRight size={16} />
                 </button>
               </div>
@@ -332,7 +332,7 @@ export default function Planner({ rows, byId, book, save, enter, selected, selec
                         {next.lesson ? " · " + detail(next) : ""}
                       </strong>
                     </div>
-                    <button className={s.primary} disabled={!canOpen(next)} onClick={() => launch(next)}>
+                    <button className="dl-button" data-variant="default" disabled={!canOpen(next)} onClick={() => launch(next)}>
                       {!canOpen(next)
                         ? "请先导入课程"
                         : next.kind === "custom"
@@ -347,7 +347,7 @@ export default function Planner({ rows, byId, book, save, enter, selected, selec
                       <small>目标已达成</small>
                       <strong>完成了全部 {stats.total} 项。下一次，换一份新材料检验自己。</strong>
                     </div>
-                    <button className={s.primary} onClick={() => setShow("stats")}>
+                    <button className="dl-button" data-variant="default" onClick={() => setShow("stats")}>
                       看看我的进步
                     </button>
                   </div>
@@ -360,7 +360,7 @@ export default function Planner({ rows, byId, book, save, enter, selected, selec
                       role="img"
                       aria-label={"目标进度 " + stats.percent + "%"}
                       style={{
-                        background: "conic-gradient(var(--pine) " + stats.percent + "%, var(--line) 0)",
+                        background: "conic-gradient(var(--primary) " + stats.percent + "%, var(--border) 0)",
                       }}
                     >
                       <strong>

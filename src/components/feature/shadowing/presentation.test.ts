@@ -21,7 +21,7 @@ import {
 test("shadowing overlay avoids backdrop blur to reduce full-screen repainting", () => {
   assert.equal(
     getShadowingOverlayClassName(),
-    "fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/95 p-4 outline-none sm:items-center"
+    "fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-media-canvas/95 p-4 outline-none sm:items-center"
   );
 });
 
@@ -180,7 +180,7 @@ test("practice mode buttons expose a prominent active state", () => {
   );
   assert.match(
     getPracticeModeButtonClassName("dictation", "dictation"),
-    /bg-emerald-600/
+    /bg-success/
   );
   assert.match(
     getPracticeModeButtonClassName("shadowing", "dictation"),

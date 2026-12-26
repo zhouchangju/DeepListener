@@ -269,7 +269,7 @@ export default function LibraryManager({ tracks }: LibraryManagerProps) {
                     variant="ghost" 
                     size="sm" 
                     onClick={clearFilters}
-                    className="h-8 px-2 text-muted-foreground hover:text-red-600"
+                    className="h-8 px-2 text-muted-foreground hover:text-destructive"
                 >
                     <X className="w-4 h-4 mr-1" /> {t("clearFilters")}
                 </Button>

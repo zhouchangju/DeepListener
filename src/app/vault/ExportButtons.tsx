@@ -147,7 +147,7 @@ export default function ExportButtons({
                 className={`px-2.5 py-1 text-xs rounded-full border transition-all ${
                   selectedDifficulties.includes(value)
                     ? 'bg-primary/15 border-primary text-primary'
-                    : 'bg-background border-border text-muted-foreground hover:border-gray-300 hover:text-foreground'
+                    : 'bg-background border-border text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground'
                 }`}
               >
                 {label}
@@ -168,7 +168,7 @@ export default function ExportButtons({
                   className={`px-2.5 py-1 text-xs rounded-full border transition-all max-w-[160px] truncate ${
                     selectedTrackIds.includes(track.id)
                       ? 'bg-primary/15 border-primary text-primary'
-                      : 'bg-background border-border text-muted-foreground hover:border-gray-300 hover:text-foreground'
+                      : 'bg-background border-border text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground'
                   }`}
                   title={track.title}
                 >
@@ -201,7 +201,7 @@ export default function ExportButtons({
             {(dateFrom || dateTo) && (
               <button
                 onClick={clearDateFilter}
-                className="text-xs text-muted-foreground hover:text-red-600 transition-colors"
+                className="text-xs text-muted-foreground hover:text-destructive transition-colors"
                 title={t("clearDateFilter")}
                 aria-label={t("clearDateFilter")}
               >
@@ -216,7 +216,7 @@ export default function ExportButtons({
           <div className="flex items-end">
             <button
               onClick={clearAllFilters}
-              className="px-3 py-1 text-xs text-muted-foreground hover:text-red-600 border border-border rounded-md hover:border-red-200 transition-all"
+              className="px-3 py-1 text-xs text-muted-foreground hover:text-destructive border border-border rounded-md hover:border-destructive/30 transition-all"
             >
               {t("clearAll")}
             </button>

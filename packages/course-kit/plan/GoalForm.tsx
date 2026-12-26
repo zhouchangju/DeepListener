@@ -395,7 +395,7 @@ export default function GoalForm({
               ? " · 平均 " + Math.ceil(estimate / dates.length) + " 分钟/学习日"
               : ""}
           </small>
-          <button type="submit" className={s.primary} disabled={busy}>
+          <button type="submit" className="dl-button" data-variant="default" disabled={busy}>
             <Check size={16} />
             {original ? "保存修改" : "创建目标"}
           </button>

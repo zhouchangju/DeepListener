@@ -1,3 +1,4 @@
+import { Page, PageHeader } from "@deeplistener/design-system";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, CheckCircle2, CircleDashed, RefreshCw, ShieldAlert, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -14,13 +15,13 @@ export const dynamic = "force-dynamic";
 
 const statusStyles: Record<ReadinessStatus, { className: string }> = {
   ready: {
-    className: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-200",
+    className: "border-success/30 bg-success/10 text-success-text",
   },
   action: {
-    className: "border-red-200 bg-red-50 text-red-700 dark:border-red-400/25 dark:bg-red-500/10 dark:text-red-200",
+    className: "border-destructive/30 bg-destructive/10 text-destructive",
   },
   limited: {
-    className: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200",
+    className: "border-warning/30 bg-warning/10 text-warning-text",
   },
 };
 
@@ -33,24 +34,15 @@ export default async function SetupPage() {
   const providerSummary = await getProviderSummaryAsync();
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-10 md:py-16">
-      <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-        <div className="max-w-2xl">
-          <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary dark:text-primary">
-            <ShieldCheck className="h-4 w-4" />
-            {t("eyebrow")}
-          </div>
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{t("heading")}</h1>
-          <p className="mt-3 text-muted-foreground">
-            {t("subtitle")}
-          </p>
-        </div>
-        <Button asChild variant="outline">
-          <Link href="/setup">
-            <RefreshCw /> {t("runAgain")}
-          </Link>
-        </Button>
+    <Page className="max-w-5xl">
+      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary">
+        <ShieldCheck className="h-4 w-4" />{t("eyebrow")}
       </div>
+      <PageHeader
+        title={t("heading")}
+        description={t("subtitle")}
+        actions={<Button asChild variant="outline"><Link href="/setup"><RefreshCw />{t("runAgain")}</Link></Button>}
+      />
 
       <Card className="mb-8 gap-3 border-primary/25 bg-primary/10 py-5 dark:border-primary/20 dark:bg-primary/10">
         <CardContent className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
@@ -120,17 +112,17 @@ export default async function SetupPage() {
 
       <DataSafetyActions />
 
-      <div className="mt-8 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm dark:border-amber-400/25 dark:bg-amber-500/10">
-        <ShieldAlert className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-300" />
+      <div className="mt-8 flex gap-3 rounded-xl border border-warning/30 bg-warning/10 p-5 text-sm">
+        <ShieldAlert className="h-5 w-5 shrink-0 text-warning-text" />
         <div>
-          <p className="font-semibold text-amber-800 dark:text-amber-200">{t("safetyNotice.title")}</p>
-          <p className="mt-1 text-amber-700 dark:text-amber-200/80">{t("safetyNotice.body")}</p>
+          <p className="font-semibold text-warning-text">{t("safetyNotice.title")}</p>
+          <p className="mt-1 text-warning-text">{t("safetyNotice.body")}</p>
         </div>
       </div>
 
       <div className="mt-8 rounded-xl border bg-card p-5 text-sm text-muted-foreground">
         {t("providerNote")}
       </div>
-    </div>
+    </Page>
   );
 }

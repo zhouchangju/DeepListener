@@ -1,23 +1,8 @@
 .memory {
-  --pine: #106659;
-  --ink: #203a33;
-  --muted: #536961;
-  --paper: #fffdf6;
-  --line: #cddbd2;
-  --tint: #e8f4ed;
   min-width: 0;
-  color: var(--ink);
+  color: var(--foreground);
   overflow-wrap: anywhere;
   line-height: 1.55;
-}
-
-:global(.dark) .memory {
-  --pine: #8addc5;
-  --ink: #e6f3ed;
-  --muted: #b0c7bf;
-  --paper: #182d28;
-  --line: #426258;
-  --tint: #24493e;
 }
 
 .memory ul {
@@ -30,9 +15,9 @@
 
 .memory li {
   padding: clamp(0.75rem, 3vw, 1.1rem);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   min-width: 0;
 }
 
@@ -48,7 +33,7 @@
 
 .memory small {
   display: block;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 
 .heading,
@@ -66,10 +51,10 @@
 
 .heading span {
   font-size: 0.83rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   padding: 0.15rem 0.65rem;
-  background: var(--tint);
-  color: var(--pine);
+  background: var(--selected);
+  color: var(--primary);
 }
 
 .memory details {
@@ -78,17 +63,17 @@
 
 .memory summary {
   cursor: pointer;
-  color: var(--pine);
+  color: var(--primary);
   padding: 0.45rem 0;
 }
 
 .memory button {
-  border: 1px solid var(--pine);
-  border-radius: 0.65rem;
-  background: var(--pine);
-  color: var(--paper);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--primary-foreground);
   padding: 0.5rem 0.8rem;
-  min-height: 44px;
+  min-height: var(--control-height);
   cursor: pointer;
   white-space: normal;
   font: inherit;
@@ -96,7 +81,7 @@
 
 .memory .secondary {
   background: transparent;
-  color: var(--pine);
+  color: var(--primary);
 }
 
 .memory button:disabled {
@@ -105,12 +90,12 @@
 }
 
 .memory :is(button, summary, textarea):focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 
 .practice {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   padding-top: 0.9rem;
 }
 
@@ -121,10 +106,10 @@
   box-sizing: border-box;
   padding: 0.65rem;
   margin: 0.3rem 0;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 0.6rem;
-  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--foreground);
   font: inherit;
   font-size: 1rem;
 }

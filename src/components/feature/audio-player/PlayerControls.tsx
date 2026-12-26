@@ -62,7 +62,7 @@ export const PlayerControls = memo(function PlayerControls({
           variant={loopMode ? "default" : "outline"}
           size="sm"
           className={`h-9 rounded-full px-4 ${
-            loopMode ? "bg-primary border-transparent text-white hover:bg-primary" : "text-muted-foreground"
+            loopMode ? "bg-primary border-transparent text-primary-foreground hover:bg-primary" : "text-muted-foreground"
           }`}
           onClick={onToggleLoop}
         >
@@ -73,7 +73,7 @@ export const PlayerControls = memo(function PlayerControls({
           variant="ghost"
           size="sm"
           onClick={onClearRegions}
-          className="h-9 rounded-full text-muted-foreground hover:text-red-500"
+          className="h-9 rounded-full text-muted-foreground hover:text-destructive"
         >
           <Eraser className="h-4 w-4 mr-2" /> {t("clear")}
         </Button>

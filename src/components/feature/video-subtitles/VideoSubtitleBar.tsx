@@ -15,13 +15,13 @@ export function VideoSubtitleBar({
   onVisibleChange,
 }: VideoSubtitleBarProps) {
   return (
-    <section className="border-b border-slate-800 bg-slate-950 text-white">
+    <section className="border-b border-media-text/15 bg-media-canvas text-media-text">
       {visible && (
         <div
           aria-live="off"
           className="flex min-h-16 items-center justify-center bg-black/80 px-6 py-3"
         >
-          <p className="line-clamp-2 max-w-4xl text-center text-base font-medium leading-6 text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.95)] sm:text-lg">
+          <p className="line-clamp-2 max-w-4xl text-center text-base font-medium leading-6 text-media-text [text-shadow:0_1px_3px_var(--media-canvas)] sm:text-lg">
             {subtitle ?? "\u00a0"}
           </p>
         </div>
@@ -33,7 +33,7 @@ export function VideoSubtitleBar({
           variant="ghost"
           size="sm"
           aria-pressed={visible}
-          className="text-slate-200 hover:bg-slate-800 hover:text-white"
+          className="text-media-text/90 hover:bg-media-text/10 hover:text-media-text"
           onClick={() => onVisibleChange(!visible)}
         >
           <Captions aria-hidden="true" />

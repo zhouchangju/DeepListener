@@ -40,10 +40,10 @@ function ChartWrapper({ children, fallbackHeight = 250 }: { children: React.Reac
 export function StabilityDistributionChart({ data }: { data: { name: string; value: number }[] }) {
   const palette = getChartPalette();
   const stabilityColors: Record<string, string> = {
-    "New": "#94a3b8",
+    "New": palette.axis,
     "Short-term": palette.primary,
     "Mid-term": palette.purple,
-    "Long-term": "#d946ef",
+    "Long-term": palette.pink,
     "Mature": palette.success,
   };
   return (
@@ -94,7 +94,7 @@ export function RetentionTrendChart({ data }: { data: { date: string; retention:
 
 export function OverdueBacklogChart({ data }: { data: { name: string; value: number }[] }) {
   const palette = getChartPalette();
-  const COLORS = ["#ef4444", "#f97316", palette.warning, palette.success];
+  const COLORS = [palette.danger, palette.orange, palette.warning, palette.success];
   return (
     <ChartWrapper>
       <BarChart data={data} layout="vertical">

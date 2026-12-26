@@ -1,23 +1,10 @@
 .root {
-  --pine: #106659;
-  --muted: #536560;
-  --line: #cadbd4;
-  --wash: #edf5ef;
-  --paper: #fffdf6;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   line-height: 1.55;
   font-size: 0.9rem;
   overflow-wrap: anywhere;
-}
-
-:global(.dark) .root {
-  --pine: #91e0ca;
-  --muted: #b3c8c2;
-  --line: #425e56;
-  --wash: #17352f;
-  --paper: #132622;
 }
 
 .root section {
@@ -38,23 +25,23 @@
   display: none;
 }
 .root h3 {
-  font-size: 1rem;
+  font-size: var(--section-title);
 }
 .root small,
 .note,
 .tallies dt {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 0.8rem;
 }
 
 .root button,
 .root select {
-  min-height: 44px;
+  min-height: var(--control-height);
   max-width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 0.65rem;
-  background: var(--paper);
-  color: var(--pine);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  color: var(--primary);
   padding: 0.5rem 0.7rem;
   font: inherit;
   font-weight: 600;
@@ -68,16 +55,12 @@
 }
 .root button:focus-visible,
 .root select:focus-visible {
-  outline: 2px solid var(--pine);
-  outline-offset: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 .root button:hover,
 .root select:hover {
-  border-color: var(--pine);
-}
-.root .primary {
-  color: var(--paper);
-  background: var(--pine);
+  border-color: var(--primary);
 }
 .buttons {
   display: flex;
@@ -85,9 +68,9 @@
   gap: 0.5rem;
 }
 .next {
-  background: var(--wash);
+  background: var(--selected);
   padding: 0.85rem;
-  border-radius: 0.85rem;
+  border-radius: var(--radius-card);
 }
 
 .tallies {
@@ -97,12 +80,12 @@
 }
 
 .tallies div {
-  border-top: 2px solid var(--line);
+  border-top: 2px solid var(--border);
   padding-block-start: 0.35rem;
 }
 .tallies dd {
   font-size: 1.35rem;
-  color: var(--pine);
+  color: var(--primary);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
@@ -120,7 +103,7 @@
   left: -0.75rem;
   top: 0;
   bottom: 0;
-  border-left: 2px solid var(--line);
+  border-left: 2px solid var(--border);
 }
 
 .path li:first-child::before {
@@ -138,7 +121,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--pine);
+  background: var(--primary);
 }
 
 .path button {

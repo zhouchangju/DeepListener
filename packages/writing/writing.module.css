@@ -1,28 +1,10 @@
 .panel {
-  --ink: #192d32;
-  --muted: #52686a;
-  --paper: #fffefb;
-  --line: #d6dfdb;
-  --pine: #106659;
-  --mist: #e3f2ed;
-  --brass: #9c6228;
-  --book: Georgia, "Times New Roman", serif;
-  color: var(--ink);
+  color: var(--foreground);
   font-size: 16px;
   line-height: 1.65;
   min-width: 0;
   overflow-wrap: anywhere;
   container-type: inline-size;
-}
-
-:global(.dark) .panel {
-  --ink: #e7f1ed;
-  --muted: #aac2bb;
-  --paper: #15272b;
-  --line: #405758;
-  --pine: #89d8c5;
-  --mist: #213e3c;
-  --brass: #e3ad76;
 }
 
 .panel, .task, .controls, .editor {
@@ -36,7 +18,7 @@
 }
 
 .panel h3 {
-  font-size: 21px;
+  font-size: var(--section-title);
   line-height: 1.45;
   font-weight: 650;
 }
@@ -44,21 +26,21 @@
 .panel h4, .panel summary, .controls label, .editor > span {
   font-size: 15px;
   font-weight: 600;
-  color: var(--pine);
+  color: var(--primary);
 }
 
 .panel small {
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--muted-foreground);
+  font-size: var(--control-text);
   font-weight: 400;
 }
 
 .panel :is(button, select, textarea) {
   box-sizing: border-box;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--foreground);
   font: inherit;
   max-width: 100%;
   min-width: 0;
@@ -66,7 +48,7 @@
 }
 
 .panel :is(button, select, summary) {
-  min-height: 42px;
+  min-height: var(--control-height);
   cursor: pointer;
 }
 
@@ -76,7 +58,7 @@
 }
 
 .panel :is(button, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
 
@@ -86,13 +68,7 @@
 }
 
 .panel button:enabled:hover {
-  border-color: var(--pine);
-}
-
-.panel button.primary {
-  color: var(--paper);
-  background: var(--pine);
-  font-weight: 600;
+  border-color: var(--primary);
 }
 
 .modes, .actions, .nav, .editor > span {
@@ -106,7 +82,7 @@
 .modes {
   justify-content: start;
   gap: 6px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 12px;
 }
 
@@ -116,8 +92,8 @@
 }
 
 .modes button[aria-pressed="true"] {
-  color: var(--pine);
-  background: var(--mist);
+  color: var(--primary);
+  background: var(--selected);
   font-weight: 600;
 }
 
@@ -134,7 +110,7 @@
 }
 
 .passage, .first, .editor textarea {
-  font: 19px/1.72 var(--book);
+  font: 19px/1.72 var(--font-reading);
   white-space: pre-wrap;
 }
 
@@ -158,19 +134,19 @@
 }
 
 .prompt {
-  border-left: 3px solid var(--brass);
+  border-left: 3px solid var(--warning-text);
   padding-left: 16px;
 }
 
 .prompt h4 {
-  color: var(--brass);
+  color: var(--warning-text);
 }
 
 .context, .review {
-  background: var(--paper);
+  background: var(--card);
   padding: 5px 16px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
 }
 
 .panel summary {
@@ -183,7 +159,7 @@
 }
 
 .review {
-  background: var(--mist);
+  background: var(--selected);
   border-color: transparent;
 }
 
@@ -199,13 +175,13 @@
 
 .chart caption {
   text-align: left;
-  font: 19px/1.4 var(--book);
+  font: 19px/1.4 var(--font-reading);
   padding-bottom: 8px;
 }
 
 .chart :is(th, td) {
   padding: 9px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
 
 .chart th {
@@ -213,29 +189,29 @@
 }
 
 .chart thead {
-  color: var(--muted);
-  background: var(--mist);
+  color: var(--muted-foreground);
+  background: var(--selected);
 }
 
 .track, .track span {
   display: block;
   height: 5px;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 
 .track {
   position: relative;
   margin-top: 5px;
-  background: var(--line);
+  background: var(--border);
 }
 
 .track span {
   position: absolute;
-  background: var(--pine);
+  background: var(--primary);
 }
 
 .chart td:last-child .track span {
-  background: var(--brass);
+  background: var(--warning-text);
 }
 
 .editor {
@@ -249,8 +225,8 @@
 }
 
 .editor textarea::placeholder {
-  font: 16px/1.6 system-ui, sans-serif;
-  color: var(--muted);
+  font: 16px/1.6 var(--font-ui);
+  color: var(--muted-foreground);
 }
 
 .actions {
@@ -259,7 +235,7 @@
 
 .nav {
   padding-top: 15px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 @container (max-width: 430px) {

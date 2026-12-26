@@ -11,8 +11,8 @@ interface DifficultySelectorProps {
 
 const DIFFICULTIES = [
   { value: "NORMAL", labelKey: "normal", color: "text-muted-foreground", iconColor: "text-muted-foreground", borderColor: "border-border", ringColor: "ring-border" },
-  { value: "HARD", labelKey: "hard", color: "text-orange-500", iconColor: "text-orange-500", borderColor: "border-orange-500", ringColor: "ring-orange-200" },
-  { value: "VERY_HARD", labelKey: "veryHard", color: "text-red-600", iconColor: "text-red-600", borderColor: "border-red-600", ringColor: "ring-red-200" },
+  { value: "HARD", labelKey: "hard", color: "text-warning-text", iconColor: "text-warning-text", borderColor: "border-warning", ringColor: "ring-warning/30" },
+  { value: "VERY_HARD", labelKey: "veryHard", color: "text-destructive", iconColor: "text-destructive", borderColor: "border-destructive", ringColor: "ring-destructive/30" },
 ] as const;
 
 export default function DifficultySelector({ value, onChange }: DifficultySelectorProps) {

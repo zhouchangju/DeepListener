@@ -43,8 +43,8 @@ export default function ShadowingVisualization({
           <MiniWavePlayer
             audioBlob={originalBlob}
             label={t("originalLabel")}
-            waveColor="#94a3b8"
-            progressColor="#475569"
+            waveColor="--wave-muted"
+            progressColor="--muted-foreground"
             playbackRate={playbackRate}
             enableRegions={true}
             loop={isLooping}
@@ -86,8 +86,8 @@ export default function ShadowingVisualization({
             key={`${sentenceId}-user`}
             audioBlob={userBlob}
             label={t("yourVoice")}
-            waveColor="#fca5a5"
-            progressColor="#e11d48"
+            waveColor="--wave-recording"
+            progressColor="--destructive"
             autoPlay={true}
           />
         </div>

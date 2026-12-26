@@ -179,7 +179,7 @@ function Practice({
           </span>
           <button
             type="button"
-            className={styles.primary}
+            className="dl-button" data-variant="default"
             disabled={!draft.trim() || (full && !drill)}
             onClick={submit}
           >

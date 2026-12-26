@@ -89,7 +89,7 @@ export function VaultListItem({ item, isPlaying, onPlay, onEdit, onToggleArchive
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-muted-foreground hover:text-amber-600"
+                  className="h-8 w-8 text-muted-foreground hover:text-warning-text"
                   onClick={() => onToggleArchive(item.id)}
                   title={item.isArchived ? t("unarchiveTitle") : t("archiveTitle")}
                   aria-label={item.isArchived ? t("unarchiveTitle") : t("archiveTitle")}
@@ -99,7 +99,7 @@ export function VaultListItem({ item, isPlaying, onPlay, onEdit, onToggleArchive
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-muted-foreground hover:text-red-600"
+                  className="h-8 w-8 text-muted-foreground hover:text-destructive"
                   onClick={() => onDelete(item.id)}
                   aria-label={t("deleteAction")}
                 >
@@ -117,7 +117,7 @@ export function VaultListItem({ item, isPlaying, onPlay, onEdit, onToggleArchive
                   </span>
                 </div>
                 <div className="flex items-center gap-1" title={t("difficultyTitle")}>
-                  <BarChart3 className="h-3 w-3 text-amber-400" />
+                  <BarChart3 className="h-3 w-3 text-warning-text" />
                   <span>
                     D:{" "}
                     <span className="font-medium text-foreground">
@@ -126,7 +126,7 @@ export function VaultListItem({ item, isPlaying, onPlay, onEdit, onToggleArchive
                   </span>
                 </div>
                 <div className="flex items-center gap-1" title={t("retrievalTitle")}>
-                  <ArrowUpDown className="h-3 w-3 text-emerald-400" />
+                  <ArrowUpDown className="h-3 w-3 text-success-text" />
                   <span>
                     R/L: <span className="font-medium text-foreground">{item.retrieval ?? 0}/{item.lapse ?? 0}</span>
                   </span>

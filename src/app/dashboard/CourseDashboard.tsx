@@ -1,5 +1,7 @@
 "use client";
 
+import { PageHeader, ErrorState } from "@deeplistener/design-system";
+import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { z } from "zod";
@@ -154,18 +156,13 @@ export default function CourseDashboard() {
   }, []);
   return (
     <section className={s.dashboard}>
-      <header>
-        <div>
-          <span>OMSCS　/　课程与英语</span>
-          <h1>学习分析</h1>
-        </div>
-        <a href="/courses#plan">
-          <CalendarDays size={17} />
-          学习计划
-        </a>
-      </header>
+      <PageHeader
+        title="学习分析"
+        description="OMSCS · 课程与英语"
+        actions={<Button asChild variant="outline"><a href="/courses#plan"><CalendarDays />学习计划</a></Button>}
+      />
       {error ? (
-        <p role="alert">未能读取课程记录，请确认课程盘已连接并刷新。</p>
+        <ErrorState>未能读取课程记录，请确认课程盘已连接并刷新。</ErrorState>
       ) : !data ? (
         <p role="status">正在读取课程记录…</p>
       ) : (

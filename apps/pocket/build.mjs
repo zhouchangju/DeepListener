@@ -1,3 +1,4 @@
+import { transform } from "lightningcss-wasm";
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -14,6 +15,15 @@ await build({
   loader: { ".module.css": "local-css" },
   define: { "process.env.NODE_ENV": '"production"' },
 });
+// esbuild leaves OKLCH inside CSS variables unchanged. Ship sRGB fallbacks for older WebViews.
+const css = "dist/app.css";
+writeFileSync(css, transform({
+  filename: css,
+  code: readFileSync(css),
+  targets: { chrome: 105 << 16 },
+  minify: true,
+}).code);
+
 const files = [
   "index.html",
   "app.js",

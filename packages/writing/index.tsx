@@ -148,7 +148,7 @@ export default function WritingPanel({ lesson, progress, patch, capture, done }:
         <div className={styles.actions}>
           <small>{submitted ? "改写单独保留，首答不变。" : "至少写 3 个英文单词。提交后首答将锁定。"}</small>
           {!submitted ? (
-            <button type="button" className={styles.primary} disabled={words < 3}
+            <button type="button" className="dl-button" data-variant="default" disabled={words < 3}
               onClick={() => { save(id + ".first", value.trim()); done(); }}>提交并查看讲评</button>
           ) : (
             <button type="button" disabled={words < 3} onClick={() => capture(value.trim())}>

@@ -1,39 +1,23 @@
-.modal {
-  margin: auto;
-  padding: 26px;
-  max-width: min(92vw, 580px);
-  border-radius: 22px;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  background: var(--paper);
-  max-height: 85dvh;
-  overflow-y: auto;
-}
-.modal::backdrop {
-  background: #0a282964;
-  backdrop-filter: blur(4px);
-}
 .modal h2 {
-  font-size: 22px;
-  font-weight: 650;
+  font-size: var(--section-title);
+  font-weight: 600;
 }
 .modal p,
 .modal label {
   display: block;
-  margin: 14px 0;
+  margin-block: var(--page-padding);
 }
 .modal input {
   display: block;
-  margin-top: 8px;
+  margin-top: 0.5rem;
   max-width: 100%;
 }
-.modal button,
 .modal input::file-selector-button {
   cursor: pointer;
-  color: var(--pine);
-  background: var(--tint);
-  padding: 10px 15px;
+  color: var(--primary);
+  background: var(--selected);
+  padding: 0.5rem 0.875rem;
   border: 0;
-  border-radius: 10px;
-  margin-right: 8px;
+  border-radius: var(--radius-control);
+  margin-right: 0.5rem;
 }

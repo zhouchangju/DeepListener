@@ -44,7 +44,7 @@ export default function DemoJourneyPanel({ state }: { state: DemoJourneyState })
           return (
             <li key={stateKey} className="flex items-center gap-2 rounded-lg border bg-background/70 px-3 py-2 text-sm">
               {done ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-success-text" aria-hidden="true" />
               ) : (
                 <Circle className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               )}

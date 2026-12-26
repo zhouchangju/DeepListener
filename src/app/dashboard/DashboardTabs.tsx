@@ -5,7 +5,7 @@ import { OverviewSection } from "./sections/OverviewSection";
 import { MemorySection } from "./sections/MemorySection";
 import { WorkloadSection } from "./sections/WorkloadSection";
 import { BehaviorSection } from "./sections/BehaviorSection";
-import { cn } from "@/lib/utils";
+import { Tabs } from "@/components/ui/tabs";
 import { LayoutDashboard, Brain, Activity, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DashboardData } from "./types";
@@ -27,36 +27,19 @@ export function DashboardTabs({ data }: DashboardTabsProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2 border-b border-border pb-px" role="tablist" aria-label={t("tabAria")}>
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            id={`tab-${tab.id}`}
-            aria-selected={activeTab === tab.id}
-            aria-controls={`tabpanel-${tab.id}`}
-            tabIndex={activeTab === tab.id ? 0 : -1}
-            onClick={() => setActiveTab(tab.id)}
-            className={cn(
-              "flex items-center gap-2 px-4 py-2 text-sm font-medium transition-colors relative",
-              activeTab === tab.id
-                ? "text-primary border-b-2 border-primary"
-                : "text-muted-foreground hover:text-foreground hover:bg-accent"
-            )}
-          >
-            <tab.icon className="w-4 h-4" aria-hidden="true" />
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      <div
-        className="mt-6"
-        role="tabpanel"
-        id={`tabpanel-${activeTab}`}
-        aria-labelledby={`tab-${activeTab}`}
-        tabIndex={0}
+      <Tabs
+        label={t("tabAria")}
+        items={tabs.map(({ id, label, icon: Icon }) => ({
+          id,
+          label: (
+            <>
+              <Icon className="size-4" aria-hidden />
+              {label}
+            </>
+          ),
+        }))}
+        value={activeTab}
+        onChange={setActiveTab}
       >
         {activeTab === "overview" && (
           <OverviewSection
@@ -87,7 +70,7 @@ export function DashboardTabs({ data }: DashboardTabsProps) {
             tagData={data.tagData}
           />
         )}
-      </div>
+      </Tabs>
     </div>
   );
 }

@@ -47,7 +47,9 @@
     "courses:pack": "node --import tsx packages/course-kit/pack.mjs",
     "pocket:build": "npm run build -w @deeplistener/pocket",
     "pocket:apk": "npm run apk -w @deeplistener/pocket",
-    "pocket:pack": "node --import tsx scripts/portable-pack.mjs"
+    "pocket:pack": "node --import tsx scripts/portable-pack.mjs",
+    "design:check": "node --import tsx --test packages/design-system/*.test.ts",
+    "design:visual": "node scripts/design-visual.mjs"
   },
   "dependencies": {
     "@deepgram/sdk": "^4.11.3",
@@ -82,7 +84,8 @@
     "@deeplistener/writing": "0.1.0",
     "@deeplistener/lexicon": "0.1.0",
     "@deeplistener/course-kit": "0.1.0",
-    "@deeplistener/coach": "0.1.0"
+    "@deeplistener/coach": "0.1.0",
+    "@deeplistener/design-system": "0.1.0"
   },
   "devDependencies": {
     "@next/swc-wasm-nodejs": "16.2.5",
@@ -102,7 +105,9 @@
     "tsx": "^4.21.0",
     "tw-animate-css": "^1.4.0",
     "typescript": "^5.9.3",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "playwright-core": "1.66.1",
+    "postcss": "^8.5.6"
   },
   "workspaces": [
     "packages/*",

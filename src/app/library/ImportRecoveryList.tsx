@@ -153,12 +153,12 @@ export default function ImportRecoveryList({ refreshToken = 0, configuredProvide
   if (loading || jobs.length === 0) return null;
 
   return (
-    <section className="rounded-lg border border-amber-300/60 bg-amber-50/70 p-3 text-left dark:border-amber-400/25 dark:bg-amber-500/10" aria-labelledby="import-recovery-heading">
-      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-amber-900 dark:text-amber-100">
+    <section className="rounded-lg border border-warning/30 bg-warning/10 p-3 text-left" aria-labelledby="import-recovery-heading">
+      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-warning-text">
         <Wrench className="h-4 w-4" aria-hidden="true" />
         <h2 id="import-recovery-heading">{t("recoveryTitle")}</h2>
       </div>
-      <p className="mb-3 text-xs text-amber-800/80 dark:text-amber-100/80">{t("recoveryBody")}</p>
+      <p className="mb-3 text-xs text-warning-text/80">{t("recoveryBody")}</p>
       <div className="space-y-2" aria-live="polite">
         {jobs.map((job) => {
           const busy = busyId === job.id;
@@ -182,7 +182,7 @@ export default function ImportRecoveryList({ refreshToken = 0, configuredProvide
                   </p>
                 </div>
                 {job.error && (
-                  <p className="max-w-sm text-xs text-red-700 dark:text-red-300">
+                  <p className="max-w-sm text-xs text-destructive">
                     {t(getRecoveryErrorMessageKey(job.error.code) as Parameters<typeof t>[0])}
                   </p>
                 )}
@@ -237,7 +237,7 @@ export default function ImportRecoveryList({ refreshToken = 0, configuredProvide
                     }}
                   />
                 </label>
-                <Button size="sm" variant="ghost" className="ml-auto text-red-700 dark:text-red-300" onClick={() => void remove(job)} disabled={busy || !canRemove}>
+                <Button size="sm" variant="ghost" className="ml-auto text-destructive" onClick={() => void remove(job)} disabled={busy || !canRemove}>
                   <Trash2 /> {t("recoveryDelete")}
                 </Button>
               </div>

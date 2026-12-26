@@ -32,9 +32,9 @@ export const TRACK_STATUS_DISPLAY: Record<
 > = {
   UNLEARNT: {
     label: TRACK_STATUS_LABELS.UNLEARNT,
-    textClass: "text-slate-600 dark:text-slate-300",
-    bgClass: "bg-slate-500/10",
-    dotClass: "bg-slate-500",
+    textClass: "text-muted-foreground",
+    bgClass: "bg-muted-foreground/10",
+    dotClass: "bg-muted-foreground",
   },
   INTENSIVE: {
     label: TRACK_STATUS_LABELS.INTENSIVE,
@@ -44,33 +44,33 @@ export const TRACK_STATUS_DISPLAY: Record<
   },
   ANALYSIS: {
     label: TRACK_STATUS_LABELS.ANALYSIS,
-    textClass: "text-amber-600 dark:text-amber-400",
-    bgClass: "bg-amber-500/10",
-    dotClass: "bg-amber-500",
+    textClass: "text-warning-text",
+    bgClass: "bg-warning/10",
+    dotClass: "bg-warning",
   },
   SHADOWING: {
     label: TRACK_STATUS_LABELS.SHADOWING,
-    textClass: "text-purple-600 dark:text-purple-400",
-    bgClass: "bg-purple-500/10",
-    dotClass: "bg-purple-500",
+    textClass: "text-chart-4",
+    bgClass: "bg-chart-4/10",
+    dotClass: "bg-chart-4",
   },
   SPEED_SHADOWING: {
     label: TRACK_STATUS_LABELS.SPEED_SHADOWING,
-    textClass: "text-pink-600 dark:text-pink-400",
-    bgClass: "bg-pink-500/10",
-    dotClass: "bg-pink-500",
+    textClass: "text-chart-7",
+    bgClass: "bg-chart-7/10",
+    dotClass: "bg-chart-7",
   },
   PARAPHRASE: {
     label: TRACK_STATUS_LABELS.PARAPHRASE,
-    textClass: "text-cyan-600 dark:text-cyan-400",
-    bgClass: "bg-cyan-500/10",
-    dotClass: "bg-cyan-500",
+    textClass: "text-chart-6",
+    bgClass: "bg-chart-6/10",
+    dotClass: "bg-chart-6",
   },
   LEARNT: {
     label: TRACK_STATUS_LABELS.LEARNT,
-    textClass: "text-emerald-600 dark:text-emerald-400",
-    bgClass: "bg-emerald-500/10",
-    dotClass: "bg-emerald-500",
+    textClass: "text-success-text",
+    bgClass: "bg-success/10",
+    dotClass: "bg-success",
   },
 };
 

@@ -129,8 +129,8 @@ export default function DictationPanel({
               <div
                 className={`rounded-full px-4 py-1.5 text-sm font-bold ${
                   result.isExactAfterNormalization
-                    ? "bg-emerald-100 text-emerald-700"
-                    : "bg-amber-100 text-amber-700"
+                    ? "bg-success/20 text-success-text"
+                    : "bg-warning/20 text-warning-text"
                 }`}
               >
                 {result.isExactAfterNormalization ? t("perfect") : `${result.accuracy}%`}
@@ -230,7 +230,7 @@ function ResultBlock({
 function DiffToken({ item }: { item: DictationWordDiff }) {
   if (item.status === "correct") {
     return (
-      <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
+      <span className="rounded-md bg-success/10 px-2 py-0.5 font-medium text-success-text">
         {item.expected}
       </span>
     );
@@ -238,7 +238,7 @@ function DiffToken({ item }: { item: DictationWordDiff }) {
 
   if (item.status === "missing") {
     return (
-      <span className="rounded-md bg-red-50 px-2 py-0.5 font-medium text-red-700 line-through decoration-red-400">
+      <span className="rounded-md bg-destructive/10 px-2 py-0.5 font-medium text-destructive line-through decoration-destructive">
         {item.expected}
       </span>
     );
@@ -253,7 +253,7 @@ function DiffToken({ item }: { item: DictationWordDiff }) {
   }
 
   return (
-    <span className="rounded-md bg-amber-50 px-2 py-0.5 font-medium text-amber-700">
+    <span className="rounded-md bg-warning/10 px-2 py-0.5 font-medium text-warning-text">
       {item.expected} / {item.actual}
     </span>
   );

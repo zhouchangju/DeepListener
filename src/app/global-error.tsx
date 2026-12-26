@@ -1,5 +1,6 @@
 "use client";
 
+import "@deeplistener/design-system/styles.css";
 import { useEffect, useMemo } from "react";
 
 /**
@@ -57,16 +58,16 @@ export default function GlobalError({
     <html lang={locale}>
       <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", padding: "4rem 1rem", textAlign: "center" }}>
         <h1 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>{m.title}</h1>
-        <p style={{ color: "#666", marginBottom: "1.5rem" }}>
+        <p style={{ color: "var(--muted-foreground)", marginBottom: "1.5rem" }}>
           {m.description}
         </p>
         <button
           onClick={reset}
           style={{
             padding: "0.5rem 1rem",
-            borderRadius: "0.5rem",
-            border: "1px solid #ccc",
-            background: "#fff",
+            borderRadius: "var(--radius-control)",
+            border: "1px solid var(--border)",
+            background: "var(--card)",
             cursor: "pointer",
           }}
         >

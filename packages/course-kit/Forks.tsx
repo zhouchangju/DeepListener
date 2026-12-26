@@ -32,7 +32,7 @@ export default function Forks({ histories }: { histories: History[] }) {
         forks(h).map((branch) => (
           <details
             key={branch.id}
-            style={{ borderBlockStart: "1px solid #829b9366", marginBlock: 12, paddingBlock: 8 }}
+            style={{ borderBlockStart: "1px solid var(--border)", marginBlock: 12, paddingBlock: 8 }}
           >
             <summary style={{ cursor: "pointer" }}>
               {h.lesson.toUpperCase()} · 两端都改过，已保留两版

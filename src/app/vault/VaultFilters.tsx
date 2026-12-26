@@ -116,7 +116,7 @@ export function VaultFilters({
                   className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-all ${
                     selectedDifficulties.includes(difficulty)
                       ? "bg-primary/15 border-primary text-primary"
-                      : "bg-background border-border text-muted-foreground hover:border-gray-300 hover:text-foreground"
+                      : "bg-background border-border text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground"
                   }`}
                 >
                   {difficulty === "NORMAL" ? diffT("normal") : difficulty === "HARD" ? diffT("hard") : diffT("veryHard")}
@@ -136,7 +136,7 @@ export function VaultFilters({
                   className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-all ${
                     selectedTags.includes(tag)
                       ? "bg-primary/15 border-primary text-primary"
-                      : "bg-background border-border text-muted-foreground hover:border-gray-300 hover:text-foreground"
+                      : "bg-background border-border text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground"
                   }`}
                 >
                   {tag}
@@ -160,8 +160,8 @@ export function VaultFilters({
                   onClick={() => onSortByChange(option.id as SortOption)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border transition-all ${
                     sortBy === option.id
-                      ? "bg-primary border-primary text-white"
-                      : "bg-background border-border text-muted-foreground hover:border-gray-300 hover:text-foreground"
+                      ? "bg-primary border-primary text-primary-foreground"
+                      : "bg-background border-border text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground"
                   }`}
                 >
                   <option.icon className="w-3 h-3" />

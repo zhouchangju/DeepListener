@@ -18,7 +18,7 @@ export function WorkloadSection({ pastData, futureData, overdueData }: WorkloadS
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold flex items-center gap-2 text-foreground">
-        <Activity className="w-6 h-6 text-emerald-500" /> {t("reviewWorkload")}
+        <Activity className="w-6 h-6 text-success-text" /> {t("reviewWorkload")}
       </h2>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2">
@@ -31,7 +31,7 @@ export function WorkloadSection({ pastData, futureData, overdueData }: WorkloadS
                   <span className="text-muted-foreground">{t("completed")}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-emerald-500 rounded"></div>
+                  <div className="w-3 h-3 bg-success rounded"></div>
                   <span className="text-muted-foreground">{t("scheduled")}</span>
                 </div>
               </div>

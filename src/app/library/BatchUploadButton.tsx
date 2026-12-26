@@ -194,7 +194,7 @@ export default function BatchUploadButton({ configuredProviders }: BatchUploadBu
                         : t("uploadError")}
                 </span>
                 {item.error && (
-                  <div className="text-xs text-red-600 mt-1">{item.error}</div>
+                  <div className="text-xs text-destructive mt-1">{item.error}</div>
                 )}
               </div>
               <div className="flex-shrink-0">
@@ -202,13 +202,13 @@ export default function BatchUploadButton({ configuredProviders }: BatchUploadBu
                   <Loader2 className="h-4 w-4 text-muted-foreground animate-spin" />
                 )}
                 {item.status === "uploading" && (
-                  <Loader2 className="h-4 w-4 text-blue-500 animate-spin" />
+                  <Loader2 className="h-4 w-4 text-primary animate-spin" />
                 )}
                 {item.status === "success" && (
-                  <Check className="h-4 w-4 text-green-500" />
+                  <Check className="h-4 w-4 text-success-text" />
                 )}
                 {item.status === "error" && (
-                  <X className="h-4 w-4 text-red-500" />
+                  <X className="h-4 w-4 text-destructive" />
                 )}
               </div>
             </div>

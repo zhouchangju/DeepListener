@@ -94,10 +94,10 @@ export const InteractiveText = React.memo(({
               }}
               className={cn(
                 "relative px-1 transition-all duration-200 rounded",
-                mode === "edit" && activeTool && activeTool !== "linking" && "hover:bg-slate-100 cursor-pointer",
+                mode === "edit" && activeTool && activeTool !== "linking" && "hover:bg-accent cursor-pointer",
                 isStressed && "font-bold text-primary",
-                isReduced && "text-slate-400 scale-90 origin-bottom",
-                isElided && "line-through decoration-rose-500 decoration-2 text-slate-300"
+                isReduced && "text-muted-foreground scale-90 origin-bottom",
+                isElided && "line-through decoration-destructive decoration-2 text-muted-foreground"
               )}
             >
               {/* Stress Mark (Dot above) */}
@@ -117,16 +117,16 @@ export const InteractiveText = React.memo(({
                 }}
                 className={cn(
                   "relative w-2 h-8 flex items-center justify-center transition-colors select-none",
-                  mode === "edit" && activeTool === "linking" && "hover:bg-amber-50 cursor-pointer rounded-sm"
+                  mode === "edit" && activeTool === "linking" && "hover:bg-warning/10 cursor-pointer rounded-sm"
                 )}
               >
                 {/* Linking Arc (Bottom) */}
                 {isLinkedToNext && (
-                  <span className="absolute bottom-0 left-[-25%] right-[-25%] h-2 border-b-2 border-amber-400 rounded-[50%] pointer-events-none" />
+                  <span className="absolute bottom-0 left-[-25%] right-[-25%] h-2 border-b-2 border-warning rounded-[50%] pointer-events-none" />
                 )}
                 {/* Visual indicator for clickable gap in linking mode */}
                 {mode === "edit" && activeTool === "linking" && !isLinkedToNext && (
-                   <span className="w-1 h-1 bg-amber-200 rounded-full" />
+                   <span className="w-1 h-1 bg-warning/20 rounded-full" />
                 )}
               </span>
             )}

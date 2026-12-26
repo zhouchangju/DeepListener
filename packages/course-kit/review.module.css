@@ -1,25 +1,24 @@
 .review h2 {
-  font-size: 24px;
+  font-size: var(--section-title);
   font-weight: 620;
 }
 .review > p {
   margin: 12px 0;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .review section {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   padding: 20px 0;
 }
 .review section p {
   font:
-    20px/1.65 Georgia,
-    serif;
+    20px/1.65 var(--font-reading);
   white-space: pre-wrap;
   margin: 10px 0;
 }
 .review button {
-  color: var(--pine);
-  border: 1px solid var(--line);
+  color: var(--primary);
+  border: 1px solid var(--border);
 }
 .actions {
   display: flex;
@@ -33,14 +32,14 @@
   justify-content: center;
   gap: 6px;
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: var(--control-text);
   line-height: 1.45;
-  border-radius: 10px;
-  background: var(--paper);
+  border-radius: var(--radius-control);
+  background: var(--card);
 }
 .review button:hover {
-  background: var(--tint);
+  background: var(--selected);
 }
 .review small {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }

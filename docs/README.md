@@ -31,6 +31,7 @@ Read these before opening a pull request.
 | Need | Read |
 | --- | --- |
 | How to contribute, coding style, verification gate | [Contributing Guide](../CONTRIBUTING.md) |
+| Build or change a page across desktop and Pocket | [Calm Slate design system](./design-system.md) |
 | Security boundary for media, secrets, and reports | [Security Policy](../SECURITY.md) |
 | Code of Conduct | [Code of Conduct](../CODE_OF_CONDUCT.md) |
 | Active desktop distribution change (proposal, design, tasks) | [Desktop Distribution OpenSpec](../openspec/changes/desktop-first-distribution/proposal.md) |

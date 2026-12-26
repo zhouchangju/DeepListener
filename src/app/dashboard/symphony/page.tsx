@@ -1,5 +1,6 @@
 'use client';
 
+import { Page, PageHeader } from "@deeplistener/design-system";
 import React, { useEffect, useEffectEvent, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -49,9 +50,8 @@ export default function SymphonyDashboard() {
   if (!state) return <div className="p-8">{t('loading')}</div>;
 
   return (
-    <div className="p-8 space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
+    <Page className="space-y-6">
+      <PageHeader title={t("title")} actions={
         <div className="flex items-center gap-2">
           <Badge variant={state.status === 'online' ? 'default' : 'destructive'}>
             {state.status.toUpperCase()}
@@ -60,7 +60,7 @@ export default function SymphonyDashboard() {
             {t('lastPoll')}: {state.last_poll ? new Date(state.last_poll).toLocaleTimeString() : t('never')}
           </span>
         </div>
-      </div>
+      } />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
@@ -83,7 +83,7 @@ export default function SymphonyDashboard() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg">
-                    <span className="font-mono text-blue-500 mr-2">{agent.issue_id}</span>
+                    <span className="font-mono text-primary mr-2">{agent.issue_id}</span>
                     {agent.issue_title}
                   </CardTitle>
                   <Badge>{t('running').toUpperCase()}</Badge>
@@ -103,6 +103,6 @@ export default function SymphonyDashboard() {
           ))}
         </div>
       )}
-    </div>
+    </Page>
   );
 }

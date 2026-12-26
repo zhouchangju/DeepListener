@@ -89,8 +89,8 @@ const SentenceItem = memo(function SentenceItem({
         isActive
           ? "bg-primary/10 border-primary/15 shadow-sm dark:bg-primary/10 dark:border-primary/30"
           : isSaved
-          ? "bg-amber-50/30 border-amber-100/50 dark:bg-amber-500/10 dark:border-amber-400/25"
-          : "bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-accent/60"
+          ? "bg-warning/10 border-warning/30"
+          : "bg-transparent border-transparent hover:bg-accent dark:hover:bg-accent/60"
       }`}
     >
       <div
@@ -98,7 +98,7 @@ const SentenceItem = memo(function SentenceItem({
           isActive
             ? "bg-primary shadow-[0_0_8px_color-mix(in_oklab,var(--primary)_50%,transparent)]"
             : isSaved
-            ? "bg-amber-400"
+            ? "bg-warning"
             : "bg-muted"
         }`}
       />
@@ -116,7 +116,7 @@ const SentenceItem = memo(function SentenceItem({
             </span>
             <div className="flex-grow">
               {debugMode && (
-                <span className="text-[10px] text-red-400 font-mono block mb-1">
+                <span className="text-[10px] text-destructive font-mono block mb-1">
                   [{s.startTime.toFixed(2)} - {s.endTime.toFixed(2)}]
                 </span>
               )}
@@ -156,7 +156,7 @@ const SentenceItem = memo(function SentenceItem({
             size="sm"
             className={`h-9 px-3 gap-1.5 flex-1 ${
               isSaved
-                ? "bg-amber-50 text-amber-600 border-amber-200"
+                ? "bg-warning/10 text-warning-text border-warning/30"
                 : "border-border text-muted-foreground"
             }`}
             onClick={onCapture}
@@ -201,7 +201,7 @@ const SentenceItem = memo(function SentenceItem({
           variant="ghost"
           className={`h-9 min-w-9 w-auto gap-1.5 px-2 ${
             isSaved
-              ? "text-amber-500 hover:text-amber-600"
+              ? "text-warning-text hover:text-warning-text"
               : "text-muted-foreground hover:text-primary hover:bg-primary/10"
           }`}
           title={isSaved ? labels.captured : labels.capture}

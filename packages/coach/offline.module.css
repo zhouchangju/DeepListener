@@ -1,27 +1,12 @@
 .tool {
-  --pine: #106659;
-  --ink: #193d35;
-  --muted: #516b62;
-  --paper: #fffdf6;
-  --wash: #edf5ef;
-  --edge: #b9cdc3;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 12px;
   max-width: 740px;
-  color: var(--ink);
+  color: var(--foreground);
   line-height: 1.55;
   overflow-wrap: anywhere;
-}
-
-:global(.dark) .tool {
-  --pine: #8de3ca;
-  --ink: #e7f4ec;
-  --muted: #b2cbc0;
-  --paper: #182823;
-  --wash: #213c33;
-  --edge: #49675e;
 }
 
 .tool :is(p, blockquote) {
@@ -52,17 +37,17 @@
 
 .tool :is(button, textarea, input) {
   box-sizing: border-box;
-  border: 1px solid var(--edge);
-  border-radius: 9px;
-  background: var(--paper);
-  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  color: var(--foreground);
   padding: 9px 12px;
-  min-height: 44px;
+  min-height: var(--control-height);
   font: inherit;
 }
 
 .tool :is(button, summary) {
-  color: var(--pine);
+  color: var(--primary);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -72,10 +57,10 @@
   line-height: 44px;
 }
 
-.tool :is(button[aria-pressed="true"], .primary) {
-  color: var(--paper);
-  background: var(--pine);
-  border-color: var(--pine);
+.tool button[aria-pressed="true"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 .tool button:disabled {
@@ -84,8 +69,8 @@
 }
 
 .tool :focus-visible {
-  outline: 2px solid var(--pine);
-  outline-offset: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .search input {
@@ -110,17 +95,17 @@
   box-sizing: border-box;
   width: 100%;
   padding: 12px;
-  border-radius: 9px;
-  background: var(--wash);
+  border-radius: var(--radius-control);
+  background: var(--selected);
 }
 
 .tool blockquote.text {
-  border-inline-start: 3px solid var(--pine);
-  background: var(--paper);
+  border-inline-start: 3px solid var(--primary);
+  background: var(--card);
 }
 
 .hint {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 0.86rem;
 }
 

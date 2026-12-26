@@ -105,7 +105,7 @@ export default function Reflection({ rows, byId, lesson, book, enter, compose, s
             {step.task.kind === "custom" && " · 完成后在计划中手动勾选"}
           </p>
           <div className={s.buttons}>
-            <button type="button" className={s.primary} onClick={() => enter(step.row.id, step.tab)}>
+            <button type="button" className="dl-button" data-variant="default" onClick={() => enter(step.row.id, step.tab)}>
               去{actions[step.tab].label}
             </button>
             {!step.existing && key !== saved && (

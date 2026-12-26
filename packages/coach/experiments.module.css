@@ -1,42 +1,25 @@
 .lab {
-  --paper: #fffcf4;
-  --ink: #19352f;
-  --muted: #51655c;
-  --pine: #106659;
-  --soft: #e0f0e6;
-  --edge: #bdcec4;
-  --amber: #a34b15;
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  color: var(--ink);
+  color: var(--foreground);
   font-size: 0.94rem;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-:global(.dark) .lab {
-  --paper: #192b27;
-  --ink: #f1f6ec;
-  --muted: #bacdc6;
-  --pine: #8be0c6;
-  --soft: #27483f;
-  --edge: #526f66;
-  --amber: #ffba80;
-}
-
 .lab h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--section-title);
   font-weight: 650;
   line-height: 1.45;
 }
 
 .lab p {
   margin: 0.25rem 0 0;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 
 .choices,
@@ -47,11 +30,11 @@
 }
 
 .lab button {
-  min-height: 44px;
-  background: var(--paper);
-  border: 1px solid var(--edge);
-  border-radius: 0.625rem;
-  color: var(--ink);
+  min-height: var(--control-height);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--foreground);
   padding: 0.375rem 0.25rem;
   font: inherit;
   font-size: 0.875rem;
@@ -61,24 +44,24 @@
 
 .lab button:hover:enabled,
 .lab button[aria-pressed="true"] {
-  background: var(--soft);
-  border-color: var(--pine);
-  color: var(--pine);
+  background: var(--selected);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .lab button[aria-pressed="true"] {
   font-weight: 650;
-  box-shadow: inset 0 0 0 1px var(--pine);
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
 
 .lab button:disabled {
   cursor: default;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 
 .lab :is(input, button):focus-visible {
-  outline: 3px solid var(--pine);
-  outline-offset: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .legend,
@@ -97,7 +80,7 @@
 .detail,
 .ends {
   font-size: 0.8125rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 
 .legend {
@@ -111,14 +94,14 @@
 
 .frame {
   margin: 0;
-  background: var(--paper);
-  border: 1px solid var(--edge);
-  border-radius: 0.875rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   padding: 0.75rem;
 }
 
 .frame + .frame {
-  border-color: var(--pine);
+  border-color: var(--primary);
 }
 
 .frame figcaption {
@@ -128,7 +111,7 @@
 .frame strong,
 .control strong,
 .result strong {
-  color: var(--pine);
+  color: var(--primary);
 }
 
 .frame svg {
@@ -136,8 +119,8 @@
   width: 100%;
   max-width: 25rem;
   margin: 0.5rem auto;
-  fill: var(--muted);
-  font-size: 14px;
+  fill: var(--muted-foreground);
+  font-size: var(--control-text);
 }
 
 .detail {
@@ -147,7 +130,7 @@
 .line,
 .guide,
 .grid {
-  stroke: var(--pine);
+  stroke: var(--primary);
   fill: none;
 }
 
@@ -156,22 +139,22 @@
 }
 
 .grid {
-  stroke: var(--edge);
+  stroke: var(--border);
 }
 
 .dot,
 .wait {
-  fill: var(--amber);
+  fill: var(--warning-text);
 }
 
 .diamond {
-  fill: var(--paper);
-  stroke: var(--ink);
+  fill: var(--card);
+  stroke: var(--foreground);
   stroke-width: 1.5;
 }
 
 .area {
-  fill: var(--pine);
+  fill: var(--primary);
   opacity: 0.22;
 }
 
@@ -180,7 +163,7 @@
   width: 100%;
   margin: 0;
   height: 2.5rem;
-  accent-color: var(--pine);
+  accent-color: var(--primary);
   cursor: pointer;
 }
 
@@ -196,25 +179,19 @@
 }
 
 .result {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 0.875rem;
 }
 
 .result:has(strong) {
-  background: var(--soft);
-  border-radius: 0.75rem;
+  background: var(--selected);
+  border-radius: var(--radius-card);
   padding: 0.75rem 1rem;
 }
 
 .actions button {
   flex: 1 0 auto;
   padding-inline: 0.75rem;
-}
-
-.actions .primary {
-  background: var(--pine);
-  color: var(--paper);
-  border-color: var(--pine);
 }
 
 @container (min-width: 34rem) {
@@ -225,15 +202,15 @@
 
 .retry,
 .pending {
-  stroke: var(--ink);
+  stroke: var(--foreground);
   stroke-width: 1.5;
 }
 
 .retry {
-  fill: var(--ink);
-  stroke: var(--paper);
+  fill: var(--foreground);
+  stroke: var(--card);
 }
 
 .pending {
-  fill: var(--paper);
+  fill: var(--card);
 }

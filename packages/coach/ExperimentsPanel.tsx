@@ -228,7 +228,7 @@ function Trial({ lab, lessonId, compose }: { lab: Lab; lessonId: string; compose
           </button>
           <button
             type="button"
-            className={styles.primary}
+            className="dl-button" data-variant="default"
             onClick={() => compose(explainInput(lessonId, after, prediction))}
           >
             带上结果，请导师解释

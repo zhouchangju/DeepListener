@@ -28,9 +28,9 @@ export default async function DatabaseRecoveryState({
           <Link href="/">{t("routeBlocked.backHome" as SetupKey)}</Link>
         </Button>
       </div>
-      <div className="mt-8 flex w-full gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-left text-sm dark:border-emerald-400/25 dark:bg-emerald-500/10">
-        <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-300" aria-hidden="true" />
-        <p className="text-emerald-800 dark:text-emerald-200">{t("routeBlocked.preserved" as SetupKey)}</p>
+      <div className="mt-8 flex w-full gap-3 rounded-xl border border-success/30 bg-success/10 p-4 text-left text-sm">
+        <ShieldCheck className="h-5 w-5 shrink-0 text-success-text" aria-hidden="true" />
+        <p className="text-success-text">{t("routeBlocked.preserved" as SetupKey)}</p>
       </div>
       <details className="mt-6 w-full rounded-xl border bg-card p-4 text-left text-sm">
         <summary className="cursor-pointer font-medium">{t("routeBlocked.details" as SetupKey)}</summary>

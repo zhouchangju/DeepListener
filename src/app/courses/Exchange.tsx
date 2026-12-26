@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { useRef, useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { maxTransferBytes, type History } from "@deeplistener/course-kit/transfer";
@@ -62,27 +63,28 @@ export default function Exchange({ locked, id }: { locked: boolean; id?: string 
   }
   return (
     <>
-      <button onClick={() => modal.current?.showModal()}>
+      <Button variant="outline" onClick={() => modal.current?.showModal()}>
         <ArrowLeftRight size={16} />
         手机互传
-      </button>
+      </Button>
       <dialog
-        className={styles.modal}
+        className={`dl-dialog ${styles.modal}`}
+        aria-labelledby="exchange-title"
         ref={modal}
         onCancel={(e) => {
           e.preventDefault();
           if (!busy) close();
         }}
       >
-        <h2>手机互传</h2>
+        <h2 id="exchange-title">手机互传</h2>
         <p>
           目录页导出全部目标和记录，课节页只导出本课记录。先在手机导入课程包。学习后把记录 JSON
           传回另一端。导入不会覆盖双方各自改过的稿件。
         </p>
         {locked && <p>请先等本机进度保存成功。</p>}
-        <button disabled={locked || busy} onClick={() => void run()}>
+        <Button loading={busy} disabled={locked} onClick={() => void run()}>
           导出{id ? "本课" : "全部"}学习记录
-        </button>
+        </Button>
         <label>
           导入手机记录
           <input
@@ -98,9 +100,9 @@ export default function Exchange({ locked, id }: { locked: boolean; id?: string 
         </label>
         <p role="status">{busy ? "正在处理…" : message}</p>
         <Forks histories={histories} />
-        <button disabled={busy} onClick={close}>
+        <Button variant="outline" disabled={busy} onClick={close}>
           {updated ? "关闭并刷新" : "关闭"}
-        </button>
+        </Button>
       </dialog>
     </>
   );

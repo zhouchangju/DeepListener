@@ -1,28 +1,28 @@
 button.trigger {
-  border: 1px solid #6dad9b;
-  background: linear-gradient(130deg, #e5f4ee, #f8fffc 68%, #fbecd8);
-  color: #17594e;
-  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--selected);
+  color: var(--primary);
+  border-radius: var(--radius-control);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 8px 14px;
   gap: 6px;
-  min-height: 40px;
-  font: 600 15px/1.45 system-ui;
+  min-height: var(--control-height);
+  font: 600 15px/1.45 var(--font-ui);
   cursor: pointer;
   white-space: nowrap;
 }
 button.trigger:hover {
-  box-shadow: 0 4px 12px #25685724;
+  box-shadow: var(--elevation-card);
 }
 button.trigger small {
-  font: 600 12px system-ui;
-  color: #93562c;
+  font: 600 12px var(--font-ui);
+  color: var(--warning-text);
 }
 @media (max-width: 480px) {
   button.trigger {
     padding: 7px 9px;
-    font-size: 14px;
+    font-size: var(--control-text);
   }
 }

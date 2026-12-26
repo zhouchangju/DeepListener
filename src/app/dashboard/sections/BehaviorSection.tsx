@@ -18,7 +18,7 @@ export function BehaviorSection({ heatmapData, radarData, tagData }: BehaviorSec
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold flex items-center gap-2 text-foreground">
-        <Trophy className="w-6 h-6 text-amber-500" /> {t("behaviorTitle")}
+        <Trophy className="w-6 h-6 text-warning-text" /> {t("behaviorTitle")}
       </h2>
 
       {/* Heatmap takes a full row */}

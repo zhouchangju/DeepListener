@@ -1,27 +1,10 @@
 .panel {
-  --ink: #192d32;
-  --pine: #106659;
-  --mist: #e3f2ed;
-  --muted: #58706f;
-  --brass: #9c6228;
-  --line: #dce5df;
-  --paper: #fffefa;
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  color: var(--ink);
+  color: var(--foreground);
   font-size: 16px;
-}
-
-:global(.dark) .panel {
-  --ink: #eaf3ef;
-  --pine: #96dfc8;
-  --mist: #1b3e39;
-  --muted: #a0b9b6;
-  --brass: #ebbc84;
-  --line: #344b48;
-  --paper: #152826;
 }
 
 .video {
@@ -29,8 +12,8 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 46dvh;
-  border-radius: 10px;
-  background: #101b1c;
+  border-radius: var(--radius-control);
+  background: var(--media-canvas);
 }
 
 .tools,
@@ -48,13 +31,13 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: var(--control-height);
   padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  font-size: 14px;
-  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  font-size: var(--control-text);
+  color: var(--foreground);
 }
 
 .panel :is(button, select):enabled {
@@ -66,14 +49,14 @@
 }
 
 .panel :is(button, select, .list):focus-visible {
-  outline: 2px solid var(--brass);
-  outline-offset: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .tools button[aria-pressed="true"],
 .panel button:enabled:hover {
-  color: var(--pine);
-  background: var(--mist);
+  color: var(--primary);
+  background: var(--selected);
 }
 
 .audio {
@@ -90,21 +73,21 @@
 
 .heading h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--section-title);
   font-weight: 600;
 }
 
 .heading span,
 .tools span,
 .notice {
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--muted-foreground);
+  font-size: var(--control-text);
 }
 
 .notice {
   padding: 14px 16px;
-  border-left: 3px solid var(--brass);
-  background: var(--paper);
+  border-left: 3px solid var(--warning-text);
+  background: var(--card);
 }
 
 .list {
@@ -112,9 +95,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   max-height: clamp(210px, 34dvh, 440px);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
 }
 
 .row {
@@ -126,12 +109,12 @@
 }
 
 .row + .row {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 .row[aria-current="true"] {
-  border-left-color: var(--pine);
-  background: var(--mist);
+  border-left-color: var(--primary);
+  background: var(--selected);
 }
 
 .words {
@@ -139,7 +122,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-  font: 19px/1.65 Georgia, "Times New Roman", serif;
+  font: 19px/1.65 var(--font-reading);
 }
 
 .words button {
@@ -165,18 +148,18 @@
   justify-content: center;
   min-width: 34px;
   min-height: 34px;
-  color: var(--brass);
-  font: 13px ui-monospace, monospace;
-  border-radius: 6px;
+  color: var(--warning-text);
+  font: 13px var(--font-mono-stack);
+  border-radius: var(--radius-control);
 }
 
 .capture {
-  color: var(--pine);
+  color: var(--primary);
 }
 
 .next {
   align-self: flex-end;
-  color: var(--pine);
+  color: var(--primary);
   font-weight: 600;
 }
 

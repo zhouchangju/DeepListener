@@ -58,8 +58,8 @@ test("vault filter helpers keep UI state deterministic", () => {
   assert.deepEqual(getAllVaultTags(vaultItems), ["Grammar", "Vocab"]);
   assert.deepEqual(toggleFilterSelection("Grammar", [], ), ["Grammar"]);
   assert.deepEqual(toggleFilterSelection("Grammar", ["Grammar", "Vocab"]), ["Vocab"]);
-  assert.equal(getDifficultyStyle("HARD"), "bg-orange-50 border-orange-200");
-  assert.equal(getDifficultyStyle("VERY_HARD"), "bg-red-50 border-red-200");
+  assert.equal(getDifficultyStyle("HARD"), "bg-warning/10 border-warning/30");
+  assert.equal(getDifficultyStyle("VERY_HARD"), "bg-destructive/10 border-destructive/30");
   assert.equal(getDifficultyStyle("NORMAL"), "hover:border-primary/25");
 });
 

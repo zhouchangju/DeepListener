@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@deeplistener/coach", "@deeplistener/course-kit", "@deeplistener/reading", "@deeplistener/writing", "@deeplistener/lexicon"],
+  transpilePackages: ["@deeplistener/design-system", "@deeplistener/coach", "@deeplistener/course-kit", "@deeplistener/reading", "@deeplistener/writing", "@deeplistener/lexicon"],
   // W0 feasibility (AUTH-001): produce a minimal standalone server bundle
   // under `.next/standalone` so the Electron shell can host the Next.js
   // service without the full repository / node_modules. Additive and

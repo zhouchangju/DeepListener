@@ -1,0 +1,72 @@
+:root {
+  --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-reading: Georgia, "Times New Roman", serif;
+  --font-reading-zh: "Songti SC", SimSun, serif;
+  --font-mono-stack: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --page-title: clamp(1.5rem, 4vw, 1.875rem);
+  --section-title: 1.25rem;
+  --control-text: 0.875rem;
+  --page-padding: 1rem;
+  --section-gap: 2rem;
+  --card-padding: 1.5rem;
+  --control-height: 2.25rem;
+  --radius: 0.5rem;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --ease-standard: ease-out;
+  --press-scale: 0.98;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --card-padding: 1rem;
+    --section-gap: 1.5rem;
+  }
+}
+
+:root[data-touch] {
+  --control-height: 2.75rem;
+}
+
+/* Derive on the theme scope so nested previews can override the seed. */
+:root,
+.dark,
+[data-theme] {
+  --radius-control: max(0px, calc(var(--radius) - 2px));
+  --radius-card: calc(var(--radius) + 4px);
+  --ring: var(--primary);
+  --accent-foreground: var(--primary);
+  --sidebar-primary: var(--primary);
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-ring: var(--ring);
+  --chart-1: var(--primary);
+  --wave-muted: var(--border);
+  --wave-recording: var(--destructive);
+  --selected: var(--accent);
+  --primary-hover: var(--primary);
+}
+
+@supports (color: color-mix(in srgb, currentColor, transparent)) {
+  :root,
+  .dark,
+  [data-theme] {
+    --selected: color-mix(in srgb, var(--primary) 10%, var(--card));
+    --primary-hover: color-mix(in srgb, var(--primary) 90%, var(--foreground));
+    --wave-muted: color-mix(in srgb, var(--muted-foreground) 55%, var(--background));
+    --wave-recording: color-mix(in srgb, var(--destructive) 45%, var(--background));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  :root {
+    --press-scale: 1;
+  }
+}

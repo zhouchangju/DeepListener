@@ -76,7 +76,7 @@ export function TypeDistributionChart({ data }: { data: { name: string; value: n
 
 export default function ErrorTagChart({ data }: { data: NamedValueDatum[] }) {
   const palette = getChartPalette();
-  const tagColors = [palette.danger, palette.warning, palette.success, "#06b6d4", palette.purple, "#ec4899", palette.primary];
+  const tagColors = [palette.danger, palette.warning, palette.success, palette.cyan, palette.purple, palette.pink, palette.primary];
   return (
     <ChartWrapper fallbackHeight={250}>
       <PieChart>

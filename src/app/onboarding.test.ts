@@ -20,7 +20,7 @@ test("landing preview and setup CTA preserve contrast against primary background
   const source = readFileSync(new URL("./page.tsx", import.meta.url), "utf8");
 
   assert.match(source, /bg-primary-foreground\/70/);
-  assert.match(source, /hover:bg-white\/90/);
+  assert.match(source, /hover:bg-primary-foreground\/90/);
   assert.doesNotMatch(source, /hover:bg-primary\/10/);
 });
 

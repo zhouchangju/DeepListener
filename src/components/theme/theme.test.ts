@@ -45,7 +45,7 @@ test("global styles do not force a grayscale filter on the document", () => {
 });
 
 test("global styles honor reduced-motion preferences", () => {
-  const source = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../../../packages/design-system/tokens/foundations.css", import.meta.url), "utf8");
 
   assert.match(source, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(source, /transition-duration:\s*0\.01ms\s*!important/);
@@ -53,7 +53,7 @@ test("global styles honor reduced-motion preferences", () => {
 });
 
 test("primary brand token carries an indigo hue so accent work is visible", () => {
-  const source = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../../../packages/design-system/themes/calm-slate.css", import.meta.url), "utf8");
   // Slice from the :root block to the .dark { block (the selector, not the
   // `@custom-variant dark` declaration which also contains ".dark").
   const rootStart = source.indexOf(":root");

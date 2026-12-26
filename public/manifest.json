@@ -4,8 +4,8 @@
   "description": "Master English listening through atomic decoding.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
+  "background_color": "#fafbfc",
+  "theme_color": "#fafbfc",
   "icons": [
     {
       "src": "/icon-192.png",

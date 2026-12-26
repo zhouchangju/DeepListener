@@ -269,7 +269,7 @@ export default function PracticeClient({
       {demoMode && <DemoJourneyPanel state={demoJourney} />}
 
       {captureHandoffVisible && (
-        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-100" role="status" aria-live="polite">
+        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success-text" role="status" aria-live="polite">
           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="font-medium">{t("captureHandoff")}</span>
           <Link className="font-semibold underline underline-offset-2" href={`/vault?trackId=${track.id}`}>
@@ -278,7 +278,7 @@ export default function PracticeClient({
           <Link className="font-semibold underline underline-offset-2" href="/review">
             {t("openReview")}
           </Link>
-          <Button variant="ghost" size="sm" className="ml-auto h-7 px-2 text-emerald-900 hover:bg-emerald-100 dark:text-emerald-100 dark:hover:bg-emerald-500/20" onClick={() => setCaptureHandoffVisible(false)}>
+          <Button variant="ghost" size="sm" className="ml-auto h-7 px-2 text-success-text hover:bg-success/20" onClick={() => setCaptureHandoffVisible(false)}>
             {t("dismissHandoff")}
           </Button>
         </div>

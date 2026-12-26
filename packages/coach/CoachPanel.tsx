@@ -622,7 +622,7 @@ export default function CoachPanel(props: Props) {
               {ask &&
                 (!sending ? (
                   <button
-                    className={s.primary}
+                    className="dl-button" data-variant="default"
                     disabled={
                       props.checking || !ready.success || !selected?.ready || (!local && !consent)
                     }

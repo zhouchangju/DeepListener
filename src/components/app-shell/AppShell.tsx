@@ -126,11 +126,11 @@ export default function AppShell({ children }: AppShellProps) {
   return (
     <>
       <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-        <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-4">
-          <Link href="/" className="mr-2 shrink-0 text-xl font-bold text-foreground transition-colors hover:text-muted-foreground">
+        <div className="container mx-auto flex h-16 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4">
+          <Link href="/" className="min-w-0 truncate text-base font-bold sm:mr-2 sm:shrink-0 sm:text-xl text-foreground transition-colors hover:text-muted-foreground">
             DeepListener
           </Link>
-          <div className="flex h-full min-w-0 flex-1 items-center justify-end gap-1">
+          <div className="flex h-full shrink-0 items-center justify-end gap-0 sm:gap-1 md:min-w-0 md:flex-1">
             {/*
               Desktop nav. The container no longer uses overflow-hidden: that
               clipped nav links when the right-side icon cluster (streak,

@@ -37,7 +37,7 @@ export interface DictationDraftState {
 }
 
 export function getShadowingOverlayClassName() {
-  return "fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/95 p-4 outline-none sm:items-center";
+  return "fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-media-canvas/95 p-4 outline-none sm:items-center";
 }
 
 export function shouldRenderOriginalWavePlayer(
@@ -110,8 +110,8 @@ export function getPracticeModeButtonClassName(
 ) {
   if (mode === activeMode) {
     return mode === "shadowing"
-      ? "h-9 gap-1.5 px-4 bg-primary text-white shadow-md shadow-primary/25 hover:bg-primary hover:text-white"
-      : "h-9 gap-1.5 px-4 bg-emerald-600 text-white shadow-md shadow-emerald-200 hover:bg-emerald-700 hover:text-white";
+      ? "h-9 gap-1.5 px-4 bg-primary text-primary-foreground shadow-card hover:bg-primary hover:text-primary-foreground"
+      : "h-9 gap-1.5 px-4 bg-success text-success-foreground shadow-card hover:bg-success/90 hover:text-success-foreground";
   }
 
   return "h-9 gap-1.5 px-4 bg-background text-muted-foreground ring-1 ring-border hover:bg-accent hover:text-foreground";

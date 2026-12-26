@@ -79,8 +79,8 @@ export default function DiagnosticsSummary() {
   }, [refresh]);
 
   const statusIcon = (status: DiagnosticStatus | undefined) => {
-    if (status === "ready") return <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />;
-    if (status === "action") return <AlertTriangle className="h-4 w-4 text-amber-600" aria-hidden="true" />;
+    if (status === "ready") return <CheckCircle2 className="h-4 w-4 text-success-text" aria-hidden="true" />;
+    if (status === "action") return <AlertTriangle className="h-4 w-4 text-warning-text" aria-hidden="true" />;
     return <CircleDashed className="h-4 w-4 text-muted-foreground" aria-hidden="true" />;
   };
 
@@ -98,7 +98,7 @@ export default function DiagnosticsSummary() {
       </div>
 
       <div role="status" aria-live="polite" aria-busy={loading} className="space-y-2 text-sm">
-        {failed && <p className="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-2 text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-200">{t("diagnosticsUnavailable")}</p>}
+        {failed && <p className="rounded-md border border-warning/30 bg-warning/10 px-2.5 py-2 text-warning-text">{t("diagnosticsUnavailable")}</p>}
         {snapshot && (
           <>
             <ul className="grid gap-2 sm:grid-cols-2" aria-label={t("diagnosticsChecks") }>
@@ -108,7 +108,7 @@ export default function DiagnosticsSummary() {
               })}
             </ul>
             <p className="flex items-center gap-2 rounded-md border px-2.5 py-2">
-              {snapshot.provider.configured && Object.values(snapshot.provider.configured).some(Boolean) ? <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : <CircleDashed className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
+              {snapshot.provider.configured && Object.values(snapshot.provider.configured).some(Boolean) ? <CheckCircle2 className="h-4 w-4 text-success-text" aria-hidden="true" /> : <CircleDashed className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
               <span>{t("diagnosticsProvider")}</span>
               <span className="ml-auto text-xs text-muted-foreground">{Object.values(snapshot.provider.configured ?? {}).some(Boolean) ? t("diagnosticsProviderConfigured") : t("diagnosticsProviderMissing")}</span>
             </p>

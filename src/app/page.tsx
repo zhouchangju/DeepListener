@@ -60,7 +60,7 @@ export default function HomePage() {
     <div className="overflow-hidden">
       <section className="relative border-b bg-background">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,color-mix(in_oklab,var(--primary)_16%,transparent),transparent_42%),radial-gradient(circle_at_80%_30%,rgba(14,165,233,0.12),transparent_35%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,color-mix(in_oklab,var(--primary)_16%,transparent),transparent_42%),radial-gradient(circle_at_80%_30%,color-mix(in_oklab,var(--chart-6)_12%,transparent),transparent_35%)]"
           aria-hidden="true"
         />
         <div className="container relative mx-auto grid min-h-[60vh] max-w-6xl items-center gap-12 px-4 py-12 lg:grid-cols-[1.08fr_0.92fr] lg:py-28">
@@ -92,7 +92,7 @@ export default function HomePage() {
             </div>
             <p className="mt-3 text-sm text-muted-foreground">{copy.demoNote}</p>
             <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" /> {copy.privacy}
+              <ShieldCheck className="h-4 w-4 text-success-text" /> {copy.privacy}
             </p>
           </div>
 
@@ -113,8 +113,8 @@ export default function HomePage() {
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs font-medium">
                   <span className="rounded-lg bg-primary/10 px-2 py-3 text-primary dark:bg-primary/15 dark:text-primary">{copy.blindListen}</span>
-                  <span className="rounded-lg bg-amber-50 px-2 py-3 text-amber-700 dark:bg-amber-500/15 dark:text-amber-200">{copy.markGap}</span>
-                  <span className="rounded-lg bg-emerald-50 px-2 py-3 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-200">{copy.shadowIt}</span>
+                  <span className="rounded-lg bg-warning/10 px-2 py-3 text-warning-text">{copy.markGap}</span>
+                  <span className="rounded-lg bg-success/10 px-2 py-3 text-success-text">{copy.shadowIt}</span>
                 </div>
               </CardContent>
             </Card>
@@ -168,10 +168,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-primary py-16 text-white">
+      <section className="bg-primary py-16 text-primary-foreground">
         <div className="container mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 md:flex-row md:items-center">
-          <div><h2 className="text-3xl font-bold">{copy.ready}</h2><p className="mt-2 text-white/80">{copy.readyText}</p></div>
-          <Button asChild size="lg" className="h-12 bg-white px-6 text-primary hover:bg-white/90"><Link href="/setup">{copy.setup} <ArrowRight /></Link></Button>
+          <div><h2 className="text-3xl font-bold">{copy.ready}</h2><p className="mt-2 text-primary-foreground/80">{copy.readyText}</p></div>
+          <Button asChild size="lg" className="h-12 bg-primary-foreground px-6 text-primary hover:bg-primary-foreground/90"><Link href="/setup">{copy.setup} <ArrowRight /></Link></Button>
         </div>
       </section>
     </div>

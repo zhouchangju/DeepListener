@@ -54,7 +54,7 @@ function ReviewTooltip({ active, payload }: ReviewTooltipProps) {
     <div className="bg-popover text-popover-foreground p-3 border border-border rounded-lg shadow-md">
       <p className="text-sm font-semibold text-foreground">{data.fullDate}</p>
       <p className="text-sm text-primary">Reviewed: {data.past}</p>
-      <p className="text-sm text-emerald-600 dark:text-emerald-400">Due: {data.future}</p>
+      <p className="text-sm text-success-text">Due: {data.future}</p>
     </div>
   );
 }

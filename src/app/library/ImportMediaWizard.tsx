@@ -192,7 +192,7 @@ export default function ImportMediaWizard({ initialOpen = false, onRecoveryChang
           </Button>
         </div>
         {providerMissing && (
-          <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200">
+          <p className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning-text">
             {media && !isVideoMedia ? t("noProviderAudioHint") : t("noProviderSubtitleHint")} {" "}
             <Link className="font-semibold underline underline-offset-2" href="/setup#provider-settings">
               {t("openProviderSetup")}

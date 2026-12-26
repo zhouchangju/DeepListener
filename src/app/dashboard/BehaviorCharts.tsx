@@ -202,7 +202,7 @@ export function StudyHeatmap({ data }: { data: Record<string, number> }) {
           <div className="text-2xl font-black text-primary">{currentStreak} <span className="text-sm font-normal text-muted-foreground">days</span></div>
         </div>
         <div className="space-y-1">
-          <div className="text-[10px] text-amber-500 dark:text-amber-400 uppercase font-bold tracking-wider">Best Streak</div>
+          <div className="text-[10px] text-warning-text uppercase font-bold tracking-wider">Best Streak</div>
           <div className="text-2xl font-black text-foreground">{maxStreak}</div>
         </div>
       </div>

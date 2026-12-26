@@ -46,7 +46,7 @@ export function MemorySection({ stabilityData, retentionData, leeches }: MemoryS
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2 text-rose-600">
+            <CardTitle className="text-base flex items-center gap-2 text-destructive">
               <AlertCircle className="w-4 h-4" /> {t("leechAlert")}
             </CardTitle>
             <CardDescription>{t("leechDesc")}</CardDescription>
@@ -54,7 +54,7 @@ export function MemorySection({ stabilityData, retentionData, leeches }: MemoryS
           <CardContent className="space-y-3">
             {leeches.length > 0 ? (
               leeches.map((l) => (
-                <div key={l.id} className="text-xs p-2 bg-rose-50 border border-rose-100 rounded text-rose-700 truncate dark:bg-rose-500/15 dark:border-rose-400/25 dark:text-rose-200">
+                <div key={l.id} className="text-xs p-2 bg-destructive/10 border border-destructive/30 rounded text-destructive truncate">
                   {l.sentence.text}
                 </div>
               ))

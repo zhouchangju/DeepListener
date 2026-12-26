@@ -330,7 +330,7 @@ export function OnboardingGuide({
         width: targetRect.width + HIGHLIGHT_PADDING * 2,
         height: targetRect.height + HIGHLIGHT_PADDING * 2,
         borderRadius: 12,
-        boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.55)",
+        boxShadow: "0 0 0 9999px var(--overlay)",
         pointerEvents: "none",
         transition: "all 220ms ease",
         zIndex: 60,
@@ -338,7 +338,7 @@ export function OnboardingGuide({
     : {
         position: "fixed",
         inset: 0,
-        background: "rgba(0, 0, 0, 0.55)",
+        background: "var(--overlay)",
         zIndex: 60,
       };
 

@@ -323,7 +323,7 @@ function Round({
         <>
           <p>先合上资料，用自己的话说 60 秒。也可以直接打字。</p>
           <div className={styles.row}>
-            <button type="button" className={styles.primary} onClick={() => start(false)}>
+            <button type="button" className="dl-button" data-variant="default" onClick={() => start(false)}>
               开始计时
             </button>
             {canRecord && audio.format && (
@@ -411,7 +411,7 @@ function Round({
           <div className={styles.row}>
             <button
               type="button"
-              className={styles.primary}
+              className="dl-button" data-variant="default"
               disabled={!attempt.trim() || full}
               onClick={save}
             >

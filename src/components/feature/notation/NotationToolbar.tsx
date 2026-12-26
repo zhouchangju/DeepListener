@@ -17,9 +17,9 @@ export const NotationToolbar = ({ activeTool, onToolChange }: NotationToolbarPro
 
   const tools: { type: NotationType; label: string; icon: React.ElementType; color: string }[] = [
     { type: "stress", label: t("stress"), icon: Zap, color: "text-primary bg-primary/10 border-primary/25" },
-    { type: "linking", label: t("linking"), icon: LinkIcon, color: "text-amber-600 bg-amber-50 border-amber-200" },
-    { type: "reduction", label: t("weak"), icon: TrendingDown, color: "text-slate-600 bg-slate-50 border-slate-200" },
-    { type: "elision", label: t("elision"), icon: CircleOff, color: "text-rose-600 bg-rose-50 border-rose-200" },
+    { type: "linking", label: t("linking"), icon: LinkIcon, color: "text-warning-text bg-warning/10 border-warning/30" },
+    { type: "reduction", label: t("weak"), icon: TrendingDown, color: "text-muted-foreground bg-accent border-border" },
+    { type: "elision", label: t("elision"), icon: CircleOff, color: "text-destructive bg-destructive/10 border-destructive/30" },
   ];
 
   return (
