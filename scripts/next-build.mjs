@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { assertCleanBundle } from "./private-artifacts.mjs";
 import path from "node:path";
 import process from "node:process";
 import os from "node:os";
@@ -90,6 +91,14 @@ child.once("error", (error) => {
 child.once("exit", (code, signal) => {
   if (signal) {
     console.error(`Next.js build exited from signal ${signal}.`);
+  }
+  if (code === 0) {
+    // Next copies loaded env files separately from the file trace. Remove only
+    // generated copies. Desktop receives its configuration at runtime.
+    for (const suffix of ["", ".local", ".production", ".production.local"]) {
+      rmSync(path.join(standaloneOutputDir, ".env" + suffix), {force:true});
+    }
+    assertCleanBundle(standaloneOutputDir);
   }
   process.exit(code ?? 1);
 });

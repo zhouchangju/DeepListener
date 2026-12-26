@@ -14,6 +14,14 @@ import { constants } from "node:fs";
 import { access } from "node:fs/promises";
 import path from "node:path";
 
+// These paths name private runtime data, never application dependencies.
+export function runtimeJoin(root: string, ...parts: string[]) {
+  return path.join(/* turbopackIgnore: true */ root, ...parts);
+}
+export function runtimeResolve(root: string, ...parts: string[]) {
+  return path.resolve(/* turbopackIgnore: true */ root, ...parts);
+}
+
 export type RuntimeMode = "desktop" | "legacy";
 
 /**
@@ -42,7 +50,7 @@ function configuredDataRoot(env: EnvLike = process.env): string | null {
       `DEEPLISTENER_DATA_DIR must be an absolute path (got "${raw}").`,
     );
   }
-  return path.resolve(trimmed);
+  return runtimeResolve(trimmed);
 }
 
 /**
@@ -85,15 +93,15 @@ export function databaseDirectory(root: string, mode: RuntimeMode): string {
   // Legacy: Prisma resolves `file:./dev.db` relative to schema.prisma → prisma/dev.db.
   // Desktop: database/deeplistener.db under the data root.
   return mode === "desktop"
-    ? path.join(root, "database")
-    : path.join(root, "prisma");
+    ? runtimeJoin(root, "database")
+    : runtimeJoin(root, "prisma");
 }
 
 /** Absolute path to the SQLite database file. */
 export function databaseFile(root: string, mode: RuntimeMode): string {
   return mode === "desktop"
-    ? path.join(databaseDirectory(root, mode), "deeplistener.db")
-    : path.join(databaseDirectory(root, mode), "dev.db");
+    ? runtimeJoin(databaseDirectory(root, mode), "deeplistener.db")
+    : runtimeJoin(databaseDirectory(root, mode), "dev.db");
 }
 
 /** Prisma `file:` URL for the resolved database (absolute). */
@@ -104,42 +112,42 @@ export function databaseUrl(layout: RuntimeLayout = resolveLayout()): string {
 /** The directory holding uploaded audio (and video-derived audio). */
 export function uploadsDirectory(root: string, mode: RuntimeMode): string {
   return mode === "desktop"
-    ? path.join(root, "media", "audio")
-    : path.join(root, "public", "uploads");
+    ? runtimeJoin(root, "media", "audio")
+    : runtimeJoin(root, "public", "uploads");
 }
 
 /** The directory holding original local videos. */
 export function videosDirectory(root: string, mode: RuntimeMode): string {
   return mode === "desktop"
-    ? path.join(root, "media", "video")
-    : path.join(root, "public", "videos");
+    ? runtimeJoin(root, "media", "video")
+    : runtimeJoin(root, "public", "videos");
 }
 
 /** The directory for transient import/operation artifacts. */
 export function mediaTempDirectory(root: string, mode: RuntimeMode): string {
   return mode === "desktop"
-    ? path.join(root, "media", "temp")
-    : path.join(root, "public", "uploads", ".tmp");
+    ? runtimeJoin(root, "media", "temp")
+    : runtimeJoin(root, "public", "uploads", ".tmp");
 }
 
 /** The directory holding backups. */
 export function backupsDirectory(root: string): string {
-  return path.join(root, "backups");
+  return runtimeJoin(root, "backups");
 }
 
 /** The directory holding logs. */
 export function logsDirectory(root: string): string {
-  return path.join(root, "logs");
+  return runtimeJoin(root, "logs");
 }
 
 /** The directory holding non-secret settings. */
 export function settingsDirectory(root: string): string {
-  return path.join(root, "settings");
+  return runtimeJoin(root, "settings");
 }
 
 /** Absolute path to the versioned, non-secret settings document. */
 export function settingsFile(root: string): string {
-  return path.join(settingsDirectory(root), "settings.json");
+  return runtimeJoin(settingsDirectory(root), "settings.json");
 }
 
 /**
@@ -148,12 +156,12 @@ export function settingsFile(root: string): string {
  * resolution (desktop = user-data dir, legacy = cwd). Never committed.
  */
 export function secretsFile(root: string): string {
-  return path.join(settingsDirectory(root), "secrets.json");
+  return runtimeJoin(settingsDirectory(root), "secrets.json");
 }
 
 /** The directory holding runtime state (e.g. migration-state.json). */
 export function runtimeStateDirectory(root: string): string {
-  return path.join(root, "runtime");
+  return runtimeJoin(root, "runtime");
 }
 
 /**
@@ -190,7 +198,7 @@ export function resolveStoredMediaPath(
   const dir = mediaDirectoryFor(kind === "uploads" ? "audio" : "video", layout.root, layout.mode);
   // Runtime media belongs to the user's writable data root and must never be
   // pulled into Next's standalone output-file trace.
-  const resolved = path.resolve(/* turbopackIgnore: true */ dir, relative);
+  const resolved = runtimeResolve(dir, relative);
   // Containment check: resolved path must stay under the media directory.
   if (!resolved.startsWith(`${dir}${path.sep}`) && resolved !== dir) {
     return null;

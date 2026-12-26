@@ -18,6 +18,7 @@
  * Usage:
  *   node scripts/desktop-package.mjs [--staging <dir>] [--no-build]
  */
+import { assertCleanBundle } from "./private-artifacts.mjs";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -28,7 +29,6 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
@@ -90,6 +90,8 @@ if (!existsSync(path.join(standaloneSrc, "server.js"))) {
   fail(`standalone server.js not found at ${standaloneSrc}; run without --no-build.`);
 }
 
+assertCleanBundle(standaloneSrc);
+
 // --- 2. prepare staging -------------------------------------------------
 if (existsSync(staging)) {
   log(`cleaning existing staging: ${staging}`);
@@ -99,7 +101,7 @@ mkdirSync(staging, { recursive: true });
 
 // --- 3. copy standalone bundle -----------------------------------------
 log(`copying standalone bundle → ${staging}`);
-cpSync(standaloneSrc, staging, { recursive: true });
+cpSync(standaloneSrc, staging, { recursive: true, verbatimSymlinks: true });
 
 // --- 4. copy .next/static (Next does NOT trace it) ---------------------
 const staticSrc = path.join(repo, ".next", "static");
@@ -109,58 +111,9 @@ mkdirSync(path.dirname(staticDst), { recursive: true });
 cpSync(staticSrc, staticDst, { recursive: true });
 log(`copied .next/static → ${path.relative(staging, staticDst)}`);
 
-// --- 5. remove any traced .env / user data from the bundle --------------
-for (const sensitive of [".env", ".env.local", ".env.production"]) {
-  const p = path.join(staging, sensitive);
-  if (existsSync(p)) {
-    rmSync(p);
-    log(`removed traced ${sensitive} from bundle (Desktop injects env explicitly)`);
-  }
-}
-// Remove traced SQLite databases. Next.js file tracing picks up dev.db /
-// prisma/dev.db from the repo root because something in the dependency graph
-// touches the prisma client at build time. These are PERSONAL USER DATA
-// (learning history, review logs, uploaded-media metadata) and must NEVER
-// ship in a distributable. The Desktop shell initializes its own fresh DB
-// under the OS user-data directory at first launch.
-for (const dbFile of ["dev.db", "dev.db-journal", "prisma/dev.db", "prisma/dev.db-journal"]) {
-  const p = path.join(staging, dbFile);
-  if (existsSync(p)) {
-    const size = statSync(p).size;
-    rmSync(p);
-    log(`removed traced ${dbFile} (${(size / 1024 / 1024).toFixed(1)} MB) — user data must not ship`);
-  }
-}
-// Also drop any prisma backup files that may have been traced.
-const prismaDir = path.join(staging, "prisma");
-if (existsSync(prismaDir)) {
-  for (const entry of readdirSync(prismaDir)) {
-    if (/\.db(\.journal|\.backup|\.pre-.*)?$/.test(entry) && !entry.endsWith(".toml")) {
-      const p = path.join(prismaDir, entry);
-      if (existsSync(p) && statSync(p).isFile()) {
-        rmSync(p, { force: true });
-        log(`removed traced prisma/${entry} — user data must not ship`);
-      }
-    }
-  }
-}
-// Remove traced local secrets if present.
-const secretsPath = path.join(staging, "settings", "secrets.json");
-if (existsSync(secretsPath)) {
-  rmSync(secretsPath);
-  log(`removed traced settings/secrets.json — credentials must not ship`);
-}
-// Remove traced public/uploads and public/videos (repo files, not user data,
-// but they must not ship). Keep only immutable public assets (icons etc.).
-for (const userDir of ["public/uploads", "public/videos"]) {
-  const p = path.join(staging, userDir);
-  if (existsSync(p)) {
-    rmSync(p, { recursive: true, force: true });
-    mkdirSync(p, { recursive: true });
-    // preserve .gitkeep so dir structure is intentional
-    writeFileSync(path.join(p, ".gitkeep"), "");
-    log(`cleared traced ${userDir} (user data must not ship)`);
-  }
+// Only immutable application assets belong in the desktop web root.
+for (const asset of ["demo","sw.js","manifest.json","icon.svg","icon-192.png","icon-512.png"]) {
+  cpSync(path.join(repo, "public", asset), path.join(staging, "public", asset), {recursive:true});
 }
 
 // --- 6. copy Prisma migrations (for offline migration runner T140) -----
@@ -265,6 +218,7 @@ if (copiedBinaries === 2 && metadataPath) {
 // --- 7. verify required runtime assets --------------------------------
 const required = [
   ["server.js", "Next standalone server"],
+  ["node_modules/@prisma/client/runtime/library.js", "Prisma runtime"],
   ["node_modules/@prisma/client/default.js", "Prisma client entrypoint"],
   ["node_modules/.prisma/client/index.js", "Prisma generated client"],
   ["node_modules/.prisma/client/schema.prisma", "Prisma generated schema"],

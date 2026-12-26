@@ -35,6 +35,8 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import {
   databaseFile,
+  runtimeJoin,
+  runtimeResolve,
   mediaDirectoryFor,
   type RuntimeLayout,
 } from "./runtime-paths";
@@ -152,8 +154,8 @@ function isSafeBundlePath(value: unknown): value is string {
 
 function containedPath(root: string, relative: string): string | null {
   if (!isSafeBundlePath(relative)) return null;
-  const resolvedRoot = path.resolve(root);
-  const resolved = path.resolve(root, ...relative.split("/"));
+  const resolvedRoot = runtimeResolve(root);
+  const resolved = runtimeResolve(root, ...relative.split("/"));
   const prefix = `${resolvedRoot}${path.sep}`;
   return resolved === resolvedRoot || resolved.startsWith(prefix) ? resolved : null;
 }
@@ -207,8 +209,8 @@ async function collectFiles(
       // Import staging and temporary sidecars are not user media and must not
       // become part of a portable backup.
       if (entry.name === ".tmp" || entry.name.startsWith(".staging-")) continue;
-      const sourcePath = path.join(current, entry.name);
-      const relativePath = relative ? path.join(relative, entry.name) : entry.name;
+      const sourcePath = runtimeJoin(current, entry.name);
+      const relativePath = relative ? runtimeJoin(relative, entry.name) : entry.name;
       if (entry.isDirectory()) {
         if (!(await canonicalContained(sourcePath, directory))) {
           throw new Error("media-symlink-escape");
@@ -320,7 +322,7 @@ export async function validateBackup(backupPath: string): Promise<BackupValidati
   try {
     const rootInfo = await lstat(backupPath);
     if (!rootInfo.isDirectory() || rootInfo.isSymbolicLink()) return { ok: false, reason: "manifest-invalid" };
-    manifest = JSON.parse(await readFile(path.join(backupPath, BACKUP_MANIFEST_NAME), "utf8"));
+    manifest = JSON.parse(await readFile(runtimeJoin(backupPath, BACKUP_MANIFEST_NAME), "utf8"));
   } catch {
     return { ok: false, reason: "manifest-invalid" };
   }
@@ -351,7 +353,7 @@ export async function validateBackup(backupPath: string): Promise<BackupValidati
 /** Create a complete portable backup bundle using only disposable/explicit roots. */
 export async function createBackup(input: CreateBackupInput): Promise<BackupResult> {
   if (!isAbsolute(input.destination)) return { ok: false, reason: "destination-invalid" };
-  const destination = path.resolve(input.destination);
+  const destination = runtimeResolve(input.destination);
   if (await exists(destination)) return { ok: false, reason: "destination-exists" };
 
   const sourceDb = databaseFile(input.source.root, input.source.mode);
@@ -396,7 +398,7 @@ export async function createBackup(input: CreateBackupInput): Promise<BackupResu
     };
     if (!validateManifestShape(manifest)) throw new Error("manifest-shape");
     await writeFile(
-      path.join(staging, BACKUP_MANIFEST_NAME),
+      runtimeJoin(staging, BACKUP_MANIFEST_NAME),
       `${JSON.stringify(manifest, null, 2)}\n`,
       { encoding: "utf8", mode: 0o600 },
     );
@@ -414,7 +416,7 @@ async function findConflicts(targetRoot: string): Promise<string[]> {
   if (!(await exists(targetRoot))) return [];
   const conflicts: string[] = [];
   for (const relative of ["database/deeplistener.db", "media/audio", "media/video"]) {
-    if (await exists(path.join(targetRoot, ...relative.split("/")))) conflicts.push(relative);
+    if (await exists(runtimeJoin(targetRoot, ...relative.split("/")))) conflicts.push(relative);
   }
   return conflicts;
 }
@@ -424,8 +426,8 @@ export async function stageRestore(input: StageRestoreInput): Promise<StageResto
   if (!isAbsolute(input.backupPath) || !isAbsolute(input.targetRoot)) {
     return { ok: false, reason: "target-invalid" };
   }
-  const targetRoot = path.resolve(input.targetRoot);
-  const backupPath = path.resolve(input.backupPath);
+  const targetRoot = runtimeResolve(input.targetRoot);
+  const backupPath = runtimeResolve(input.backupPath);
   if (targetRoot === backupPath || path.dirname(targetRoot) === backupPath) {
     return { ok: false, reason: "target-invalid" };
   }
@@ -438,7 +440,7 @@ export async function stageRestore(input: StageRestoreInput): Promise<StageResto
     }
     const parent = path.dirname(targetRoot);
     await mkdir(parent, { recursive: true });
-    const stagingPath = path.join(parent, `.deeplistener-restore-${randomUUID()}`);
+    const stagingPath = runtimeJoin(parent, `.deeplistener-restore-${randomUUID()}`);
     await mkdir(stagingPath, { recursive: true });
     try {
       for (const entry of validation.manifest.files) {
@@ -449,7 +451,7 @@ export async function stageRestore(input: StageRestoreInput): Promise<StageResto
         await copyFile(from, to);
       }
       await writeFile(
-        path.join(stagingPath, BACKUP_MANIFEST_NAME),
+        runtimeJoin(stagingPath, BACKUP_MANIFEST_NAME),
         `${JSON.stringify(validation.manifest, null, 2)}\n`,
         { encoding: "utf8", mode: 0o600 },
       );
@@ -476,8 +478,8 @@ export async function inspectRestoreStage(input: {
   targetRoot: string;
 }): Promise<RestoreStage | null> {
   if (!isAbsolute(input.stagingPath) || !isAbsolute(input.targetRoot)) return null;
-  const stagingPath = path.resolve(input.stagingPath);
-  const targetRoot = path.resolve(input.targetRoot);
+  const stagingPath = runtimeResolve(input.stagingPath);
+  const targetRoot = runtimeResolve(input.targetRoot);
   if (!path.basename(stagingPath).startsWith(".deeplistener-restore-") || path.dirname(stagingPath) !== path.dirname(targetRoot)) return null;
   const validation = await validateBackup(stagingPath);
   if (!validation.ok) return null;
@@ -503,8 +505,8 @@ export async function activateRestore(input: {
   if (!isAbsolute(stage.stagingPath) || !isAbsolute(stage.targetRoot)) {
     return { ok: false, reason: "target-invalid" };
   }
-  const stagingPath = path.resolve(stage.stagingPath);
-  const targetRoot = path.resolve(stage.targetRoot);
+  const stagingPath = runtimeResolve(stage.stagingPath);
+  const targetRoot = runtimeResolve(stage.targetRoot);
   if (!path.basename(stagingPath).startsWith(".deeplistener-restore-") || path.dirname(stagingPath) !== path.dirname(targetRoot)) {
     return { ok: false, reason: "stage-invalid" };
   }
