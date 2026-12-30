@@ -3,6 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 export const standaloneBoundaryExcludes = [
   ".env*",
+  "dev.db*",
   "*.db*",
   "database/**",
   "var/**",
