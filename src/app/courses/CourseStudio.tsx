@@ -484,9 +484,7 @@ export default function CourseStudio() {
                 progress={progress}
                 patch={patch}
                 lookup={lookup}
-                capture={capture}
                 jump={jump}
-                done={done}
                 tab={tab}
                 term={term}
                 rows={rows}
