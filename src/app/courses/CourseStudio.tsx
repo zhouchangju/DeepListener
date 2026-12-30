@@ -42,7 +42,6 @@ import {
   emptyProgress,
   type Lesson,
   type LessonSummary,
-  type PanelProps,
   type Progress,
   type Tab,
 } from "@deeplistener/course-kit";
@@ -278,7 +277,6 @@ export default function CourseStudio() {
   );
   const tab = opened?.progress.tab ?? "watch";
   const Panel = modes[tab].panel;
-  const props: PanelProps | undefined = opened && { ...opened, patch, lookup, capture, jump, done };
   const current = opened?.lesson;
   const progress = opened?.progress;
   const favorites = progress?.cards.length ?? 0;
@@ -464,7 +462,7 @@ export default function CourseStudio() {
           )}
         </>
       )}
-      {opened && current && progress && props && (
+      {current && progress && (
         <>
           <PlaybackProgress
             className="h-1"
@@ -482,7 +480,13 @@ export default function CourseStudio() {
                       ? "保存失败，请关闭导师后点重试。"
                       : undefined
                 }
-                {...props}
+                lesson={current}
+                progress={progress}
+                patch={patch}
+                lookup={lookup}
+                capture={capture}
+                jump={jump}
+                done={done}
                 tab={tab}
                 term={term}
                 rows={rows}
@@ -568,7 +572,15 @@ export default function CourseStudio() {
             }
           >
             <section className="dl-card wrap-anywhere" key={id + ":" + tab + ":" + seek}>
-              <Panel {...props} />
+              <Panel
+                lesson={current}
+                progress={progress}
+                patch={patch}
+                lookup={lookup}
+                capture={capture}
+                jump={jump}
+                done={done}
+              />
             </section>
           </WorkspaceLayout>
         </>
