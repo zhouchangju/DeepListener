@@ -1,6 +1,6 @@
 # DeepListener Current Architecture
 
-Last updated: 2026-08-05
+Last updated: 2026-08-12
 
 This document describes the current codebase implementation. For product behavior, see [requirement.md](./requirement.md). For day-to-day operations, see [maintenance.md](./maintenance.md).
 
@@ -33,7 +33,7 @@ flowchart LR
   User["User"]
 
   subgraph Browser["Browser"]
-    Nav["Sticky Nav<br/>Library / Vault / Analytics / Review"]
+    Nav["AppShell<br/>navigation + first-use guide"]
     PracticeUI["Practice Workbench<br/>audio/video + waveform + ShadowingConsole"]
     VaultUI["Vault UI<br/>filters + pagination + play all"]
     DashboardUI["Dashboard UI<br/>tabs + charts"]
@@ -89,7 +89,7 @@ flowchart LR
 | Route | Current purpose | Main files |
 | --- | --- | --- |
 | `/` | Product landing page explaining the sentence-level learning loop, local-first boundary, and first-use entry points. | `src/app/page.tsx` |
-| `/setup` | Read-only environment readiness checks for Node.js, SQLite initialization, media storage, FFmpeg, provider configuration, and network exposure. | `src/app/setup/page.tsx`, `src/lib/setup-readiness.ts` |
+| `/setup` | Read-only readiness evaluation for Node.js, SQLite, media storage, FFmpeg, provider status, and network exposure, plus clearly user-triggered provider configuration/testing, backup/restore, diagnostics, and Demo controls. | `src/app/setup/**`, `src/lib/setup-readiness.ts`, `src/lib/backup-service.ts` |
 | `/library` | Upload, archive, filter, note, select, batch-play, and export tracks. | `src/app/library/**` |
 | `/practice/[id]` | Sentence-level audio/video practice, waveform, blind mode, diagnosis capture, generic track notes, shadowing. | `src/app/practice/[id]/**`, `src/components/feature/AudioPlayer.tsx` |
 | `/review` | Due-item SRS review queue with FSRS grading and short-interval relearning. | `src/app/review/**` |
@@ -97,7 +97,7 @@ flowchart LR
 | `/dashboard` | Analytics tabs, progress cards, study log, retention and workload charts. | `src/app/dashboard/**` |
 | `/dashboard/symphony` | Local Symphony runtime status dashboard. | `src/app/dashboard/symphony/page.tsx` |
 
-The root layout provides the sticky navigation and wraps all pages in `ThemeProvider` and `TimeTrackingProvider`.
+The root layout wraps every page in `NextIntlClientProvider`, `ThemeProvider`, and `TimeTrackingProvider`, then delegates navigation, language selection, shortcuts, and the first-use guide to `AppShell`.
 
 ## Appearance And Theme System
 
@@ -118,6 +118,10 @@ Theme changes are UI-only. They must not touch Prisma data, uploaded audio, tran
 | API | Methods | Notes |
 | --- | --- | --- |
 | `/api/upload` | `POST`, `PUT` | Single and batch local-media import. Audio is stored directly; MP4/WebM is stored under local-only `public/videos/`, with an MP3 derivative under `public/uploads/`. Embedded subtitles are preferred when usable; otherwise the audio is transcribed. |
+| `/api/import-jobs` | `GET`, `POST` | Lists recoverable operations or streams one media file into operation-owned staging. |
+| `/api/import-jobs/[id]` | `GET`, `DELETE` | Reads public recovery state or cancels/removes one failed or staged operation. |
+| `/api/import-jobs/[id]/transcribe`, `/resume` | `POST` | Processes or retries an operation with an optional supported provider choice; `/resume` is a compatibility alias. |
+| `/api/import-jobs/[id]/subtitle` | `POST` | Attaches an SRT/VTT sidecar before processing. |
 | `/api/track/[id]` | `PATCH`, `DELETE` | Updates track metadata/status/archive fields or permanently deletes a track. |
 | `/api/sentence/[id]` | `PATCH` | Updates sentence text and formatting metadata. |
 | `/api/vault` | `POST` | Upserts a `ReviewItem` for a sentence and connects diagnostic tags. |
@@ -128,10 +132,20 @@ Theme changes are UI-only. They must not touch Prisma data, uploaded audio, tran
 | `/api/library/export` | `POST` | Exports whole-track audio from selected tracks or Library filters. |
 | `/api/review/grade` | `POST` | Runs FSRS update and writes a `ReviewLog`; Again = 5 minutes, Hard = 15 minutes. |
 | `/api/review/log` | `POST` | Creates a standalone review log with duration. |
+| `/api/review/count` | `GET` | Returns the current due-review navigation count. |
 | `/api/study-time` | `POST` | Aggregates daily study duration by `LISTENING`, `SHADOWING`, or `REVIEW`. |
+| `/api/streak` | `GET` | Returns the navigation streak summary. |
+| `/api/demo` | `GET`, `POST`, `DELETE` | Inspects, seeds, or removes only the bundled offline Demo records. |
+| `/api/backups` | `GET`, `POST` | Lists/creates manifest-backed local backups and stages, confirms, or discards restore operations. |
+| `/api/diagnostics` | `GET` | Returns redacted runtime and readiness diagnostics. |
+| `/api/setup/provider` | `GET`, `POST`, `DELETE` | Reads provider status or saves/removes a local provider credential after an explicit user action. |
+| `/api/setup/provider/test` | `POST` | Runs a user-consented external connectivity test using the selected short sample. |
+| `/api/media/[...path]` | `GET`, `HEAD` | Serves contained, managed audio/video with byte-range support. |
 | `/api/symphony/state` | `GET` | Reads local Symphony state for the dashboard. |
 
 Most JSON bodies are validated in `src/lib/api-schemas.ts`, and shared error helpers live in `src/lib/api-response.ts`.
+
+Transcription provider selection is fail-closed: an unset `TRANSCRIPTION_PROVIDER` selects `deepgram`, while an unsupported value is rejected rather than silently switching providers.
 
 ## Data Model
 
@@ -220,7 +234,11 @@ Upload safety is centralized in `src/lib/upload-policy.ts`:
 - Stored paths are sanitized and constrained to their media directory: audio under `public/uploads/`, original video under `public/videos/`.
 - Export routes resolve stored upload paths defensively to prevent path traversal.
 
+The current single-file UI stages media through `src/lib/import-jobs/**` before transcription and activation. An interrupted or provider-failed operation retains its operation-owned source for an explicit retry, provider change, sidecar-subtitle attachment, or cancellation. The legacy `/api/upload` response shapes remain for compatibility and delegate into the same recoverable pipeline.
+
 For video Tracks, `<video>` is the playback master. WaveSurfer renders peaks from the derived audio buffer while binding transport controls to that same video element, avoiding a second audible player. `AudioPlayer` also maps this shared clock to normalized `Sentence` timing and passes only the active sentence text to a video-only `VideoSubtitleBar`. The subtitle bar is local presentation state: it starts hidden on every mount, is never persisted, renders blank during real transcript gaps, and does not alter the audio-first Review, Vault, Shadowing, batch playback, or export paths that continue to consume `Track.audioUrl`.
+
+`ShadowingConsole` also offers a sentence Dictation mode. It plays the existing sentence slice, accepts a typed answer, and compares words locally; it does not call an AI service or generate cloze prompts.
 
 Original videos deliberately live outside `public/uploads/`, so the existing sync scripts transfer derived audio and database state without copying `public/videos/`.
 
@@ -250,7 +268,7 @@ The Review queue includes due, unarchived items. Good/Easy items reviewed today 
 
 `/dashboard` reads recent study sessions, tracks, tags, review logs, and active review items to build:
 
-- countdown days from `NEXT_PUBLIC_TARGET_DATE`, defaulting to `2026-05-16`
+- countdown days from `NEXT_PUBLIC_TARGET_DATE`, defaulting to `2026-12-31`
 - progress and total hours
 - stability distribution
 - retention trend
@@ -263,12 +281,13 @@ The Review queue includes due, unarchived items. Good/Easy items reviewed today 
 
 ## Deployment And Local Data Boundaries
 
-Current `next.config.ts` does not configure `basePath` or `assetPrefix`. If a deployment later serves the app under `/DeepListener`, update `next.config.ts`, upload URL assumptions, PWA manifest paths, and these docs together.
+Current `next.config.ts` does not configure `basePath` or `assetPrefix`; preserving the current root-hosted behavior is the default contract. If a deployment explicitly reintroduces `/DeepListener`, update `next.config.ts`, upload/media URL assumptions, PWA manifest paths, and these docs together.
 
 Protected local data:
 
 - `prisma/dev.db`: active local SQLite database when `DATABASE_URL="file:./dev.db"`.
 - `public/uploads/`: uploaded audio.
+- `public/videos/`: original local videos, excluded from Git and the legacy remote sync.
 - `.env*`: local secrets and provider credentials.
 
 Do not delete, overwrite, migrate, or sync these without explicit user confirmation. Treat the backup sync npm script as high risk because it writes both uploads and the local database to a remote target.

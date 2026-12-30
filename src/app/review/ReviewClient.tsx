@@ -53,18 +53,39 @@ type EditSavedItem = {
   tags?: string[];
 };
 
-export default function ReviewClient({
-  items: initialItems,
+interface ReviewClientProps {
+  items: ReviewItem[];
+  reviewedCount: number;
+}
+
+export default function ReviewClient({ items, reviewedCount }: ReviewClientProps) {
+  const activeItems = items.filter((item) => !item.isArchived);
+
+  // A server refresh represents a new queue snapshot. Keying the stateful
+  // session resets all queue-local state in one place, instead of mirroring
+  // every prop into state from effects (which caused avoidable extra renders).
+  const sessionKey = JSON.stringify([reviewedCount, activeItems]);
+  return (
+    <ReviewSession
+      key={sessionKey}
+      initialItems={activeItems}
+      reviewedCount={reviewedCount}
+    />
+  );
+}
+
+function ReviewSession({
+  initialItems,
   reviewedCount,
 }: {
-  items: ReviewItem[];
+  initialItems: ReviewItem[];
   reviewedCount: number;
 }) {
   const router = useRouter();
   const t = useTranslations("review");
   const { setMode } = useTimeTracking();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [showAnswer, setShowAnswer] = useState(false);
+  const [revealedItemId, setRevealedItemId] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [showHelpTooltip, setShowHelpTooltip] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -74,6 +95,7 @@ export default function ReviewClient({
   const [remaining, setRemaining] = useState(initialItems.length);
 
   const current = items[currentIndex];
+  const showAnswer = current !== undefined && revealedItemId === current.id;
   const { playAudio } = useReviewAudio({
     current,
     playbackRate,
@@ -109,17 +131,6 @@ export default function ReviewClient({
   useEffect(() => {
     showAnswerRef.current = showAnswer;
   }, [showAnswer]);
-
-  useEffect(() => {
-    setReviewed(reviewedCount);
-    setRemaining(initialItems.length);
-  }, [reviewedCount, initialItems.length]);
-
-  useEffect(() => {
-    const filtered = initialItems.filter((item) => !item.isArchived);
-    setItems(filtered);
-    setCurrentIndex((prevIndex) => Math.min(prevIndex, Math.max(0, filtered.length - 1)));
-  }, [initialItems]);
 
   useEffect(() => {
     setMode("REVIEW");
@@ -176,6 +187,7 @@ export default function ReviewClient({
 
       setReviewed((prev) => prev + 1);
       setRemaining((prev) => Math.max(0, prev - 1));
+      setRevealedItemId(null);
 
       // Read the freshest items/index from the refs again in case other
       // state updates landed during the await; fall back to the captured
@@ -210,9 +222,18 @@ export default function ReviewClient({
     void handleGrade(quality);
   });
 
+  const toggleAnswer = () => {
+    const latestCurrent = itemsRef.current[currentIndexRef.current];
+    if (!latestCurrent) return;
+    setRevealedItemId((revealedId) => revealedId === latestCurrent.id ? null : latestCurrent.id);
+  };
+
+  const toggleAnswerInEffect = useEffectEvent(() => {
+    toggleAnswer();
+  });
+
   useEffect(() => {
     if (!current) return;
-    setShowAnswer(false);
     const timer = setTimeout(() => {
       playAudioInEffect();
     }, 500);
@@ -229,7 +250,7 @@ export default function ReviewClient({
       }
 
       if (action.type === "toggle-answer") {
-        setShowAnswer((prev) => !prev);
+        toggleAnswerInEffect();
         return;
       }
 
@@ -299,6 +320,7 @@ export default function ReviewClient({
       if (data.isArchived) {
         setRemaining((prev) => Math.max(0, prev - 1));
       }
+      setRevealedItemId(null);
 
       // Read the freshest items/index from refs (like handleGrade) so a
       // concurrent grade that landed during the archive POST cannot make this
@@ -390,15 +412,17 @@ export default function ReviewClient({
         showHelpTooltip={showHelpTooltip}
         onToggleHelpTooltip={() => setShowHelpTooltip(!showHelpTooltip)}
         onPlayAudio={playAudio}
-        onToggleAnswer={() => setShowAnswer(!showAnswer)}
+        onToggleAnswer={toggleAnswer}
         onGrade={handleGrade}
       />
 
-      <EditVaultModal
-        isOpen={isEditing}
-        onClose={() => setIsEditing(false)}
-        item={current}
-        onSaved={(updatedItem: EditSavedItem | undefined) => {
+      {isEditing && (
+        <EditVaultModal
+          key={current.id}
+          isOpen
+          onClose={() => setIsEditing(false)}
+          item={current}
+          onSaved={(updatedItem: EditSavedItem | undefined) => {
             // Update local state instead of refreshing the entire page
             if (updatedItem) {
                 setItems(prevItems =>
@@ -420,9 +444,10 @@ export default function ReviewClient({
                     })
                 );
             }
-            setShowAnswer(false);
+            setRevealedItemId(null);
         }}
-      />
+        />
+      )}
 
       <Button
         onClick={exportAudio}

@@ -1,6 +1,6 @@
 # DeepListener 开发维护手册
 
-Last updated: 2026-08-05
+Last updated: 2026-08-12
 
 ## 1. 转录 Provider 现状
 
@@ -13,7 +13,7 @@ Last updated: 2026-08-05
 选择逻辑位于 `src/lib/transcription/factory.ts`：
 
 - 通过 `TRANSCRIPTION_PROVIDER` 选择具体实现
-- 未设置时默认使用 `deepgram`；设置为未知值时 fallback 到 `openai`
+- 未设置时默认使用 `deepgram`；设置为未知值时明确报错，不会静默切换 Provider
 - 如果存在 `HTTPS_PROXY` 或 `https_proxy`，工厂会使用 `undici` 的 `ProxyAgent` 接管 Node 侧请求
 
 ### 如何增加新的 Provider
@@ -55,6 +55,7 @@ Desktop 的 Backup/Restore 功能，不要把 Desktop 数据套用到下面的 l
 - **原始视频**：本地 MP4/WebM 保存在 `public/videos/`，不进入 Git 或现有远程同步
 - **上传策略**：`src/lib/upload-policy.ts` 负责文件名清洗、媒体类型检查、音频 250 MB / 视频 1 GB 上限和路径逃逸防御
 - **大文件路径**：单文件 Import Media 直接流式写入 `.part` 文件并原子重命名；Batch 仍使用 multipart，只用于较小文件
+- **可恢复导入**：单文件入口通过 `src/lib/import-jobs/` 使用操作专属 staging 和 manifest；Provider 失败或中断时保留源文件，支持重试、更换 Provider、附加 SRT/VTT 字幕或取消，不会要求用户立即重新上传唯一副本
 
 维护原则：
 
@@ -65,6 +66,8 @@ Desktop 的 Backup/Restore 功能，不要把 Desktop 数据套用到下面的 l
 - 如果修改 `prisma/schema.prisma`，先说明数据风险，再运行迁移并重新生成 Prisma Client。
 - 如果迁移历史显示“数据库中存在、仓库目录缺失”的旧 migration，不要通过 reset 修复。先备份数据库并用 `prisma migrate diff` 核对实时 schema，再采取定向修复。
 - `bin/setup` 只检查 `.env` 是否存在并打印提示，不会创建、复制或追加本机 secret 文件。
+
+`/setup` 页面中的 readiness evaluation 同样是只读检查，但页面还提供明确由用户触发的 Provider 凭据保存/移除、短样本连接测试、备份/恢复和 Demo 数据清理。维护文档应分别描述“检查”和“操作”，不能把整个页面称为只读。
 
 ## 4. 导出链路
 

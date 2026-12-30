@@ -101,8 +101,6 @@ export default function PracticeClient({
 
   const [isExporting, setIsExporting] = useState(false);
 
-  const [note, setNote] = useState<string | null>(track.note || null);
-
   const recordDemoEvent = useCallback(
     (event: DemoJourneyEvent) => {
       if (!demoMode) return;
@@ -110,18 +108,6 @@ export default function PracticeClient({
     },
     [demoMode],
   );
-
-  useEffect(() => {
-    if (demoMode && captureHandoffVisible) {
-      recordDemoEvent("reviewHandoffSeen");
-    }
-  }, [captureHandoffVisible, demoMode, recordDemoEvent]);
-
-  // Keep the note in sync with the server prop after router.refresh() so an
-  // externally-updated note is reflected instead of the stale local copy.
-  useEffect(() => {
-    setNote(track.note ?? null);
-  }, [track.note]);
 
   // 预加载音频 Buffer，为了 Shadowing 模式下的极速切片
   useEffect(() => {
@@ -177,6 +163,7 @@ export default function PracticeClient({
       toast.success(t("addedToVault"));
       setCaptureHandoffVisible(true);
       recordDemoEvent("saved");
+      recordDemoEvent("reviewHandoffSeen");
       setCapturingSentenceId(null);
       router.refresh();
     } catch (error) {
@@ -309,8 +296,7 @@ export default function PracticeClient({
         <div className="h-[260px] min-h-0 md:h-full">
           <NoteEditor
             trackId={track.id}
-            initialNote={note}
-            onSaved={(content) => setNote(content)}
+            initialNote={track.note}
           />
         </div>
       )}
@@ -329,12 +315,15 @@ export default function PracticeClient({
         shouldDefaultVocab={!currentSentence?.reviewItem}
       />
 
-      <RenameTrackModal
-        isOpen={isEditing}
-        onClose={() => setIsEditing(false)}
-        track={track}
-        onRenamed={() => router.refresh()}
-      />
+      {isEditing && (
+        <RenameTrackModal
+          key={track.id}
+          isOpen
+          onClose={() => setIsEditing(false)}
+          track={track}
+          onRenamed={() => router.refresh()}
+        />
+      )}
 
       {shadowingMode && fullAudioBuffer && (
         <ShadowingConsole

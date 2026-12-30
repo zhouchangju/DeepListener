@@ -17,13 +17,11 @@ Runtime dependencies (key items):
 - @deepgram/sdk — MIT
 - @google/generative-ai — Apache-2.0
 - wavesurfer.js — BSD-3-Clause
-- fluent-ffmpeg / @types/fluent-ffmpeg — MIT
+- fluent-ffmpeg — MIT
 - ts-fsrs (Free Spaced Repetition Scheduler) — MIT
 - recharts — MIT
 - radix-ui packages — MIT
 - undici — MIT
-- https-proxy-agent — MIT
-- dotenv — BSD-2-Clause
 - uuid — MIT
 - class-variance-authority — Apache-2.0
 - clsx — MIT
@@ -38,7 +36,8 @@ Development dependencies (key items):
 - typescript — Apache-2.0
 - eslint / eslint-config-next / eslint-plugin-react / eslint-plugin-react-hooks — MIT
 - tsx — MIT
-- @types/node / @types/react / @types/react-dom / @types/uuid — MIT
+- dotenv — BSD-2-Clause
+- @types/node / @types/react / @types/react-dom / @types/fluent-ffmpeg — MIT
 - js-yaml — MIT
 - @next/swc-wasm-nodejs — distributed as part of Next.js (MIT)
 - lightningcss-wasm — MPL-2.0

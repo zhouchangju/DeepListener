@@ -47,6 +47,7 @@ export function useShadowingWorkflow({ sentence, fullAudioBuffer, playbackRate, 
   const abortedRef = useRef(false);
   const isLoopingRef = useRef(false);
   const activeSentenceIdRef = useRef<string | undefined>(undefined);
+  const recordingAttemptRef = useRef(0);
   const loopTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   // Mirror messages in a ref so the slice effect does not need to depend on
   // the messages object identity (which changes every render and would
@@ -88,6 +89,7 @@ export function useShadowingWorkflow({ sentence, fullAudioBuffer, playbackRate, 
   }, [sliceKey]);
 
   const resetMedia = useCallback(() => {
+    recordingAttemptRef.current += 1;
     stopRecording();
 
     if (loopTimeoutRef.current) {
@@ -236,6 +238,33 @@ export function useShadowingWorkflow({ sentence, fullAudioBuffer, playbackRate, 
     };
   }, [playbackRate, resetMedia, setLoopingForCurrentSlice, setModeForCurrentSlice]);
 
+  const recordForDuration = useCallback((duration: number) => {
+    const attempt = ++recordingAttemptRef.current;
+    void startRecording(duration)
+      .then((blob) => {
+        if (
+          attempt !== recordingAttemptRef.current
+          || abortedRef.current
+          || activeSentenceIdRef.current !== sentence.id
+        ) return;
+        setUserBlobForCurrentSlice(blob);
+        setModeForCurrentSlice("reviewing");
+      })
+      .catch(() => {
+        if (
+          attempt !== recordingAttemptRef.current
+          || abortedRef.current
+          || activeSentenceIdRef.current !== sentence.id
+        ) return;
+        setModeForCurrentSlice("idle");
+      });
+  }, [
+    sentence.id,
+    setModeForCurrentSlice,
+    setUserBlobForCurrentSlice,
+    startRecording,
+  ]);
+
   const handleStartFlow = useCallback(() => {
     resetMedia();
     abortedRef.current = false;
@@ -255,14 +284,11 @@ export function useShadowingWorkflow({ sentence, fullAudioBuffer, playbackRate, 
       setModeForCurrentSlice("recording");
       const duration = ((sentence.endTime - sentence.startTime) / playbackRate) * 1000 * 1.5;
 
-      startRecording(duration).then((blob) => {
-        if (abortedRef.current || activeSentenceIdRef.current !== sentence.id) return;
-        setUserBlobForCurrentSlice(blob);
-        setModeForCurrentSlice("reviewing");
-      });
+      recordForDuration(duration);
     };
   }, [
     playbackRate,
+    recordForDuration,
     resetMedia,
     sentence.endTime,
     sentence.id,
@@ -270,7 +296,6 @@ export function useShadowingWorkflow({ sentence, fullAudioBuffer, playbackRate, 
     setLoopingForCurrentSlice,
     setModeForCurrentSlice,
     setUserBlobForCurrentSlice,
-    startRecording,
   ]);
 
   const handleRecAgain = useCallback(() => {
@@ -281,21 +306,16 @@ export function useShadowingWorkflow({ sentence, fullAudioBuffer, playbackRate, 
     setUserBlobForCurrentSlice(null);
     const duration = ((sentence.endTime - sentence.startTime) / playbackRate) * 1000 * 1.5;
 
-    startRecording(duration).then((blob) => {
-      if (abortedRef.current || activeSentenceIdRef.current !== sentence.id) return;
-      setUserBlobForCurrentSlice(blob);
-      setModeForCurrentSlice("reviewing");
-    });
+    recordForDuration(duration);
   }, [
     playbackRate,
+    recordForDuration,
     resetMedia,
     sentence.endTime,
-    sentence.id,
     sentence.startTime,
     setLoopingForCurrentSlice,
     setModeForCurrentSlice,
     setUserBlobForCurrentSlice,
-    startRecording,
   ]);
 
   return {

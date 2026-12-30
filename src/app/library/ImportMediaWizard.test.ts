@@ -28,7 +28,8 @@ test("subtitle wizard notifies the recovery surface after an operation is create
 test("subtitle wizard accepts an explicit initial-open state", () => {
   assert.match(source, /initialOpen\?: boolean/);
   assert.match(source, /useState\(initialOpen\)/);
-  assert.match(source, /if \(initialOpen\) setOpen\(true\)/);
+  assert.match(source, /if \(!initialOpen\) return/);
+  assert.match(source, /setTimeout\(\(\) => setOpen\(true\), 0\)/);
 });
 
 test("subtitle wizard exposes a concise live status while processing", () => {

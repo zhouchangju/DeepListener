@@ -1,5 +1,10 @@
 import type { Prisma } from "@prisma/client";
 import type { SortOption, VaultItem, VaultPlaybackItem } from "./vault-items";
+import {
+  endOfLocalDate,
+  isLocalDateString,
+  startOfLocalDate,
+} from "@/lib/local-day";
 
 export const DEFAULT_VAULT_PAGE_SIZE = 50;
 export const MAX_VAULT_PAGE_SIZE = 100;
@@ -89,6 +94,11 @@ export function parseVaultSearchParams(searchParams: VaultSearchParams): VaultQu
   const page = clampInteger(readFirstParam(searchParams, "page"), 1, Number.MAX_SAFE_INTEGER, 1);
   const pageSize = clampInteger(readFirstParam(searchParams, "pageSize"), 1, MAX_VAULT_PAGE_SIZE, DEFAULT_VAULT_PAGE_SIZE);
   const sort = readFirstParam(searchParams, "sort") as SortOption | null;
+  const rawDateFrom = readFirstParam(searchParams, "dateFrom") ?? "";
+  const rawDateTo = readFirstParam(searchParams, "dateTo") ?? "";
+  const dateFrom = isLocalDateString(rawDateFrom) ? rawDateFrom : "";
+  const dateTo = isLocalDateString(rawDateTo) ? rawDateTo : "";
+  const hasReversedDateRange = dateFrom !== "" && dateTo !== "" && dateFrom > dateTo;
 
   return {
     page,
@@ -100,8 +110,8 @@ export function parseVaultSearchParams(searchParams: VaultSearchParams): VaultQu
     selectedTags: readListParam(searchParams, "tags"),
     searchQuery: readFirstParam(searchParams, "search")?.trim() ?? "",
     sortBy: sort && SORT_OPTIONS.includes(sort) ? sort : "createdAt",
-    dateFrom: readFirstParam(searchParams, "dateFrom") ?? "",
-    dateTo: readFirstParam(searchParams, "dateTo") ?? "",
+    dateFrom: hasReversedDateRange ? "" : dateFrom,
+    dateTo: hasReversedDateRange ? "" : dateTo,
   };
 }
 
@@ -138,13 +148,11 @@ export function buildVaultWhere(query: VaultQueryState): Prisma.ReviewItemWhereI
   }
 
   if (query.dateFrom) {
-    where.createdAt = { ...dateRange(where.createdAt), gte: new Date(query.dateFrom) };
+    where.createdAt = { ...dateRange(where.createdAt), gte: startOfLocalDate(query.dateFrom)! };
   }
 
   if (query.dateTo) {
-    const toDate = new Date(query.dateTo);
-    toDate.setHours(23, 59, 59, 999);
-    where.createdAt = { ...dateRange(where.createdAt), lte: toDate };
+    where.createdAt = { ...dateRange(where.createdAt), lte: endOfLocalDate(query.dateTo)! };
   }
 
   return where;
@@ -169,13 +177,11 @@ export function buildVaultExportWhere(query: VaultQueryState): Prisma.ReviewItem
   }
 
   if (query.dateFrom) {
-    where.createdAt = { ...dateRange(where.createdAt), gte: new Date(query.dateFrom) };
+    where.createdAt = { ...dateRange(where.createdAt), gte: startOfLocalDate(query.dateFrom)! };
   }
 
   if (query.dateTo) {
-    const toDate = new Date(query.dateTo);
-    toDate.setHours(23, 59, 59, 999);
-    where.createdAt = { ...dateRange(where.createdAt), lte: toDate };
+    where.createdAt = { ...dateRange(where.createdAt), lte: endOfLocalDate(query.dateTo)! };
   }
 
   return where;

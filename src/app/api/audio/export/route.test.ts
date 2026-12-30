@@ -30,7 +30,10 @@ test("filtered export keeps both date bounds and makes dateTo inclusive", () => 
   assertDateTimeFilter(where.createdAt);
   assert.ok(where.createdAt.gte instanceof Date);
   assert.ok(where.createdAt.lte instanceof Date);
-  assert.equal(where.createdAt.gte.toISOString(), new Date("2026-03-20").toISOString());
+  assert.equal(where.createdAt.gte.getFullYear(), 2026);
+  assert.equal(where.createdAt.gte.getMonth(), 2);
+  assert.equal(where.createdAt.gte.getDate(), 20);
+  assert.equal(where.createdAt.gte.getHours(), 0);
   assert.equal(where.createdAt.lte.getHours(), 23);
   assert.equal(where.createdAt.lte.getMinutes(), 59);
   assert.equal(where.createdAt.lte.getSeconds(), 59);

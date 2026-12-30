@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, ReferenceLine } from "recharts";
 import { getChartPalette } from "./chart-theme";
+import { formatDashboardDateKey } from "./date-utils";
 
 // Client-side only wrapper with delayed rendering
 function ChartWrapper({ children, fallbackHeight = 350 }: { children: React.ReactNode; fallbackHeight?: number }) {
@@ -66,10 +67,7 @@ export function ReviewChart({ pastData, futureData }: ReviewChartProps) {
   ).sort();
 
   // Format dates for display (MM-DD)
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return `${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
-  };
+  const formatDate = formatDashboardDateKey;
 
   // Transform data for chart
   const chartData = allDates.map(date => {

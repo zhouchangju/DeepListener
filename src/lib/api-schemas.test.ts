@@ -93,3 +93,12 @@ test("vaultExportSchema and libraryExportSchema reject malformed filters", () =>
   assert.equal(libraryExportSchema.safeParse({ selectedTrackIds: [1] }).success, false);
   assert.equal(libraryExportSchema.safeParse({ dateFrom: "bad-date" }).success, false);
 });
+
+test("export schemas reject impossible calendar dates", () => {
+  for (const value of ["2026-02-29", "2026-02-31", "2026-13-01", "2026-00-10"]) {
+    assert.equal(vaultExportSchema.safeParse({ dateFrom: value }).success, false, value);
+    assert.equal(libraryExportSchema.safeParse({ dateTo: value }).success, false, value);
+    assert.equal(audioExportSchema.safeParse({ type: "filtered", dateFrom: value }).success, false, value);
+  }
+  assert.equal(vaultExportSchema.safeParse({ dateFrom: "2024-02-29" }).success, true);
+});

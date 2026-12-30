@@ -13,6 +13,7 @@ import {
 import { RadarDatum } from "./types";
 import { getChartPalette } from "./chart-theme";
 import { localDateKey } from "@/lib/local-day";
+import { getDashboardDateKeyDisplay } from "./date-utils";
 
 function ChartWrapper({ children, fallbackHeight = 250 }: { children: React.ReactNode; fallbackHeight?: number }) {
   const [isReady, setIsReady] = useState(false);
@@ -60,7 +61,8 @@ export function StudyHeatmap({ data }: { data: Record<string, number> }) {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    setIsReady(true);
+    const timer = window.setTimeout(() => setIsReady(true), 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!isReady) return <div className="h-44 bg-muted animate-pulse rounded-lg" />;
@@ -162,11 +164,12 @@ export function StudyHeatmap({ data }: { data: Record<string, number> }) {
           </div>
 
           <div className="flex gap-1">
-            {weeks.map((week, weekIndex) => (
+            {weeks.map((week, weekIndex) => {
+              const firstDay = getDashboardDateKeyDisplay(week[0].date);
+              return (
               <div key={weekIndex} className="flex flex-col gap-1">
                 <div className="h-4 text-[10px] text-muted-foreground mb-1">
-                  {(weekIndex % 4 === 0 || (weekIndex > 0 && new Date(week[0].date).getDate() <= 7)) &&
-                    new Date(week[0].date).toLocaleDateString('en-US', { month: 'short' })}
+                  {(weekIndex % 4 === 0 || (weekIndex > 0 && firstDay && firstDay.day <= 7)) && firstDay?.month}
                 </div>
                 {week.map((day) => (
                   <div
@@ -176,7 +179,8 @@ export function StudyHeatmap({ data }: { data: Record<string, number> }) {
                   />
                 ))}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
         

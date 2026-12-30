@@ -10,6 +10,41 @@ export function endOfLocalDay(date: Date = new Date()): Date {
   return result;
 }
 
+/** Parse an exact YYYY-MM-DD value as a calendar date in the local timezone. */
+export function parseLocalDate(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const result = new Date(0);
+  result.setHours(0, 0, 0, 0);
+  result.setFullYear(year, month - 1, day);
+
+  if (
+    result.getFullYear() !== year
+    || result.getMonth() !== month - 1
+    || result.getDate() !== day
+  ) {
+    return null;
+  }
+  return result;
+}
+
+export function isLocalDateString(value: string): boolean {
+  return parseLocalDate(value) !== null;
+}
+
+export function startOfLocalDate(value: string): Date | null {
+  return parseLocalDate(value);
+}
+
+export function endOfLocalDate(value: string): Date | null {
+  const date = parseLocalDate(value);
+  return date ? endOfLocalDay(date) : null;
+}
+
 export function addLocalDays(date: Date, days: number): Date {
   const result = new Date(date);
   result.setDate(result.getDate() + days);

@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { endOfLocalDate, startOfLocalDate } from "@/lib/local-day";
 
 interface FilteredTracksWhereOptions {
   trackType?: string;
@@ -31,13 +32,11 @@ export function buildFilteredTracksWhere({
     const createdAt: Prisma.DateTimeFilter = {};
 
     if (dateFrom) {
-      createdAt.gte = new Date(dateFrom);
+      createdAt.gte = startOfLocalDate(dateFrom) ?? undefined;
     }
 
     if (dateTo) {
-      const inclusiveDateTo = new Date(dateTo);
-      inclusiveDateTo.setHours(23, 59, 59, 999);
-      createdAt.lte = inclusiveDateTo;
+      createdAt.lte = endOfLocalDate(dateTo) ?? undefined;
     }
 
     where.createdAt = createdAt;

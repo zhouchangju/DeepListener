@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,13 +29,6 @@ export function VaultListItem({ item, isPlaying, onPlay, onEdit, onToggleArchive
   const [isNoteLoading, setIsNoteLoading] = useState(false);
   const hasNote = Boolean(item.hasUserNote || noteHtml);
   const notePanelId = `vault-note-${item.id}`;
-
-  // Keep the local note in sync with the prop after server refreshes
-  // (router.refresh re-renders with a new item but React preserves state, so
-  // without this the panel would show stale content until unmount).
-  useEffect(() => {
-    setNoteHtml(item.userNote ?? null);
-  }, [item.userNote]);
 
   const handleToggleNote = async () => {
     if (isNoteOpen) {

@@ -18,3 +18,14 @@ test("rename track modal keeps parsed server errors visible in the toast", () =>
     /catch \(error\) \{\s*toast\.error\(error instanceof Error \? error\.message : t\("updateFailed"\)\);/,
   );
 });
+
+test("rename modal drafts are initialized by keyed parent sessions", () => {
+  const source = readFileSync(new URL("./RenameTrackModal.tsx", import.meta.url), "utf8");
+  const libraryParent = readFileSync(new URL("../../app/library/TrackList.tsx", import.meta.url), "utf8");
+  const practiceParent = readFileSync(new URL("../../app/practice/[id]/PracticeClient.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /useState\(track\.title\)/);
+  assert.doesNotMatch(source, /setTitle\(track\.title\)/);
+  assert.match(libraryParent, /<RenameTrackModal[\s\S]*key=\{renamingTrack\.id\}[\s\S]*isOpen/);
+  assert.match(practiceParent, /<RenameTrackModal[\s\S]*key=\{track\.id\}[\s\S]*isOpen/);
+});

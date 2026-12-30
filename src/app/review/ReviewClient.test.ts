@@ -58,3 +58,19 @@ test("review grade success invalidates the global due-count badge", () => {
   assert.match(source, /REVIEW_COUNT_INVALIDATED_EVENT/);
   assert.match(source, /window\.dispatchEvent\(new Event\(REVIEW_COUNT_INVALIDATED_EVENT\)\)/);
 });
+
+test("review queue refresh resets local session state without prop-mirroring effects", () => {
+  const source = readFileSync(new URL("./ReviewClient.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /<ReviewSession\s+[\s\S]*key=\{sessionKey\}/);
+  assert.doesNotMatch(source, /useEffect\(\(\) => \{\s*setReviewed\(reviewedCount\)/);
+  assert.doesNotMatch(source, /useEffect\(\(\) => \{\s*const filtered = initialItems/);
+});
+
+test("review answer visibility is scoped to the current item", () => {
+  const source = readFileSync(new URL("./ReviewClient.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /revealedItemId === current\.id/);
+  assert.match(source, /setRevealedItemId\(\(revealedId\) => revealedId === latestCurrent\.id/);
+  assert.doesNotMatch(source, /setShowAnswer\(false\)/);
+});

@@ -311,7 +311,8 @@ export default function TrackList({
 
       {renamingTrack && (
         <RenameTrackModal
-          isOpen={!!renamingTrack}
+          key={renamingTrack.id}
+          isOpen
           onClose={() => setRenamingTrack(null)}
           track={renamingTrack}
           onRenamed={() => router.refresh()}
