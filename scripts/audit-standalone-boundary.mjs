@@ -35,10 +35,10 @@ export function isForbiddenProjectPath(relativePath) {
   // next.config.ts. The tracer patterns deliberately treat every suffix after
   // `.env`, `dev.db`, or a nested Prisma `.db` basename as sensitive.
   if (/^\.env[^/]*$/.test(relative)) return true;
-  if (/^dev\.db[^/]*$/.test(relative)) return true;
+  if (/^[^/]*\.db[^/]*$/.test(relative)) return true;
   if (/^prisma\/.*\.db[^/]*$/.test(relative)) return true;
   if (/^settings(?:\/|$)/.test(relative)) return true;
-  if (/^(?:public\/uploads|public\/videos|backups|runtime)(?:\/|$)/.test(relative)) return true;
+  if (/^(?:public\/uploads|public\/videos|backups|runtime|database|var)(?:\/|$)/.test(relative)) return true;
 
   if (/^(?:\.agents|\.cursor|\.docs4agents|\.gemini|docs|openspec|tests)(?:\/|$)/.test(relative)) {
     return true;

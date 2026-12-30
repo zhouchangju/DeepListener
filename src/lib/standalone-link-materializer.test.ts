@@ -54,6 +54,24 @@ test("standalone link materializer replaces an allowed alias with real content",
   }
 });
 
+test("standalone link materializer accepts Prisma aliases targeting bundled dependencies", () => {
+  const env = fixture();
+  try {
+    const source = path.join(env.standaloneRoot, "node_modules", "@prisma", "client");
+    const link = path.join(env.aliases, "@prisma", "client-fixture");
+    mkdirSync(source, { recursive: true });
+    mkdirSync(path.dirname(link), { recursive: true });
+    writeFileSync(path.join(source, "default.js"), "fixture");
+    directoryLink(source, link);
+
+    assert.deepEqual(materializeStandaloneLinks(env), { materialized: 1 });
+    assert.equal(lstatSync(link).isSymbolicLink(), false);
+    assert.equal(readFileSync(path.join(link, "default.js"), "utf8"), "fixture");
+  } finally {
+    env.dispose();
+  }
+});
+
 test("standalone link materializer rejects links outside the alias directory before mutation", () => {
   const env = fixture();
   try {

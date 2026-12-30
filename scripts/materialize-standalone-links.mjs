@@ -7,8 +7,8 @@
  * Next 16.3 preserves traced node_modules symlinks verbatim. On Windows an
  * absolute link is recreated as a junction, which can point from the generated
  * artifact back into the checkout. Only links beneath the generated
- * `.next/node_modules` alias directory and targeting this project's
- * `node_modules` are eligible. Everything else fails closed.
+ * `.next/node_modules` alias directory are eligible. Targets must stay inside
+ * the project or standalone dependency directory they originate from.
  */
 import {
   cpSync,
@@ -112,6 +112,7 @@ export function materializeStandaloneLinks({
   const resolvedProjectRoot = realpathSync(projectRoot);
   const projectNodeModules = realpathSync(path.join(resolvedProjectRoot, "node_modules"));
   const resolvedStandaloneRoot = realpathSync(standaloneRoot);
+  const standaloneNodeModules = path.join(resolvedStandaloneRoot, "node_modules");
   const allowedLinkRoot = path.join(resolvedStandaloneRoot, ".next", "node_modules");
   const links = collectLinks(resolvedStandaloneRoot);
   const candidates = [];
@@ -128,10 +129,13 @@ export function materializeStandaloneLinks({
     } catch {
       throw new Error(`standalone link is broken: ${path.relative(resolvedStandaloneRoot, link)}`);
     }
-    if (!isWithin(projectNodeModules, source, { allowRoot: false })) {
-      throw new Error(`standalone link target is outside project node_modules: ${path.relative(resolvedStandaloneRoot, link)}`);
+    const dependencyRoot = [projectNodeModules, standaloneNodeModules].find(
+      (root) => isWithin(root, source, { allowRoot: false }),
+    );
+    if (!dependencyRoot) {
+      throw new Error(`standalone link target is outside project node_modules and standalone node_modules: ${path.relative(resolvedStandaloneRoot, link)}`);
     }
-    validateReachableSourceTree({ source, projectNodeModules });
+    validateReachableSourceTree({ source, projectNodeModules: dependencyRoot });
     candidates.push({ link, source });
   }
 
