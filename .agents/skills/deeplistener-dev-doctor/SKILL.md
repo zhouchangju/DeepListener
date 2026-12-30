@@ -1,9 +1,17 @@
 ---
 name: deeplistener-dev-doctor
-description: Diagnose local startup, dependency, and command failures in DeepListener. Use when dev server won't start, builds fail, or commands produce unexpected errors.
+description: Start the configured DeepListener course app and diagnose local startup, dependency, and command failures.
 ---
 
 # DeepListener Dev Doctor
+
+## Start the configured course app
+
+1. For a general request to start the app, check the configured local course service first. On this machine the launcher is `$HOME/git/OMSCS/var/course-english/打开课程学习.command`, and the course URL is `http://127.0.0.1:43168/courses`.
+2. Reuse the service if it responds. If the service is stopped, run the launcher. It supplies the course pack and the learner data directory. If the launcher or course pack is missing, report the missing dependency.
+3. On the same loopback origin, verify that `GET /api/courses` returns a non-empty list and `GET /api/courses/progress` succeeds. Report the verified `/courses` URL. A `200` from `/courses` only confirms that the page shell is available.
+
+For source development, use `npm run dev`. To test courses there, explicitly supply the intended `DEEPLISTENER_COURSE_PACK` and verify which data directory the server uses. Use an isolated profile for tests that write progress.
 
 ## Diagnosis Steps
 

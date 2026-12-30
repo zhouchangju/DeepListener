@@ -20,6 +20,7 @@ DeepListener is a Next.js App Router project. Route entry points live in `src/ap
 For current architecture and code organization, start with [docs/README.md](./docs/README.md), [docs/architecture.md](./docs/architecture.md), and [.docs4agents/codebase-inventory.md](./.docs4agents/codebase-inventory.md). `CLAUDE.md` is an assistant-specific entry point, not the cross-agent source of truth.
 
 ## Build, Test, and Development Commands
+- For a request to start DeepListener for use, follow the [course startup check](.agents/skills/deeplistener-dev-doctor/SKILL.md#start-the-configured-course-app). Use `npm run dev` when the request calls for a development server.
 - `npm install`: install dependencies.
 - `npm run dev`: start the local Next.js dev server.
 - `npm run build`: create a production build; use this before major merges.
